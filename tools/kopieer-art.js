@@ -9,7 +9,7 @@ const bronnen = process.argv.slice(2);
 if (!bronnen.length) { console.log("Gebruik: node tools/kopieer-art.js <pad naar londen-1888-kaartspel> [<pad naar londen-1888>]"); process.exit(1); }
 const d = laad();
 const nodig = new Set(EXTRA_ART);
-const zoek = o => { if (Array.isArray(o)) o.forEach(zoek); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === "art" && typeof v === "string") nodig.add(v); else zoek(v); } };
+const zoek = o => { if (Array.isArray(o)) o.forEach(zoek); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if ((k === "art" || k === "veld") && typeof v === "string") nodig.add(v); else zoek(v); } };
 zoek(d);
 for (const s of GELUIDEN) nodig.add(`geluid/${s}.mp3`);
 let n = 0, mist = [];

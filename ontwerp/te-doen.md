@@ -27,11 +27,13 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] Uitleg-modus voor het eerste potje.
 - [ ] Kaarten slepen naar een kring (nu: tikken op spreuk, dan op kring).
 - [ ] Laatste speelde actie ongedaan maken (de motor is puur, dus een vorige `g` bewaren is genoeg).
-- [ ] Eigen icoon voor Mistwacht (nu het oog van Het Kaartspel).
-- [ ] Achtergrond voor Ysmara's scheur (`scheur/ysmara.jpg` bestaat nog niet; nu Covent Garden).
+- [ ] Scheurbeeld voor Morghast ontbreekt ook in Londen 1888: het speelveld gebruikt nu `akte3/pestputten.jpg`. Beeld `scheur/morghast.png` staat in de beeldopdracht (A10).
+- [ ] Fase 3 en 4: de beelden staan al in `art/` (onheil, rituelen, kaarten, veldtocht); alleen nog koppelen als die kaarten in de data komen.
 - [ ] Fase 3: de andere 8 goden en 20 helden uit Londen 1888.
 
 ## Gedaan
+
+- 2026-11-29: alle 129 beelden uit de beeldopdracht opgehaald (`tools/art-drive.json`) en gekoppeld: godkaarten, Vloeken, beginkaarten, monsters, titel, opzet, kringen, fiches, icoon, klokslag-verslag, speelveld per god. Varianten: telkens A gekozen.
 
 - 2026-11-29: beeldopdracht voor 123 beelden (`ontwerp/beeldopdracht.md`), Drive-map `mistwacht/` aangemaakt, `tools/haal-art.py` toegevoegd.
 
