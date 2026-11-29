@@ -1,7 +1,7 @@
 // Kaarten tekenen als HTML. Alleen opmaak; geen spelregels.
 
 import { B } from "../motor/bibliotheek.js";
-import { kaartSymbolen } from "./symbolen.js";
+import { kaartSymbolen, monsterSymbolen } from "./symbolen.js";
 
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const art = p => `art/${p}`;
@@ -24,13 +24,14 @@ export function heldKaart(id, opts = {}) {
   </span>`;
 }
 
-// Een marktstapel herken je aan het schilderij, de naam en de prijs.
-export function marktTegel(d, { over, effect = false, compact = false } = {}) {
-  return `<span class="markt-tegel k-${d.soort}${compact ? " met-symbolen" : ""}">
-    <span class="mt-beeld"><img src="${art(d.art)}" alt="" decoding="async">
-      <span class="mt-kost" aria-label="${d.kost} Ether">${d.kost}</span>${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
+// Hand en markt delen dezelfde tegel. Een kaartdetail toont de volledige tekst.
+export function kaartTegel(d, { over, effect = false, compact = false, hand = false, verlicht = false } = {}) {
+  const verlichtActief = d.occult && verlicht && d.verlicht;
+  return `<span class="markt-tegel k-${d.soort}${compact ? " met-symbolen" : ""}${verlichtActief ? " is-verlicht" : ""}">
+    <span class="mt-beeld"><img src="${art(d.art)}" alt="" decoding="async" draggable="false">
+      ${hand ? "" : `<span class="mt-kost" aria-label="${d.kost} Ether">${d.kost}</span>`}${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
     </span>
-    ${compact ? kaartSymbolen(d) : `<span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
+    ${compact ? kaartSymbolen(d, verlichtActief) : `<span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
       ${effect ? `<span class="mt-effect">${esc(d.tekst)}</span>` : ""}
     </span>`}
   </span>`;
@@ -41,6 +42,15 @@ export function godKaart(m, opts = {}) {
   const d = B.godkaarten[m.id];
   const zelf = m.leven != null || m.teller != null;
   const tag = opts.data ? "button" : "div";
+  if (opts.bordMonster) {
+    const label = `${d.naam}, ${m.leven} Leven${m.schild ? `, Schild ${m.schild}` : ""}${m.stil ? ", slaat de volgende beurt over" : ""}`;
+    return `<button class="kaart g-monster monster-bord ${opts.extraKlasse || ""}" ${opts.data} aria-label="${esc(label)}">
+      <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
+      <span class="k-leven" title="Leven">${m.leven}</span>
+      ${m.schild ? `<span class="k-schild" title="Schild">${m.schild}</span>` : ""}
+      ${monsterSymbolen(d, m.stil)}
+    </button>`;
+  }
   return `<${tag} class="kaart g-${d.soort}${opts.klein ? " klein" : ""}${m.stil ? " stil" : ""} ${opts.extraKlasse || ""}" ${opts.data || ""}>
     <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
     <span class="k-naam">${esc(d.naam)}</span>

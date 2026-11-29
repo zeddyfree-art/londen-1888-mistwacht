@@ -27,8 +27,8 @@ export function koppelSlepen(scherm, routeVoor) {
     blokkeerKlik = false;
     const bron = e.target.closest("[data-sleep-bron]");
     if (!bron || bron.disabled) return;
-    // Op een aanraakscherm kun je nog horizontaal door de hand gaan via de kaarttekst.
-    if (e.pointerType === "touch" && bron.dataset.a === "hand" && !e.target.closest(".k-art")) return;
+    // Op een aanraakscherm kun je nog horizontaal door de hand gaan via de rij met pictogrammen.
+    if (e.pointerType === "touch" && bron.dataset.a === "hand" && !e.target.closest(".mt-beeld")) return;
     const route = routeVoor(bron);
     if (!route) return;
     gebaar = { id: e.pointerId, bron, route, x: e.clientX, y: e.clientY, kaart: null };
@@ -40,7 +40,7 @@ export function koppelSlepen(scherm, routeVoor) {
     const dx = e.clientX - gebaar.x, dy = e.clientY - gebaar.y;
     if (!gebaar.kaart) {
       if (Math.hypot(dx, dy) < 8) return;
-      const origineel = bron.querySelector(".kaart");
+      const origineel = bron.querySelector(".kaart, .markt-tegel");
       const rect = origineel.getBoundingClientRect();
       const kaart = origineel.cloneNode(true);
       kaart.classList.add("sleep-kaart");

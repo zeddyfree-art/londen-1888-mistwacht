@@ -168,7 +168,10 @@ export function godEffect(g, stap) {
       else { g.keuze = { soort: "afleggen", held: stap.held, n: e.n, tekst: `${bron}: ${naam(g, stap.held)} legt ${e.n} kaarten uit de hand af. Welke?` }; return "wacht"; }
       h.hand = h.hand.filter(k => !weg.includes(k));
       h.afleg.push(...weg);
-      if (weg.length) log(g, `${naam(g, stap.held)} legt ${weg.map(k => kaartDef(k).naam).join(", ")} af.`);
+      if (weg.length) {
+        ev(g, { t: "afgelegd", held: stap.held, kaarten: weg.map(k => k.id) });
+        log(g, `${naam(g, stap.held)} legt ${weg.map(k => kaartDef(k).naam).join(", ")} af.`);
+      }
       return;
     }
     case "spreukenWeg": {
@@ -242,7 +245,7 @@ export function godEffect(g, stap) {
         if (!god.vloeken.length) { londenSchade(g, 2, "geen Vloeken meer"); continue; }
         const k = nieuweKaart(g, god.vloeken.shift());
         g.helden[i].afleg.push(k);
-        ev(g, { t: "vloek", held: i });
+        ev(g, { t: "vloek", held: i, id: k.id });
         log(g, `${naam(g, i)} krijgt de Vloek ${kaartDef(k).naam}.`);
         if (god.vloekGruwel) gruwelHeld(g, i, god.vloekGruwel, "Vloek");
       }

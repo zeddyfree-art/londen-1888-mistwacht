@@ -226,22 +226,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .klok .vooruit .slag { outline: 2px dashed var(--ether); outline-offset: 1px; }
 .klok.groot { background: none; border: 0; justify-content: center; margin: 4px 0 10px; } .klok.groot .slag { width: 54px; height: 54px; }
 
-.helden { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
-.heldpaneel { position: relative; display: grid; grid-template-columns: 46px 1fr; grid-template-rows: auto auto auto auto; column-gap: 8px; padding: 6px; border-radius: 6px; background: linear-gradient(130deg, #101d19df, #101d1933); border: 1px solid transparent; }
-.heldpaneel .portret { width: 46px; height: 46px; grid-row: 1 / 4; }
-.heldpaneel.actief { background: linear-gradient(115deg, #534222b8, #22312328); }
-.heldpaneel.bezweken { opacity: .6; filter: grayscale(.6); }
-.heldpaneel.verlicht .portret { box-shadow: 0 0 12px var(--violet); }
-.hp-naam { font-family: var(--display); font-size: 15px; line-height: 1.05; color: var(--goud-licht); }
-.hp-stats { display: flex; gap: 5px; font-size: 14px; white-space: nowrap; }
+.helden { display: flex; flex-direction: column; align-items: start; gap: 8px; padding: 5px; overflow-y: auto; }
+.helden:empty { padding: 0; }
+.heldpictogram { flex: none; border-radius: 50%; }
+.heldpictogram .portret { width: 92px; height: 92px; box-shadow: 0 3px 9px #000a; }
 .lichaam { color: #ff9a8c; } .lichaam::before { content: "♥ "; }
 .geest { color: #a9caf0; } .geest::before { content: "✦ "; }
-.moedje { color: var(--goud-licht); } .moedje::before { content: "◆ "; }
-.hp-kringen { display: flex; gap: 4px; }
-.hp-kringen i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--muted); }
-.hp-kringen i.open { border-color: var(--goud-licht); } .hp-kringen i.kapot { border-style: dashed; opacity: .4; }
-.hp-kringen i.vol { background: #d9764c; }
-.hp-stapels { grid-column: 1 / -1; font-size: 12px; }
 
 .veld { position: relative; min-width: 0; isolation: isolate; }
 .godvak { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
@@ -265,29 +255,37 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .onthulde-kunst { display: block; width: 100%; aspect-ratio: 3 / 2; background-size: cover; background-position: center; }
 .onthulde-kaart b { padding: 0 3px; font-size: 14px; line-height: 1.05; text-shadow: none; }
 .onthulde-kaart small { background: transparent; color: var(--goud-licht); }
-.dreigingen { position: absolute; bottom: 0; left: 0; right: 0; z-index: 1; pointer-events: none; }
-.inspel { --hk: clamp(62px, 6.1vw, 83px); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: start; overflow-y: auto; max-height: min(190px, 24vh); padding: 5px; pointer-events: auto; }
+.dreigingen { position: absolute; bottom: 0; left: 0; right: 0; z-index: 1; display: flex; flex-direction: column; max-height: 100%; pointer-events: none; }
+.inspel { --hk: clamp(62px, 6.1vw, 83px); --monstermaat: calc(1.5 * var(--hk)); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: start; align-items: start; min-height: 0; overflow-y: auto; max-height: min(190px, 24vh); padding: 5px; pointer-events: auto; }
+.inspel:has(.monster-bord) { max-height: max(min(190px, 24vh), calc(var(--monstermaat) * 1.4 + 10px)); }
 .inspel .kaart { flex: 0 0 auto; text-align: center; box-shadow: 0 4px 10px #000c; }
 .inspel .k-art { flex-basis: 59%; }
 .inspel .k-naam { font-size: 11px; padding: 2px 1px; }
 .inspel .k-soort { font-size: 8px; letter-spacing: 0; }
 .inspel .kaart:disabled { opacity: .55; cursor: default; }
-.inspel .kaart [class^="k-leven"], .inspel .kaart .k-teller, .inspel .kaart .k-schild { font-size: 12px; inset-block-start: 2px; }
+.inspel .kaart .k-teller { font-size: 12px; inset-block-start: 2px; }
+.inspel .monster-bord { width: var(--monstermaat); }
+.inspel .monster-bord .k-art { flex: 1; }
+.monster-bord .k-leven, .monster-bord .k-schild { font-size: 15px; }
+.monster-bord .monster-symbolen { min-height: 32px; color: #fff4d7; gap: 2px 5px; }
+.monster-symbolen .mt-munt b { font-size: 15px; }
+.monster-symbolen .mt-munt img[src$=".jpg"] { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .markt { grid-column: 3; grid-row: 2 / 4; min-height: 0; display: flex; flex-direction: column; }
 .markt-items { overflow-y: auto; min-height: 0; align-content: start; padding: 4px; }
 .mstapel.leeg { opacity: .45; }
 .mstapel.betaalbaar { box-shadow: 0 0 0 1px var(--ether), 0 0 8px #6ed8cb45; }
 .doel:focus-visible { outline: 4px solid #fff4d7; outline-offset: 2px; }
 
-.speler { grid-column: 1 / 3; grid-row: 3; display: grid; grid-template-columns: clamp(116px, 14vw, 166px) minmax(0, 1fr) auto; column-gap: 6px; align-items: center; padding: 0 5px max(5px, env(safe-area-inset-bottom)); }
+.speler { grid-column: 1 / 3; grid-row: 3; display: grid; --sp-zij: clamp(128px, 14vw, 166px); grid-template-columns: var(--sp-zij) minmax(0, 1fr) var(--sp-zij); column-gap: 6px; align-items: center; padding: 0 5px max(5px, env(safe-area-inset-bottom)); }
 .poorten-vak { grid-column: 2; grid-row: 1; display: grid; gap: 4px; justify-items: center; min-width: 0; padding: 5px 0 9px; }
 .sp-links { grid-column: 1; grid-row: 1; min-width: 0; }
-.sp-handvak { grid-column: 1 / 3; grid-row: 2; }
-.sp-acties { grid-column: 3; grid-row: 1 / 3; align-self: end; padding-bottom: 6px; }
+.sp-handvak { grid-column: 1 / -1; grid-row: 2; }
+.sp-acties { grid-column: 3; grid-row: 1; align-self: center; }
 .speler.wacht { opacity: .75; }
 .sp-links { display: grid; gap: 6px; }
 .sp-held { display: flex; gap: 6px; align-items: flex-start; }
 .sp-held .portret { width: 38px; height: 38px; }
+.sp-portret { position: relative; }
 .sp-info { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
 .sp-naam { font-family: var(--display); font-size: 19px; color: var(--goud-licht); line-height: 1.05; }
 .sp-stats { display: flex; gap: 12px; font-size: 15px; }
@@ -295,7 +293,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .beurt-label { display: block; font-family: var(--body); font-size: 12px; color: var(--ink); }
 .sp-naam.beurt-nieuw { animation: beurt-wissel .4s ease-out; }
 .kring-instructie { margin: 0; color: var(--goud-licht); font-size: 15px; text-align: center; text-shadow: 0 2px 4px #000; }
-.sp-kringen { display: flex; justify-content: center; gap: clamp(6px, 1vw, 14px); }
+.sp-kringen {
+  --poort-gat: clamp(6px, 1vw, 14px); --poortmaat: clamp(69px, 8.7vw, 120px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--poort-gat);
+  width: min(100%, calc(4 * var(--poortmaat) + 3 * var(--poort-gat)));
+}
+.sp-kringen .kring { width: 100%; }
 .kring { position: relative; width: clamp(69px, 8.7vw, 120px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
 .k-schijf { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #556; background: radial-gradient(circle, #101826 55%, #1d2436); transform: rotate(var(--draai)); }
 .k-schijf::before { content: ""; position: absolute; top: -3px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--goud); }
@@ -311,12 +314,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .kring.open .k-info { color: #2a1405; text-shadow: none; font-weight: 700; }
 .kr-spreuk { position: absolute; inset: -6% 14%; display: grid; place-items: center; }
 .kr-spreuk .kaart { --kk: clamp(56px, 5.4vw, 74px); transform: rotate(-4deg); }
+.poort-info { position: absolute; inset: 1px -3px auto auto; min-width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #b4aa8a; border-radius: 50%; background: #0b1113eb; font-size: 14px; }
 .sp-handvak { min-width: 0; display: grid; gap: 3px; }
 .sp-hand { display: flex; gap: 5px; overflow-x: auto; min-width: 0; min-height: 100px; align-items: center; padding: 6px 4px; }
+.sp-hand > :first-child, .gespeeld > :first-child { margin-inline-start: auto; }
+.sp-hand > :last-child, .gespeeld > :last-child { margin-inline-end: auto; }
 .hand-item { position: relative; flex: 0 0 var(--hk); }
 .handkaart { display: block; border-radius: 7px; }
 .handkaart:disabled { opacity: .65; cursor: default; }
-.handkaart.gekozen .kaart { box-shadow: 0 0 0 2px var(--goud-licht), 0 0 12px rgba(232,207,134,.55); animation: gekozen .14s ease-out; }
+.handkaart.gekozen :is(.kaart, .markt-tegel) { box-shadow: 0 0 0 2px var(--goud-licht), 0 0 12px rgba(232,207,134,.55); animation: gekozen .14s ease-out; }
 .kaart-info { position: absolute; inset: 2px 2px auto auto; z-index: 1; width: 35px; height: 34px; display: grid; place-items: center; font-size: 15px; }
 .kaart-info::before { content: ""; position: absolute; width: 21px; height: 21px; border-radius: 50%; background: rgba(11,17,19,.91); border: 1px solid #b4aa8a; z-index: -1; }
 .handkaart .k-naam { font-size: 15px; }
@@ -330,7 +336,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .ether b { font-family: var(--body); font-weight: 700; font-size: 38px; color: var(--ether); text-shadow: 0 0 14px rgba(127,214,208,.6); line-height: 1; }
 .ether small { font-size: 13px; }
 .ether small span { display: block; line-height: 1; }
-.stapels { font-size: 12.5px; text-align: center; }
 .leeg { font-size: 14px; }
 
 /* lagen en vensters */
@@ -356,8 +361,21 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .doelmodus .speler, .doelmodus .markt, .doelmodus .helden { opacity: .4; pointer-events: none; }
 .verslag .modaal { width: min(600px, 94vw); }
 .verslag h2 { font-size: 34px; margin: 0; }
-.verslag-lijst { text-align: left; margin: 0; padding-left: 1.2em; font-size: 16px; max-height: 44vh; overflow-y: auto; }
-.verslag-lijst li { margin: 2px 0; }
+.klok-moment { background: radial-gradient(ellipse, #33194c57, #070911df 75%); }
+.klok-moment .modaal, .klok-keuze .modaal { border: 1px solid #b98be4; box-shadow: 0 0 34px #8345b778, inset 0 0 26px #6d42943d; }
+.klok-opkomst .modaal { animation: klok-opkomst .68s ease-out both; }
+.klok-moment .verslag-beeld { height: clamp(82px, 16dvh, 134px); }
+.klok-moment h2 { color: #ecd7ff; text-shadow: 0 0 14px #9b5fd08c; }
+.klok-gevolgen { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); gap: 8px; text-align: left; }
+.klok-held { display: flex; align-items: start; gap: 9px; padding: 8px; border-radius: 5px; background: #b98be414; }
+.klok-held .portret { width: 40px; height: 40px; }
+.klok-held h3 { font-size: 17px; text-wrap: wrap; }
+.klok-held p { margin: 2px 0; font-size: 14px; }
+.klok-held ul { padding-left: 1.1em; margin: 3px 0 0; font-size: 15px; }
+.klok-held-stand { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.klok-londen { margin: 0; color: var(--goud-licht); }
+.verslag-voet { width: 100%; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.klok-moment .verslag-voet { position: sticky; z-index: 2; bottom: -20px; padding: 8px 0; background: #11191dea; }
 .verslag-beurt { font-size: 20px; margin: 4px 0; }
 .verslag .groot { font-family: var(--letter); font-size: 24px; }
 .logboek { width: min(540px, 94vw); justify-items: stretch; }
@@ -369,9 +387,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 
 @media (max-width: 1000px), (max-height: 700px) {
   .spel { --hk: clamp(82px, 9.4vw, 102px); --kk: 70px; }
-  .handkaart .kaart { min-height: 135px; }
-  .handkaart .k-art { flex-basis: 38%; }
-  .sp-kringen { gap: 6px; }
+  .sp-kringen { --poort-gat: 6px; }
   .kring .k-info { font-size: 10px; }
   .sp-acties { min-width: 128px; }
   .sp-acties .knop { padding-inline: 9px; }
@@ -381,7 +397,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
   .spel { overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "balk" "helden" "veld" "speler" "markt"; align-content: start; }
   .balk { grid-area: balk; gap: 6px; }
   .helden { grid-area: helden; flex-direction: row; overflow-x: auto; }
-  .heldpaneel { min-width: 138px; }
   .veld { grid-area: veld; min-height: 300px; }
   .inspel { max-height: 145px; }
   .speler { grid-area: speler; grid-template-columns: minmax(0, 1fr) minmax(105px, auto); align-items: center; }
@@ -412,30 +427,31 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 @keyframes gekozen { from { filter: brightness(1.32); } to { filter: none; } }
 @keyframes beurt-wissel { from { color: #fff8de; text-shadow: 0 0 12px var(--goud-licht); } to { color: var(--goud-licht); text-shadow: none; } }
 @keyframes onthul { from { transform: rotateY(-80deg); opacity: .45; } to { transform: none; opacity: 1; } }
+@keyframes klok-opkomst { from { opacity: .18; transform: translateY(9px) scale(.986); } to { opacity: 1; transform: none; } }
 @keyframes verschil { 0% { transform: translateY(4px); opacity: .5; } 25%, 75% { transform: translateY(0); opacity: 1; } to { opacity: 0; } }
-.slag.vers { animation: onthul .36s ease-out; }
+.slag.vers { animation: onthul .62s ease-out; }
 .getrokken .kaart { animation: onthul .36s .09s ease-out both; }
 .klok-uitkomsten { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .klok-uitkomsten li { display: grid; justify-items: center; gap: 4px; max-width: 110px; }
 .klok-uitkomsten .slag { width: 42px; height: 42px; }
 .klok-uitkomsten small { font-size: 13px; line-height: 1.05; }
 .getrokken { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
-.getrokken .kaart { --kk: 88px; }
-.getrokken .kaart .k-tekst { overflow: hidden; }
+.getrokken .kaart { --kk: 76px; text-align: center; }
+.getrokken .kaart .k-art { flex-basis: 57%; }
 .volgende { display: flex; align-items: center; gap: 8px; }
 .volgende p { margin: 0; }
 .vliegkaart { position: fixed; z-index: 19; pointer-events: none; display: block; border: 1px solid var(--goud-licht); border-radius: 5px; background: center / cover; box-shadow: 0 0 14px #000; }
 .verschil { position: absolute; z-index: 3; right: 6px; top: 25%; padding: 1px 7px; border-radius: 10px; background: #27100d; border: 1px solid #ffa496; color: #ffe7df; font-size: 17px; font-weight: 700; pointer-events: none; animation: verschil 1s ease-out both; }
-.heldpaneel .verschil { right: 3px; top: 3px; }
-.heldpaneel .verschil + .verschil { top: 30px; }
+.sp-portret .verschil { right: 3px; top: 3px; }
+.sp-portret .verschil + .verschil { top: 30px; }
 .verschil.winst { background: #0d2726; border-color: var(--ether); color: var(--ether); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* De afbeelding pakt de kaart op. Via de kaarttekst blijft de hand verschuifbaar. */
+/* De afbeelding pakt de kaart op. Via de pictogrammen blijft de hand verschuifbaar. */
 [data-sleep-bron] { cursor: grab; }
-.handkaart[data-sleep-bron] .k-art, .kring[data-sleep-bron] { touch-action: none; }
+.handkaart[data-sleep-bron] .mt-beeld, .kring[data-sleep-bron] { touch-action: none; }
 .sleep-bron-actief { opacity: .55; }
 .sleep-kaart {
   position: fixed; z-index: 19; pointer-events: none; margin: 0;
@@ -453,12 +469,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .marktaantallen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .marktaantallen select { min-width: 0; }
 .mk .met-symbolen .mt-beeld { aspect-ratio: 3.15 / 1; }
-.mstapel .met-symbolen .mt-beeld { aspect-ratio: 1.52 / 1; }
+.met-symbolen .mt-beeld { aspect-ratio: 1.52 / 1; }
 .mstapel, .mk:has(.met-symbolen) { border: 0; box-shadow: 0 3px 7px #0009; }
 .met-symbolen { color: #fff5d7; background: linear-gradient(145deg, #25352f, #111719); }
 .met-symbolen.k-kristal { background: linear-gradient(140deg, #1c587d, #102135 70%, #214a73); }
 .met-symbolen.k-artefact { background: linear-gradient(140deg, #866126, #34210c 70%, #70532b); }
 .met-symbolen.k-spreuk { background: linear-gradient(140deg, #644282, #2b163e 70%, #543577); }
+.met-symbolen.k-waanzin { background: linear-gradient(140deg, #684172, #24122e); }
+.met-symbolen.k-vloek { background: linear-gradient(140deg, #6e642e, #292309); }
+.hand-item .handkaart { width: 100%; }
+.handkaart .markt-tegel { border-radius: inherit; overflow: hidden; box-shadow: 0 3px 8px #0009; }
+.handkaart .markt-tegel.is-verlicht { outline: 1px solid var(--violet); outline-offset: -1px; }
 .mt-symbolen {
   display: flex; min-height: 24px; align-content: center; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1px 2px;
   padding: 2px; box-shadow: inset 0 1px 0 #fff3, inset 0 -1px 2px #000a;

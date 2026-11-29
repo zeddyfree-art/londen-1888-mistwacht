@@ -3,9 +3,10 @@ const minderBeweging = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function kaartPositie(el) {
   if (!el || minderBeweging.matches) return null;
-  const beeld = el.querySelector(".k-art");
+  const beeld = el.querySelector(".k-art, .mt-beeld img");
   if (!beeld) return null;
-  return { rect: beeld.getBoundingClientRect(), beeld: getComputedStyle(beeld).backgroundImage };
+  const afbeelding = beeld instanceof HTMLImageElement ? `url("${beeld.currentSrc || beeld.src}")` : getComputedStyle(beeld).backgroundImage;
+  return { rect: beeld.getBoundingClientRect(), beeld: afbeelding };
 }
 
 export function beweegKaart(bron, doel) {
