@@ -13,30 +13,43 @@ export function heldKaart(id, opts = {}) {
   const d = B.kaarten[id];
   const verlicht = d.occult && opts.verlicht;
   const tekst = verlicht && d.verlichtTekst ? d.verlichtTekst : d.tekst;
-  return `<div class="kaart k-${d.soort}${d.occult ? " occult" : ""}${verlicht ? " is-verlicht" : ""}${opts.klein ? " klein" : ""} ${opts.extraKlasse || ""}" ${opts.data || ""}>
-    <div class="k-art" style="background-image:url('${art(d.art)}')"></div>
-    ${d.kost || d.groep === "markt" ? `<div class="k-kost">${d.kost}</div>` : ""}
-    <div class="k-naam">${esc(d.naam)}</div>
-    <div class="k-soort">${SOORT[d.soort]}${d.occult ? " · occult" : ""}</div>
-    <div class="k-tekst">${esc(tekst)}${d.occult && d.verlichtTekst && !verlicht && !opts.klein ? `<span class="k-verlicht">Verlicht: ${esc(d.verlichtTekst)}</span>` : ""}</div>
-    ${opts.over != null ? `<div class="k-over">${opts.over}×</div>` : ""}
-  </div>`;
+  return `<span class="kaart k-${d.soort}${d.occult ? " occult" : ""}${verlicht ? " is-verlicht" : ""}${opts.klein ? " klein" : ""} ${opts.extraKlasse || ""}" ${opts.data || ""}>
+    <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
+    ${d.kost || d.groep === "markt" ? `<span class="k-kost">${d.kost}</span>` : ""}
+    <span class="k-naam">${esc(d.naam)}</span>
+    <span class="k-soort">${SOORT[d.soort]}${d.occult ? " · occult" : ""}</span>
+    <span class="k-tekst">${esc(tekst)}${d.occult && d.verlichtTekst && !verlicht && !opts.klein ? `<span class="k-verlicht">Verlicht: ${esc(d.verlichtTekst)}</span>` : ""}</span>
+    ${opts.over != null ? `<span class="k-over">${opts.over}×</span>` : ""}
+  </span>`;
+}
+
+// Een marktstapel herken je aan het schilderij, de naam en de prijs.
+export function marktTegel(d, { over, effect = false } = {}) {
+  return `<span class="markt-tegel k-${d.soort}">
+    <span class="mt-beeld"><img src="${art(d.art)}" alt="" decoding="async">
+      <span class="mt-kost" aria-label="${d.kost} Ether">${d.kost}</span>${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
+    </span>
+    <span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
+      ${effect ? `<span class="mt-effect">${esc(d.tekst)}</span>` : ""}
+    </span>
+  </span>`;
 }
 
 // Kaart van de god (in spel of als detail). m = { id, leven, schild, teller } of alleen id.
 export function godKaart(m, opts = {}) {
   const d = B.godkaarten[m.id];
   const zelf = m.leven != null || m.teller != null;
-  return `<div class="kaart g-${d.soort}${opts.klein ? " klein" : ""}${m.stil ? " stil" : ""} ${opts.extraKlasse || ""}" ${opts.data || ""}>
-    <div class="k-art" style="background-image:url('${art(d.art)}')"></div>
-    <div class="k-naam">${esc(d.naam)}</div>
-    <div class="k-soort">${GODSOORT[d.soort]}${d.laag ? ` · laag ${d.laag}` : ""}</div>
-    <div class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${d.verstoren.ether} Ether</span>` : ""}</div>
-    ${d.soort === "monster" ? `<div class="k-leven">${zelf ? m.leven : d.leven}</div>` : ""}
-    ${d.soort === "monster" && (zelf ? m.schild : d.schild) ? `<div class="k-schild">${zelf ? m.schild : d.schild}</div>` : ""}
-    ${d.soort === "ritueel" ? `<div class="k-teller">${zelf ? m.teller : d.teller}</div>` : ""}
-    ${m.stil ? `<div class="k-stil">stil</div>` : ""}
-  </div>`;
+  const tag = opts.data ? "button" : "div";
+  return `<${tag} class="kaart g-${d.soort}${opts.klein ? " klein" : ""}${m.stil ? " stil" : ""} ${opts.extraKlasse || ""}" ${opts.data || ""}>
+    <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
+    <span class="k-naam">${esc(d.naam)}</span>
+    <span class="k-soort">${GODSOORT[d.soort]}${d.laag ? ` · laag ${d.laag}` : ""}</span>
+    <span class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${d.verstoren.ether} Ether</span>` : ""}</span>
+    ${d.soort === "monster" ? `<span class="k-leven">${zelf ? m.leven : d.leven}</span>` : ""}
+    ${d.soort === "monster" && (zelf ? m.schild : d.schild) ? `<span class="k-schild">${zelf ? m.schild : d.schild}</span>` : ""}
+    ${d.soort === "ritueel" ? `<span class="k-teller">${zelf ? m.teller : d.teller}</span>` : ""}
+    ${m.stil ? `<span class="k-stil">stil</span>` : ""}
+  </${tag}>`;
 }
 
 export function heldPortret(id, klasse = "") {

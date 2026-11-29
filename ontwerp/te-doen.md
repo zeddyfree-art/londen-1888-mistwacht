@@ -23,7 +23,6 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] **Morghast met 3–4 helden** is veel te zwaar voor de bot (±5%). Opstaan van monsters bijstellen, of minder Leven bij meer helden.
 - [ ] **Nebet-Ankhu** is voor de bot de makkelijkste (moeilijkheid 3), Morghast de zwaarste (5). Na echte potjes opnieuw wegen.
 - [ ] Afleggen na je beurt: nu in de volgorde van spelen. In Aeon's End kies je zelf de volgorde (belangrijk omdat er nooit geschud wordt). Scherm om de volgorde te kiezen.
-- [ ] Animaties: spreuk vliegt naar de god, godkaart draait om, schadegetallen.
 - [ ] Uitleg-modus voor het eerste potje.
 - [ ] Kaarten slepen naar een kring (nu: tikken op spreuk, dan op kring).
 - [ ] Laatste speelde actie ongedaan maken (de motor is puur, dus een vorige `g` bewaren is genoeg).
@@ -32,6 +31,8 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] Fase 3: de andere 8 goden en 20 helden uit Londen 1888.
 
 ## Gedaan
+
+- 2026-11-29: vernieuwde start, opzet en speelveld. Geïllustreerde marktkeuze, solo met een ploeg of iPad doorgeven, meteen opslaan, toetsenbordbediening en korte animaties bij een kaart, schade en klokslag.
 
 - 2026-11-29: alle 129 beelden uit de beeldopdracht opgehaald (`tools/art-drive.json`) en gekoppeld: godkaarten, Vloeken, beginkaarten, monsters, titel, opzet, kringen, fiches, icoon, klokslag-verslag, speelveld per god. Varianten: telkens A gekozen.
 

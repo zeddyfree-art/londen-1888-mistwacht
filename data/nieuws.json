@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 3,
+      "datum": "2026-11-29",
+      "titel": "Een nieuwe wacht",
+      "tekst": "Kies je marktkaarten aan de hand van hun schilderijen. Speel alleen met je hele ploeg of geef de iPad door. Big Ben wijst de volgende held aan. Je potje wordt direct bewaard."
+    },
+    {
       "id": 2,
       "datum": "2026-11-29",
       "titel": "Eigen schilderijen",

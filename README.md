@@ -6,7 +6,7 @@ Zusje van [Londen 1888: Het Kaartspel](https://github.com/zeddyfree-art/londen-1
 
 ## Spelen
 
-De site staat op GitHub Pages en werkt offline als app (*Zet op beginscherm* op de iPad). Eén iPad, liggend; geef hem door als de klok slaat.
+De site staat op GitHub Pages en werkt offline als app (*Zet op beginscherm* op de iPad). Speel op één liggende iPad. Bedien solo je hele ploeg of geef de iPad aan de volgende speler als de klok slaat.
 
 Lokaal:
 
