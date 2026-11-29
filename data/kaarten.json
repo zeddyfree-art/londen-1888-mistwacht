@@ -1,9 +1,9 @@
 {
   "_uitleg": "Alle kaarten van de helden: beginkaarten, eigen kaarten, de markt, Waanzin en Vloeken. soort: kristal | artefact | spreuk | waanzin | vloek. Effecten zie app/motor/effecten.js.",
   "kaarten": [
-    { "id": "kwarts", "naam": "Kwarts", "soort": "kristal", "kost": 0, "groep": "begin", "art": "artefacten/kristallen-gebedsmolen.jpg",
+    { "id": "kwarts", "naam": "Kwarts", "soort": "kristal", "kost": 0, "groep": "begin", "art": "kaarten/kwarts.jpg",
       "tekst": "+1 Ether.", "effecten": [{ "soort": "ether", "n": 1 }] },
-    { "id": "vonk", "naam": "Vonk", "soort": "spreuk", "kost": 0, "groep": "begin", "art": "spreuken/kaars-van-terugkeer.jpg",
+    { "id": "vonk", "naam": "Vonk", "soort": "spreuk", "kost": 0, "groep": "begin", "art": "kaarten/vonk.jpg",
       "tekst": "Doe 1 schade.", "effecten": [{ "soort": "schade", "n": 1 }] },
 
     { "id": "sterrenkaart", "naam": "Sterrenkaart", "soort": "kristal", "kost": 0, "groep": "eigen", "held": "ambrose-pell", "art": "artefacten/sterrenkaart.jpg",
@@ -17,14 +17,14 @@
       "tekst": "Doe 1 schade. Tegen een monster: +1 schade.", "effecten": [{ "soort": "schade", "n": 1, "monsterExtra": 1 }] },
     { "id": "ademhaling", "naam": "Ademhaling", "soort": "kristal", "kost": 0, "groep": "eigen", "held": "hu-yiping", "art": "persoonlijk/mala.jpg",
       "tekst": "+1 Ether. Je herstelt 1 Geest.", "effecten": [{ "soort": "ether", "n": 1 }, { "soort": "herstel", "geest": 1, "wie": "zelf" }] },
-    { "id": "opgerolde-mouwen", "naam": "Opgerolde mouwen", "soort": "kristal", "kost": 0, "groep": "eigen", "held": "aggie-pruitt", "art": "persoonlijk/pollepel.jpg",
+    { "id": "opgerolde-mouwen", "naam": "Opgerolde mouwen", "soort": "kristal", "kost": 0, "groep": "eigen", "held": "aggie-pruitt", "art": "kaarten/opgerolde-mouwen.jpg",
       "tekst": "+1 Ether. Je krijgt 1 Moed.", "effecten": [{ "soort": "ether", "n": 1 }, { "soort": "moed", "n": 1, "wie": "zelf" }] },
     { "id": "gezegend-brood", "naam": "Gezegend brood", "soort": "kristal", "kost": 0, "groep": "eigen", "held": "ezra-whitlock", "art": "persoonlijk/gezegend-brood.jpg",
       "tekst": "+1 Ether. Een held naar keuze herstelt 1 Geest.", "effecten": [{ "soort": "ether", "n": 1 }, { "soort": "herstel", "geest": 1, "wie": "bondgenoot" }] },
     { "id": "viool", "naam": "Viool", "soort": "spreuk", "kost": 0, "groep": "eigen", "held": "clementine-ashby", "art": "persoonlijk/viool.jpg",
       "tekst": "Doe 1 schade. Een held naar keuze herstelt 1 Geest.", "effecten": [{ "soort": "schade", "n": 1 }, { "soort": "herstel", "geest": 1, "wie": "bondgenoot" }] },
 
-    { "id": "rivierkristal", "naam": "Rivierkristal", "soort": "kristal", "kost": 2, "groep": "markt", "art": "spreuken/kracht-rivier.jpg",
+    { "id": "rivierkristal", "naam": "Rivierkristal", "soort": "kristal", "kost": 2, "groep": "markt", "art": "kaarten/rivierkristal.jpg",
       "tekst": "+2 Ether.", "effecten": [{ "soort": "ether", "n": 2 }] },
     { "id": "gitten-rozenkrans", "naam": "Gitten rozenkrans", "soort": "kristal", "kost": 3, "groep": "markt", "art": "talismannen/rozenkrans.jpg",
       "tekst": "Kies: +2 Ether, of +1 Ether en je krijgt 1 Moed.",
@@ -35,7 +35,7 @@
     { "id": "bloedsteen", "naam": "Bloedsteen", "soort": "kristal", "kost": 4, "groep": "markt", "occult": true, "art": "artefacten/bloedsteen.jpg",
       "tekst": "+2 Ether.", "verlichtTekst": "+4 Ether.",
       "effecten": [{ "soort": "ether", "n": 2 }], "verlicht": [{ "soort": "ether", "n": 4 }] },
-    { "id": "maansteen", "naam": "Maansteen", "soort": "kristal", "kost": 4, "groep": "markt", "art": "talismannen/medaillon-oog.jpg",
+    { "id": "maansteen", "naam": "Maansteen", "soort": "kristal", "kost": 4, "groep": "markt", "art": "kaarten/maansteen.jpg",
       "tekst": "+2 Ether. Speelde je deze beurt al een kristal: +1 Ether extra.", "effecten": [{ "soort": "ether", "n": 2, "naKristal": 1 }] },
     { "id": "kristallen-schedel", "naam": "Kristallen schedel", "soort": "kristal", "kost": 5, "groep": "markt", "art": "artefacten/kristallen-schedel.jpg",
       "tekst": "+2 Ether. Trek 1 kaart.", "effecten": [{ "soort": "ether", "n": 2 }, { "soort": "trek", "n": 1, "wie": "zelf" }] },
@@ -106,13 +106,13 @@
     { "id": "waanzin-gefluister", "naam": "Het gefluister", "soort": "waanzin", "kost": 0, "groep": "waanzin", "art": "waanzin/het-gefluister.jpg",
       "tekst": "Doet niets. In je hoofdfase: betaal 2 Ether om deze kaart te verbannen." },
 
-    { "id": "vloek-zand", "naam": "Zand in de mond", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "artefacten/scarabee.jpg",
+    { "id": "vloek-zand", "naam": "Zand in de mond", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "vloeken/vloek-zand.jpg",
       "tekst": "Speel: je krijgt 1 Gruwel. Daarna wordt deze kaart verbannen.", "effecten": [{ "soort": "gruwelZelf", "n": 1 }] },
-    { "id": "vloek-masker", "naam": "Masker van klei", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "artefacten/jade-masker.jpg",
+    { "id": "vloek-masker", "naam": "Masker van klei", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "vloeken/vloek-masker.jpg",
       "tekst": "Speel: Londen krijgt 2 schade. Daarna wordt deze kaart verbannen.", "effecten": [{ "soort": "londenSchade", "n": 2 }] },
-    { "id": "vloek-scarabee", "naam": "Scarabee onder de huid", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "artefacten/canope-naamloze-farao.jpg",
+    { "id": "vloek-scarabee", "naam": "Scarabee onder de huid", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "vloeken/vloek-scarabee.jpg",
       "tekst": "Speel: je krijgt 2 schade. Daarna wordt deze kaart verbannen.", "effecten": [{ "soort": "schadeZelf", "n": 2 }] },
-    { "id": "vloek-naam", "naam": "Vergeten naam", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "artefacten/stanzas-dzyan.jpg",
+    { "id": "vloek-naam", "naam": "Vergeten naam", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "vloeken/vloek-naam.jpg",
       "tekst": "Speel: je verliest al je Ether. Daarna wordt deze kaart verbannen.", "effecten": [{ "soort": "etherKwijt" }] }
   ]
 }

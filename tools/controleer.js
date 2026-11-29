@@ -53,6 +53,7 @@ for (const l of [1, 2, 3]) {
 }
 for (const g of B.lijstGoden) {
   art(g.naam, g.art);
+  if (g.veld) art(g.naam + " (veld)", g.veld);
   const eigen = B.eigen[g.id] || [];
   for (const l of [1, 2, 3]) if (eigen.filter(k => k.laag === l).length !== 3) f(`${g.naam}: laag ${l} moet 3 eigen kaarten hebben`);
   effecten(g.naam, g.roert, GOD);

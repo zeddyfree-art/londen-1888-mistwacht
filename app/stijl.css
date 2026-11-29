@@ -274,3 +274,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
   .opzet-grid { grid-template-columns: 1fr; overflow-y: auto; }
 }
 .nieuws { max-width: 520px; padding: 10px 14px; font-size: 15px; text-align: left; }
+
+/* geschilderde kringen en fiches (zwarte achtergrond valt weg door screen) */
+.k-krijt { position: absolute; inset: -4%; border-radius: 50%; background: url("art/kringen/kring-dicht.jpg") center / cover; mix-blend-mode: screen; opacity: .85; pointer-events: none; }
+.kring.open .k-krijt { background-image: url("art/kringen/kring-open.jpg"); opacity: 1; }
+.kring.kapot .k-krijt { opacity: .2; }
+.kring .k-schijf { background: radial-gradient(circle, rgba(16,24,38,.85) 55%, rgba(29,36,54,.6)); }
+.kring.open .k-schijf { background: radial-gradient(circle, rgba(255,242,192,.35) 0, rgba(240,168,58,.25) 40%, rgba(22,11,4,.4) 70%); }
+.fiche { display: inline-block; width: 26px; height: 26px; vertical-align: middle; margin-right: 6px; border-radius: 50%; background-size: 140%; background-position: center; mix-blend-mode: screen; }
+.fiche.groot { width: 42px; height: 42px; margin: 0; align-self: center; }
+.pips i.moed.vol { background: url("art/fiches/moed.jpg") center / 150%; border-color: var(--goud-licht); }
+.achtergrond.vast { position: fixed; }
+.regels-inhoud { position: relative; background: rgba(11,17,19,.82); border-radius: 6px; margin-top: 24px; margin-bottom: 24px; }
+.verslag-beeld { width: calc(100% + 48px); margin: -20px -24px 0; aspect-ratio: 3 / 1.25; background-size: cover; background-position: center; border-radius: 5px 5px 0 0; mask-image: linear-gradient(#000 60%, transparent); -webkit-mask-image: linear-gradient(#000 60%, transparent); }
+.verslag .volgende .portret { width: 72px; height: 72px; }
+.start .achtergrond::after { background: radial-gradient(ellipse at 50% 40%, rgba(11,17,19,.55), rgba(11,17,19,.2) 45%, rgba(11,17,19,.75) 90%); }

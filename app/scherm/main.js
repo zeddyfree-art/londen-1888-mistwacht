@@ -23,7 +23,7 @@ async function start() {
 export function startScherm() {
   const b = bewaard();
   app.innerHTML = `<div class="scherm start">
-    <div class="achtergrond" style="background-image:url('${art("scherm/big-ben.jpg")}')"></div>
+    <div class="achtergrond" style="background-image:url('${art("scherm/titel.jpg")}')"></div>
     <div class="inhoud">
       <div class="titel"><div class="boven">Londen 1888</div><h1>Mistwacht</h1><div class="onder">Samen houden jullie de wacht tot de dageraad.</div></div>
       <div class="startknoppen">
@@ -52,7 +52,7 @@ export function startScherm() {
 }
 
 export function regelsScherm(terug) {
-  app.innerHTML = `<div class="scherm scroll regels"><div class="regels-inhoud">${REGELS}
+  app.innerHTML = `<div class="scherm scroll regels"><div class="achtergrond vast" style="background-image:url('${art("scherm/uitleg.jpg")}')"></div><div class="regels-inhoud inhoud">${REGELS}
     <p><button class="knop" data-a="terug">Terug</button></p></div></div>`;
   app.onclick = e => { if (e.target.closest("[data-a=terug]")) terug(); };
 }
@@ -66,7 +66,7 @@ function opzetScherm() {
   const klaar = opzet.god !== null && opzet.helden.length > 0;
   const god = opzet.god && opzet.god !== "willekeurig" ? B.goden[opzet.god] : null;
   app.innerHTML = `<div class="scherm opzet">
-    <div class="achtergrond" style="background-image:url('${art(god ? god.art : "bord/londen.jpg")}')"></div>
+    <div class="achtergrond" style="background-image:url('${art(god ? god.art : "scherm/opzet.jpg")}')"></div>
     <div class="inhoud opzet-grid">
       <section class="o-god paneel">
         <header><h2>Kies een god</h2><button class="knop klein${opzet.god === "willekeurig" ? " aan" : ""}" data-a="god" data-id="willekeurig">Willekeurig</button></header>

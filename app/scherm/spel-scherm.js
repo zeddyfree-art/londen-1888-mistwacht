@@ -55,6 +55,7 @@ function voer(a) {
       S.verslag = {
         titel: "Big Ben slaat",
         slagen,
+        art: slagen.includes("god") ? "scherm/beurt-god.jpg" : "scherm/klokslag.jpg",
         tekst: `${regels.length ? `<ul class="verslag-lijst">${regels.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${S.g.keuze ? "" : `<p class="verslag-beurt">${beurtTekst(S.g)}</p>`}`,
         held: i,
       };
@@ -301,7 +302,7 @@ function kringHTML(k, j, h, actief) {
   const moet = k.spreuk && !k.open;
   const draai = k.open ? 0 : Math.max(0, 4 - k.nodig) * 90;
   return `<button class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" data-a="${actief ? "kring" : "detail"}" data-k="${j}">
-    <span class="k-schijf" style="--draai:${draai}deg"></span>
+    <span class="k-schijf" style="--draai:${draai}deg"></span><span class="k-krijt"></span>
     <span class="k-nr">${ROMEINS[j]}</span>
     ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open${k.bonus ? ` · +${k.bonus}` : ""}</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
     ${k.spreuk ? `<span class="kr-spreuk">${heldKaart(k.spreuk.id, { klein: true, verlicht: isVerlicht(h) })}</span>` : ""}
@@ -332,7 +333,7 @@ function klokHTML(g) {
 
 function godExtra(g) {
   const x = [];
-  if (g.god.id === "vathrun") x.push(`<span class="teken getij" title="Getij">Getij ${g.god.getij}/${g.god.vloedBij}</span>`);
+  if (g.god.id === "vathrun") x.push(`<span class="teken getij" title="Getij"><i class="fiche" style="background-image:url('${art("fiches/getij.jpg")}')"></i>Getij ${g.god.getij}/${g.god.vloedBij}</span>`);
   if (g.god.id === "ysmara") x.push(`<span class="teken" title="Doornwichten">Wichten ${g.inSpel.filter(m => m.id === "doornwicht").length}/${g.god.wichtenVerlies}</span>`);
   if (g.god.id === "morghast") x.push(`<span class="teken" title="Knekelput">Knekelput ${g.god.knekelput.length}</span>`);
   if (g.god.id === "nebet-ankhu") x.push(`<span class="teken" title="Vloeken over">Vloeken ${g.god.vloeken.length}</span>`);
@@ -355,11 +356,11 @@ function teken() {
   const fase = g.beurt?.fase;
 
   S.app.innerHTML = `<div class="spel${doelModus ? " doelmodus" : ""}${isVerlicht(h) ? " held-verlicht" : ""}">
-    <div class="achtergrond zacht" style="background-image:url('${art(gd.art)}')"></div>
+    <div class="achtergrond zacht" style="background-image:url('${art(gd.veld || gd.art)}')"></div>
     <header class="balk">
       <button class="knop klein stil" data-a="menu">Menu</button>
       ${klokHTML(g)}
-      <span class="teken londen" title="Londen">Londen <b>${g.londen.leven}</b>/${g.londen.max}</span>
+      <span class="teken londen" title="Londen"><i class="fiche" style="background-image:url('${art("fiches/londen.jpg")}')"></i>Londen <b>${g.londen.leven}</b>/${g.londen.max}</span>
       ${godExtra(g)}
       <span class="ronde muted">beurt ${g.beurt?.nr || 0}</span>
       <button class="knop klein stil" data-a="log">Logboek</button>
@@ -400,7 +401,7 @@ function teken() {
         ${h.gespeeld.length ? `<div class="gespeeld">${h.gespeeld.map(k => heldKaart(k.id, { klein: true })).join("")}</div>` : ""}
       </div>
       <div class="sp-acties">
-        <div class="ether" title="Ether"><b>${ether}</b><small>Ether${h.kringEther ? ` (${h.kringEther} voor kringen)` : ""}</small></div>
+        <div class="ether" title="Ether"><i class="fiche groot" style="background-image:url('${art("fiches/ether.jpg")}')"></i><b>${ether}</b><small>Ether${h.kringEther ? ` (${h.kringEther} voor kringen)` : ""}</small></div>
         <div class="stapels muted">stapel ${h.stapel.length} · afleg ${h.afleg.length}</div>
         ${actief ? `<button class="knop klein stil" data-a="alles">Speel kristallen</button>
           <button class="knop" data-a="verder">${fase === "uitspreken" ? (moetUitspreken(g, toon) ? "Eerst uitspreken" : "Naar hoofdfase") : "Einde beurt"}</button>` : ""}
@@ -470,8 +471,8 @@ function detailHTML() {
 function verslagHTML(v) {
   const g = S.g;
   const slagen = (v.slagen || []).map(s => s === "god" ? `<i class="slag god" style="background-image:url('${art(B.goden[g.god.id].art)}')"></i>` : s === "joker" ? `<i class="slag joker">?</i>` : `<i class="slag" style="background-image:url('${art(B.helden[g.helden[s].id].art)}')"></i>`).join("");
-  return `<div class="laag verslag">${v.art ? `<div class="achtergrond" style="background-image:url('${art(v.art)}')"></div>` : ""}
-    <div class="modaal paneel"><h2>${esc(v.titel)}</h2>${slagen ? `<div class="klok groot">${slagen}</div>` : ""}${v.tekst}
+  return `<div class="laag verslag">
+    <div class="modaal paneel">${v.art ? `<div class="verslag-beeld" style="background-image:url('${art(v.art)}')"></div>` : ""}<h2>${esc(v.titel)}</h2>${slagen ? `<div class="klok groot">${slagen}</div>` : ""}${v.tekst}
     ${v.held != null ? `<div class="volgende">${heldPortret(g.helden[v.held].id, "groot")}</div>` : ""}
     <button class="knop goud" data-a="verslag-dicht">${v.einde ? "Naar het begin" : g.keuze ? "Verder" : "Ik ben er klaar voor"}</button></div></div>`;
 }

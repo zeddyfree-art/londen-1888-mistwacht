@@ -1,5 +1,7 @@
 # Beeldopdracht: Londen 1888: Mistwacht
 
+**Stand 29 november 2026: alles uit deel A en B is gemaakt en staat in `art/`.** Deel A en B1 zijn in het spel gekoppeld; B2–B4 worden gekoppeld zodra fase 3 en 4 de kaarten toevoegen. Nog open: A10.
+
 *29 november 2026.* Alle beelden die Mistwacht nu mist (**deel A**), en alles wat we verwachten nodig te hebben voor fase 2 tot en met 4 (**deel B**). Wat hier niet staat, is er al (art uit Londen 1888 en Het Kaartspel) of wordt in CSS getekend.
 
 ## Samenvatting
@@ -27,7 +29,7 @@ Volgorde als het abonnement bijna afloopt: **A6 → A7 → A3 → A5 → A1 → 
 ## Wat je níet hoeft te maken
 
 - **Helden.** Alle 28 portretten staan al in `art/helden/`. De eigen beginkaarten van de 20 helden voor fase 3 gebruiken de voorwerpen in `art/persoonlijk/` (52 stuks).
-- **Goden.** Alle 12 portretten (`goden/`) en 11 van de 12 Scheurbeelden (`scheur/`) zijn er. Alleen die van Ysmara ontbreekt (A2).
+- **Goden.** Alle 12 portretten (`goden/`) zijn er. Scheurbeelden (`scheur/`) zijn er voor 10 goden; Ysmara (A2, gemaakt) en Morghast (A10) ontbraken.
 - **Monsters van de 8 andere goden.** Alle 62 monsters en de 12 epische monsters staan in `art/monsters/`.
 - **Artefacten.** In `art/spullen/` en `art/artefacten/` staan nog tientallen ongebruikte voorwerpen.
 - **Spreuken.** 10 spreukbeelden uit Het Kaartspel zijn nog vrij (doodsmasker, gebed-mercurius, goud-uit-lood, helderziendheid, henochiaanse-aanroeping, ogen-nacht, spiegelgang, sympathiepop, wake-van-de-wachter, zegen-dunstan).
@@ -200,6 +202,16 @@ Op een **zuiver zwarte achtergrond** (het spel zet ze er met een lichtfilter op,
 | `fiches/moed.png` | a small round gold medal with a lantern embossed on it, warm glint, seen straight on, pure black background |
 | `fiches/londen.png` | a small round brass token embossed with the silhouette of Big Ben and the dome of St Paul's, seen straight on, pure black background |
 | `fiches/getij.png` | a small round tin token showing stylised waves of the Thames, a drop of water on it, seen straight on, pure black background |
+
+---
+
+## A10. Speelveld van Morghast (1) — nog te maken
+
+1:1, 1024 × 1024. Zelfde gebruik als A2.
+
+| Bestand | Prompt |
+|---|---|
+| `scheur/morghast.png` | a rift torn open in the floor of a railway tunnel under the City of London, below it a vast pit of bones packed in white lime going down into darkness, something enormous and pale curled asleep at the bottom, workmen's lanterns and abandoned shovels at the edge |
 
 ---
 
