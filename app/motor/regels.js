@@ -15,10 +15,12 @@ export function log(g, tekst) {
 }
 
 export function nieuweKaart(g, id) { return { uid: g.volg++, id }; }
-export function kaartDef(k) { return B.kaarten[k.id]; }
+export function kaartDef(k) { return k ? B.kaarten[k.id] : undefined; }
 export function godDef(k) { return B.godkaarten[k.id]; }
 
-export function isVerlicht(h) { return h.geest <= Math.floor(h.maxGeest / 2); }
+// Verlicht: Geest op de helft of lager (sommige helden eerder, zie verlichtDrempel in helden.json).
+export function verlichtGrens(h) { return Math.floor(h.maxGeest * (h.verlichtDrempel || 0.5)); }
+export function isVerlicht(h) { return h.geest <= verlichtGrens(h); }
 export function levend(g) { return g.helden.map((h, i) => i).filter(i => !g.helden[i].bezweken); }
 
 export function naam(g, i) { return B.helden[g.helden[i].id].naam; }
@@ -78,7 +80,7 @@ export function gruwelHeld(g, i, n, bron) {
   log(g, `${naam(g, i)} krijgt ${n} Gruwel${bron ? ` (${bron})` : ""}.`);
   if (!wasVerlicht && isVerlicht(h)) { ev(g, { t: "verlicht", held: i }); log(g, `${naam(g, i)} is Verlicht.`); }
   if (h.geest <= 0) {
-    const soorten = Object.values(B.kaarten).filter(k => k.soort === "waanzin");
+    const soorten = Object.values(B.kaarten).filter(k => k.groep === "waanzin");
     const w = nieuweKaart(g, soorten[g.waanzinTeller++ % soorten.length].id);
     h.afleg.push(w);
     h.geest = Math.floor(h.maxGeest / 2);
@@ -123,16 +125,17 @@ export function bezwijk(g, i) {
 }
 
 // Schade van een held aan de god of een monster.
-export function doeSchade(g, doel, n, { stil = false } = {}) {
+export function doeSchade(g, doel, n, { stil = false, schildBreker = false } = {}) {
   if (doel !== "god") {
     const m = g.inSpel.find(x => x.uid === doel && godDef(x).soort === "monster");
     if (!m) doel = "god";
     else {
-      if (m.schild > 0) {
+      if (m.schild > 0 && !schildBreker) {
         m.schild--;
         ev(g, { t: "schild", uid: m.uid });
         log(g, `Het schild van ${godDef(m).naam} vangt de klap op.`);
       } else if (n > 0) {
+        if (m.schild > 0) { m.schild--; ev(g, { t: "schild", uid: m.uid }); log(g, `Het schild van ${godDef(m).naam} breekt.`); }
         m.leven = Math.max(0, m.leven - n);
         ev(g, { t: "monster", uid: m.uid, n: -n });
         log(g, `${godDef(m).naam} krijgt ${n} schade.`);
@@ -143,6 +146,13 @@ export function doeSchade(g, doel, n, { stil = false } = {}) {
     }
   }
   if (n <= 0) return;
+  if (g.god.kudde > 0) {
+    const weg = Math.min(g.god.kudde, n);
+    g.god.kudde -= weg; n -= weg;
+    ev(g, { t: "kudde", n: -weg });
+    log(g, `De Kudde vangt ${weg} schade op (${g.god.kudde} over).`);
+    if (n <= 0) return;
+  }
   g.god.leven = Math.max(0, g.god.leven - n);
   ev(g, { t: "god", n: -n });
   log(g, `${B.goden[g.god.id].naam} krijgt ${n} schade.`);
@@ -153,6 +163,8 @@ export function monsterDood(g, m) {
   g.inSpel = g.inSpel.filter(x => x.uid !== m.uid);
   ev(g, { t: "dood", uid: m.uid });
   log(g, `${godDef(m).naam} is verslagen.`);
+  const bijSterven = godDef(m).bijSterven;
+  if (bijSterven) g.rij.push(...bijSterven.map(e => ({ soort: "effect", e, bron: `${godDef(m).naam} sterft`, uitleg: godDef(m).tekst })));
   if (m.id === "doornwicht") return;
   if (g.god.id === "morghast") { g.god.knekelput.push({ id: m.id }); log(g, `${godDef(m).naam} valt in de knekelput.`); }
   else g.godAfleg.push({ uid: m.uid, id: m.id });

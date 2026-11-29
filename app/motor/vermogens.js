@@ -6,12 +6,37 @@ import { B } from "./bibliotheek.js";
 import { log, naam, trek, geefMoed, herstelHeld, londenHerstel, doeSchade, kaartDef, ev } from "./regels.js";
 import { spelerEffecten, effectenVan } from "./effecten.js";
 
+// Effecten die een keuze van de speler vragen, en welke.
+const VRAAG_PER_EFFECT = {
+  schade: ["doel"], stil: ["doel"], versla: ["doel"], monsterOnderop: ["doel"], spreekUit: ["kring", "doel"],
+  afstemAnder: ["bondgenoot", "kring"], bezieling: ["bondgenoot", "kring"], gratisKoop: ["stapel"],
+  vernietigVoorSchade: ["vernietigLijst", "doel"], aflegVoorTrek: ["afleg", "bondgenoot"],
+};
+
+export function vraagtVanEffecten(lijst) {
+  const v = new Set();
+  for (const e of lijst || []) {
+    for (const x of VRAAG_PER_EFFECT[e.soort] || []) v.add(x);
+    if (e.wie === "bondgenoot" || ["aflegNaarHand", "herstelPerOpenPoort"].includes(e.soort)) v.add("bondgenoot");
+    if (e.soort === "spreekUit" && e.vanAnder) v.add("bondgenoot");
+    if (e.soort === "spreekUit" && e.oudePoort) v.delete("kring");
+  }
+  return [...v];
+}
+
 export function moedVol(g, i) {
   const h = g.helden[i];
   return h.moed >= B.helden[h.id].vermogen.moed;
 }
 
 // Wat het vermogen nodig heeft van de speler: gebruikt door het scherm.
+// Wat een vermogen nodig heeft: eigen lijst (oude helden) of afgeleid uit de effecten (nieuwe helden).
+export function vraagtVan(id) {
+  if (VRAAGT[id]) return VRAAGT[id];
+  const v = B.helden[id].vermogen;
+  if (v.opties) return ["optie"];
+  return vraagtVanEffecten(v.effecten);
+}
 export const VRAAGT = {
   "ambrose-pell": [],
   "bridie-kavanagh": ["spreuk", "doel"],
@@ -68,9 +93,16 @@ export function gebruikVermogen(g, i, a) {
       g.helden.forEach((_, j2) => herstelHeld(g, j2, 0, 1));
       break;
     }
-    default: throw new Error("Onbekend vermogen.");
+    default: {
+      if (!v.effecten && !v.opties) throw new Error("Onbekend vermogen.");
+      const effecten = v.opties ? v.opties[a.optie ?? 0].effecten : v.effecten;
+      h.moed = 0;
+      log(g, `${naam(g, i)} gebruikt ${v.naam}.`);
+      spelerEffecten(g, effecten, { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, kring: a.kring, stapel: a.stapel,
+        vernietigLijst: a.vernietigLijst, afleg: a.afleg, kaart: null, bonus: 0 });
+    }
   }
-  h.moed = 0;
+  if (VRAAGT[id]) h.moed = 0;
   ev(g, { t: "vermogen", held: i });
 }
 

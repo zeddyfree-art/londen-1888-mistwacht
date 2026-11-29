@@ -8,5 +8,6 @@ export const EXTRA_ART = [
 export const GELUIDEN = [
   "kaart", "klik", "spreuk", "treffer", "blok", "dood", "monster", "onheil", "gevaar", "goed", "slecht",
   "schat", "slag", "scheur", "verlicht", "winst", "verlies", "ramp", "muziek", "sfeer-start",
-  "sfeer-vathrun", "sfeer-morghast", "sfeer-ysmara", "sfeer-nebet-ankhu",
+  "sfeer-vathrun", "sfeer-morghast", "sfeer-ysmara", "sfeer-nebet-ankhu", "sfeer-azh-ilareth", "sfeer-ommeth", "sfeer-karathos",
+  "sfeer-ulvereth", "sfeer-sirrhae", "sfeer-ouroch", "sfeer-yth-nemora", "sfeer-gul-marrach",
 ];

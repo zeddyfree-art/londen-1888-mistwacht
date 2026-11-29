@@ -12,6 +12,10 @@ const VAST = {
   londenHerstel: "londen", gruwelZelf: "geest", schadeZelf: "lichaam", londenSchade: "londen",
   etherKwijt: "ether", zieGod: "god", afstemGratis: "poort", spreukTerug: "terug",
   verbanWaanzin: "vernietig", vernietigKaart: "vernietig", vernietigZelf: "vernietig", schadeBonus: "schade",
+  afstemAnder: "poort", stil: "overslaan", korting: "ether", versla: "monster", monsterOnderop: "monster", godOnderop: "god",
+  gratisKoop: "ether", herhaalKristal: "ether", aflegNaarHand: "terug", bovensteSpreuk: "terug", bekijkBovenste: "trek", rotzooiWeg: "vernietig",
+  klokKijk: "voorwaarde", aflegVoorTrek: "trek", vernietigVoorSchade: "vernietig", teken: "poort", bezieling: "moed", herstelPerOpenPoort: "lichaam",
+  spreekUit: "schade",
 };
 
 function munt(naam, n, titel = LABEL[naam], beeld = `symbolen/${naam}.png`) {
@@ -28,6 +32,9 @@ function effect(e) {
   }
   const teken = VAST[e.soort];
   if (!teken) return "";
+  if (e.soort === "vernietigVoorSchade") return munt("vernietig", `≤${e.max}`) + munt("schade", `${e.per}×`);
+  if (e.soort === "stil") return munt("overslaan");
+  if (["versla", "monsterOnderop", "godOnderop", "rotzooiWeg", "bekijkBovenste", "klokKijk", "teken", "bezieling", "spreekUit", "herhaalKristal", "aflegNaarHand", "bovensteSpreuk", "gratisKoop", "afstemAnder"].includes(e.soort)) return munt(teken, e.n ?? null);
   const negatief = e.soort === "gruwelZelf" || e.soort === "schadeZelf" || e.soort === "londenSchade";
   let uitkomst = munt(teken, negatief ? `−${e.n}` : e.n);
   if (e.naKristal) uitkomst += munt("voorwaarde", `+${e.naKristal}`);
@@ -41,10 +48,16 @@ function effecten(lijst) {
 }
 
 export function kaartSymbolen(d, verlicht) {
-  let uitvoer = d.opties ? d.opties.map(o => effecten(o.effecten)).join('<span class="mt-of">/</span>') : effecten((verlicht ? d.verlicht : d.effecten) || []);
+  // Occulte kaarten: twee rijen. Boven het gewone effect, onder het Verlicht-effect (☾). De rij die nu geldt, licht op.
+  if (d.occult && d.verlicht) {
+    return `<span class="mt-symbolen mt-twee" aria-hidden="true">
+      <span class="mt-rij${verlicht ? " uit" : " aan"}">${effecten(d.effecten || [])}</span>
+      <span class="mt-rij mt-verlicht-rij${verlicht ? " aan" : " uit"}"><span class="mt-maan">☾</span>${effecten(d.verlicht)}</span>
+    </span>`;
+  }
+  let uitvoer = d.opties ? d.opties.map(o => effecten(o.effecten)).join('<span class="mt-of">/</span>') : effecten(d.effecten || []);
   if (d.soort === "waanzin") uitvoer = munt("vernietig") + munt("ether", VERBAN_PRIJS);
   if (d.extra || d.zolangVoorbereid) uitvoer += munt("voorwaarde");
-  if (d.occult && d.verlicht) uitvoer += munt("verlicht");
   return `<span class="mt-symbolen" aria-hidden="true">${uitvoer}</span>`;
 }
 
@@ -57,6 +70,12 @@ function monsterEffect(e) {
     case "getij": return munt("getij", `+${e.n}`, "Het getij stijgt", "fiches/getij.jpg");
     case "wicht": return munt("monster", `+${e.n}`, "Er komen doornwichten bij");
     case "vloek": return munt("vloek", null, "Geeft een Vloek", "vloeken/vloek-scarabee.jpg");
+    case "kudde": return munt("god", `+${e.n}`, "De Kudde groeit");
+    case "splinter": return munt("god", `+${e.n}`, "Er komt een Splinter bij");
+    case "koers": return munt("ether", `+${e.n}`, "De koers stijgt");
+    case "leugen": return munt("vernietig", null, "Er komt een Leugen in de markt");
+    case "weer": return munt("voorwaarde", null, "Er valt een harde weerkaart");
+    case "betover": return munt("moed", `−${e.n}`, "Betovering: de held met de meeste Moed verliest Moed");
     default: return munt("voorwaarde", null, "Lees het effect in de kaartdetails");
   }
 }

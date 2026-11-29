@@ -6,6 +6,10 @@ import { kaartSymbolen, monsterSymbolen } from "./symbolen.js";
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const art = p => `art/${p}`;
 
+export function verstoorPrijs(v) {
+  return [v.ether && `${v.ether} Ether`, v.kaarten && `${v.kaarten} kaarten afleggen`, v.moed && `${v.moed} Moed`, v.lichaam && `${v.lichaam} Lichaam`].filter(Boolean).join(", ");
+}
+
 const SOORT = { kristal: "Kristal", artefact: "Artefact", spreuk: "Spreuk", waanzin: "Waanzin", vloek: "Vloek" };
 const GODSOORT = { onheil: "Onheil", monster: "Monster", ritueel: "Ritueel" };
 
@@ -19,17 +23,20 @@ export function heldKaart(id, opts = {}) {
     ${d.kost || d.groep === "markt" ? `<span class="k-kost">${d.kost}</span>` : ""}
     <span class="k-naam">${esc(d.naam)}</span>
     <span class="k-soort">${SOORT[d.soort]}${d.occult ? " · occult" : ""}</span>
-    <span class="k-tekst">${esc(tekst)}${d.occult && d.verlichtTekst && !verlicht && !opts.klein ? `<span class="k-verlicht">Verlicht: ${esc(d.verlichtTekst)}</span>` : ""}</span>
+    ${d.occult && d.verlichtTekst && !opts.klein
+      ? `<span class="k-tekst k-tweeregels"><span class="k-regel${verlicht ? " uit" : " aan"}">${esc(d.tekst)}</span><span class="k-regel k-verlicht${verlicht ? " aan" : " uit"}"><b>☾ Verlicht:</b> ${esc(d.verlichtTekst)}</span></span>`
+      : `<span class="k-tekst">${esc(tekst)}</span>`}
     ${opts.over != null ? `<span class="k-over">${opts.over}×</span>` : ""}
   </span>`;
 }
 
 // Hand en markt delen dezelfde tegel. Een kaartdetail toont de volledige tekst.
-export function kaartTegel(d, { over, effect = false, compact = false, hand = false, verlicht = false } = {}) {
+export function kaartTegel(d, { over, effect = false, compact = false, hand = false, verlicht = false, prijs = d.kost } = {}) {
   const verlichtActief = d.occult && verlicht && d.verlicht;
   return `<span class="markt-tegel k-${d.soort}${compact ? " met-symbolen" : ""}${verlichtActief ? " is-verlicht" : ""}">
     <span class="mt-beeld"><img src="${art(d.art)}" alt="" decoding="async" draggable="false">
-      ${hand ? "" : `<span class="mt-kost" aria-label="${d.kost} Ether">${d.kost}</span>`}${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
+      ${hand ? "" : `<span class="mt-kost${prijs > d.kost ? " duurder" : prijs < d.kost ? " goedkoper" : ""}" aria-label="${prijs} Ether">${prijs}</span>`}
+      ${d.occult ? `<span class="mt-occult${verlichtActief ? " aan" : ""}" title="Occult: sterker als je Verlicht bent">☾</span>` : ""}${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
     </span>
     ${compact ? kaartSymbolen(d, verlichtActief) : `<span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
       ${effect ? `<span class="mt-effect">${esc(d.tekst)}</span>` : ""}
@@ -55,7 +62,7 @@ export function godKaart(m, opts = {}) {
     <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
     <span class="k-naam">${esc(d.naam)}</span>
     <span class="k-soort">${GODSOORT[d.soort]}${d.laag ? ` · laag ${d.laag}` : ""}</span>
-    ${opts.compact ? "" : `<span class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${d.verstoren.ether} Ether</span>` : ""}</span>`}
+    ${opts.compact ? "" : `<span class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${verstoorPrijs(d.verstoren)}</span>` : ""}</span>`}
     ${d.soort === "monster" ? `<span class="k-leven">${zelf ? m.leven : d.leven}</span>` : ""}
     ${d.soort === "monster" && (zelf ? m.schild : d.schild) ? `<span class="k-schild">${zelf ? m.schild : d.schild}</span>` : ""}
     ${d.soort === "ritueel" ? `<span class="k-teller">${zelf ? m.teller : d.teller}</span>` : ""}

@@ -555,3 +555,26 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .keuze-uitleg { max-width: 480px; margin: 0; font-size: 17px; }
 .vernietig-lijst { max-height: 52vh; overflow-y: auto; width: 100%; }
 .vernietig-lijst h4 { margin: 5px 0; font-family: var(--display); color: var(--goud-licht); }
+
+/* fase 3: bijzondere poorten, Leugens, godtellers, Verlicht */
+.k-kenmerk { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; line-height: 1.15; text-align: center;
+  padding: 1px 6px; border-radius: 6px; background: rgba(20,14,6,.92); color: var(--goud-licht); border: 1px solid var(--goud); pointer-events: none; z-index: 2; }
+.k-kenmerk.bezield { border-color: var(--ether); color: var(--ether); box-shadow: 0 0 8px rgba(127,214,208,.5); }
+.mstapel { position: relative; }
+.mstapel.leugen .markt-tegel { outline: 2px dashed #c9a0e8; outline-offset: -2px; }
+.leugen-label { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 0 6px; border-radius: 6px; background: #4b2266; color: #f1e3ff; }
+.mt-kost.duurder { background: var(--bloed); color: #fff; }
+.mt-kost.goedkoper { background: #2f6b46; color: #fff; }
+.teken.gevaar { border-color: var(--bloed); color: #ffb3a8; }
+.mt-occult { position: absolute; top: 3px; left: 4px; font-size: 15px; color: #c9a0e8; text-shadow: 0 1px 3px #000; }
+.mt-occult.aan { color: #fff; text-shadow: 0 0 8px var(--violet); }
+.mt-symbolen.mt-twee { display: grid; gap: 2px; }
+.mt-rij { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; justify-content: center; border-radius: 6px; padding: 1px 2px; }
+.mt-rij.uit { opacity: .38; filter: grayscale(.7); }
+.mt-verlicht-rij { background: rgba(155,95,208,.16); }
+.mt-verlicht-rij.aan { background: rgba(155,95,208,.45); box-shadow: 0 0 10px var(--violet-gloed); }
+.mt-maan { color: #e3c9ff; font-size: 14px; margin-right: 2px; }
+.k-tweeregels { display: grid; gap: .3em; }
+.k-regel.uit { opacity: .45; }
+.k-regel.k-verlicht { display: block; color: #4b1d66; font-style: normal; padding: .15em .3em; border-radius: 5px; background: rgba(155,95,208,.15); }
+.k-regel.k-verlicht.aan { background: rgba(155,95,208,.35); font-weight: 700; }

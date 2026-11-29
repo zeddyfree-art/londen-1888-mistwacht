@@ -56,7 +56,7 @@ Zie `ontwerp/regels.md` voor de volledige spelregels zoals de motor ze uitvoert,
 - Trekstapel en aflegstapel bekijken. Zelf kiezen in welke volgorde gespeelde kaarten worden afgelegd.
 - Sfeermuziek per god (staat al in `art/geluid/sfeer-*.mp3`).
 
-### Fase 3 — Meer inhoud
+### Fase 3 — Meer inhoud (klaar, 29 nov 2026)
 - Alle 12 goden, elk met eigen mechaniek uit Londen 1888 (Ouroch's klokslagen, Gul-Marrach's koers, Sirrhae's bekoring, …).
 - Alle 28 helden met eigen beginkaart en vermogen.
 - Markt naar ±60 kaarten. Marktvoorstellen ("Beginners", "Veel ether", "Verlichting").

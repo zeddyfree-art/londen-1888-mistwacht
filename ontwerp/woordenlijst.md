@@ -30,6 +30,11 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Teller** | Hoeveel godbeurten een ritueel nog nodig heeft. |
 | **Getij** | Teller van Vathrûn. Vol = Vloed. |
 | **Vloed** | Het gevolg van een vol Getij. Het water trekt door Londen en het Getij loopt terug. |
+| **Teken** | Kerf in de Oude poort van Septimus Crane. +1 schade per Teken, hoogstens 3. |
+| **Kudde** | Schild van Ommeth. Schade aan de god haalt eerst Kudde weg. |
+| **Splinter** | Stuk van Karathos. Bij 7 Splinters verliezen de helden. |
+| **Koers** | Extra prijs in de markt bij Gul-Marrach, +0 tot +3. |
+| **Korting** | Een kaart in de markt kost deze beurt minder. |
 
 ## Handelingen
 
@@ -47,6 +52,8 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Omdraaien** | Je trekstapel is op: de aflegstapel wordt de nieuwe trekstapel, **zonder schudden**. |
 | **Verstoren** | Een ritueel weghalen door te betalen. |
 | **Stil** | Een monster slaat zijn volgende doorlopende effect over. |
+| **Betoverd** | Een held verliest Moed door Sirrhae. Ontbrekende Moed betaal je met Lichaam. |
+| **Splinter roven** | Ether betalen om bij Karathos een Splinter terug te nemen. |
 | **Roert zich** (unleash) | De god doet zijn eigen effect. |
 | **Bezwijken** (exhausted) | Lichaam op 0. |
 | **Herstellen** | Lichaam, Geest of Leven terugkrijgen, nooit boven het maximum. |
@@ -59,8 +66,15 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Kristal** (gem) | Kaart die Ether geeft. |
 | **Artefact** (relic) | Kaart met een direct effect. |
 | **Spreuk** (spell) | Kaart die je voorbereidt en uitspreekt. |
-| **Occult** | Spreuk of kristal die sterker is als je Verlicht bent. |
-| **Verlicht** | Je Geest staat op de helft of lager. |
+| **Occult** | Spreuk of kristal die sterker is als je Verlicht bent. Herken je aan ☾. |
+| **Verlicht** | Je Geest staat op de helft of lager (bij sommige helden een andere grens). |
+| **Bezieling** | Merkteken op een Poort (Cordelia Vane). Wie daar een spreuk uitspreekt, krijgt 1 Moed. |
+| **Oude poort** | Poort van Septimus Crane die Tekens draagt. |
+| **Wachtpoort** | Poort van Tobias Hale. Een spreuk daaruit laat Londen 1 herstellen. |
+| **Hemelpoort** | Laatste Poort van Pema Lhamo. +2 schade als hij open is. |
+| **Leugen** | Dode kaart van Yth-Nemora. Ligt verstopt bovenop een marktstapel. |
+| **Weerkaart** | Kaart van Ulvereth. Elke godenbeurt valt er een; zacht of hard. |
+| **Extra slag**, **dertiende slag** | Extra godenbeurt van Ouroch die één keer slaat. |
 | **Waanzin** | Dode kaart die je krijgt als je Geest op 0 valt. Verbannen kost 2 Ether. |
 | **Vloek** | Kaart van Nebet-Ankhu. Speel hem: hij werkt (slecht) en wordt verbannen. |
 | **Markt** (supply) | De stapels waaruit je koopt. Standaard negen, met minstens één stapel per soort. |

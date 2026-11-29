@@ -3,8 +3,9 @@
 
 import { B } from "./bibliotheek.js";
 import { kaartDef, godDef, openKost, isVerlicht, MOED_PRIJS, VERBAN_PRIJS } from "./regels.js";
-import { kanVoorbereiden, moetUitspreken } from "./spel.js";
-import { moedVol, VRAAGT } from "./vermogens.js";
+import { kanVoorbereiden, moetUitspreken, marktPrijs } from "./spel.js";
+import { moedVol, VRAAGT, vraagtVan } from "./vermogens.js";
+import { isDodeKaart } from "./effecten.js";
 
 // Hoe gevaarlijk is een monster? (schade per beurt, ruwweg)
 function dreiging(m) {
@@ -15,6 +16,7 @@ function dreiging(m) {
     else if (e.soort === "londen") t += e.n * 1.2;
     else if (e.soort === "schade") t += e.n * (e.doel === "elk" ? 2 : 1);
     else if (e.soort === "gruwel") t += e.n * 0.7;
+    else if (["splinter", "koers", "leugen", "kudde", "extraSlag"].includes(e.soort)) t += 3;
     else t += 2;
   }
   return t;
@@ -36,7 +38,7 @@ export function kiesDoel(g, n) {
 
 function schadeVan(g, i, def) {
   const lijst = def.occult && def.verlicht && isVerlicht(g.helden[i]) ? def.verlicht : def.effecten || [];
-  return lijst.filter(e => e.soort === "schade").reduce((s, e) => s + e.n, 0);
+  return lijst.filter(e => e.soort === "schade" || e.soort === "vernietigVoorSchade").reduce((s, e) => s + (e.n ?? e.per), 0);
 }
 
 function zwaksteHeld(g, wat = "lichaam") {
@@ -68,9 +70,65 @@ function parametersVoor(g, i, def, uitgesloten = []) {
     const kandidaten = stapel.filter(x => !uitgesloten.includes(x.uid));
     p.vernietig = (kandidaten.find(x => kaartDef(x).soort === "waanzin") || kandidaten.find(x => x.id === "kwarts" && (def.soort === "spreuk" || h.ether >= 3)))?.uid;
   }
-  if (effecten.some(e => e.soort === "schade")) p.doel = kiesDoel(g, schadeVan(g, i, def) || 2);
+  if (effecten.some(e => e.soort === "schade" || e.soort === "vernietigVoorSchade")) p.doel = kiesDoel(g, schadeVan(g, i, def) || 2);
   if (def.opties) p.optie = 0;
+  extraParameters(g, i, effecten, p, uitgesloten);
   return p;
+}
+
+const dreigendsteMonster = g => monsters(g).sort((a, b) => dreiging(b) - dreiging(a))[0];
+
+// Keuzes voor de nieuwere effecten (fase 3).
+function extraParameters(g, i, effecten, p, uitgesloten = []) {
+  const h = g.helden[i];
+  const heeft = s => effecten.find(e => e.soort === s);
+  if (heeft("stil") && !p.doel) p.doel = dreigendsteMonster(g)?.uid ?? "god";
+  if (heeft("stil") && p.doel === "god") p.doel = dreigendsteMonster(g)?.uid ?? "god";
+  const versla = heeft("versla");
+  if (versla) p.doel = monsters(g).filter(m => m.leven <= versla.max).sort((a, b) => dreiging(b) - dreiging(a))[0]?.uid ?? null;
+  if (heeft("monsterOnderop")) p.doel = dreigendsteMonster(g)?.uid ?? null;
+  const koop = heeft("gratisKoop");
+  if (koop) {
+    const opties = g.markt.map((m, j) => ({ j, d: B.kaarten[m.id], m })).filter(x => x.m.over > 0 && !x.m.leugen && x.d.kost <= koop.max && (!koop.alleen || x.d.soort === koop.alleen));
+    p.stapel = opties.sort((a, b) => b.d.kost - a.d.kost)[0]?.j ?? null;
+  }
+  if (heeft("aflegVoorTrek")) p.afleg = h.hand.find(k => !uitgesloten.includes(k.uid) && isDodeKaart(k))?.uid;
+  if (heeft("vernietigVoorSchade")) {
+    const weg = h.hand.filter(k => !uitgesloten.includes(k.uid)).filter(k => isDodeKaart(k) || k.id === "kwarts" || k.id === "vonk")
+      .sort((a, b) => (isDodeKaart(b) ? 1 : 0) - (isDodeKaart(a) ? 1 : 0)).slice(0, 2);
+    p.vernietigLijst = weg.map(k => k.uid);
+  }
+  if (heeft("bekijkBovenste")) p.bovensteAfleggen = !!(h.stapel[0] && (isDodeKaart(h.stapel[0]) || h.stapel[0].id === "kwarts"));
+  if (heeft("klokKijk")) p.klokOnderop = String(g.klok.stapel[0]).startsWith("god");
+  if (heeft("afstemAnder")) {
+    const kand = g.helden.flatMap((x, j) => x.kringen.map((k, kr) => ({ j, kr, k }))).filter(x => !x.k.open && !x.k.kapot)
+      .sort((a, b) => a.k.nodig - b.k.nodig);
+    if (kand[0]) { p.bondgenoot = kand[0].j; p.kring = kand[0].kr; }
+  }
+  const bez = heeft("bezieling");
+  if (bez && !bez.weg) {
+    const kand = g.helden.flatMap((x, j) => x.kringen.map((k, kr) => ({ j, kr, k }))).filter(x => x.k.open && !x.k.bezield && !x.k.kapot);
+    if (kand[0]) { p.bondgenoot = kand[0].j; p.kring = kand[0].kr; } else p.ongeldig = true;
+  }
+  if (bez?.weg) {
+    const kand = g.helden.flatMap((x, j) => x.kringen.map((k, kr) => ({ j, kr, k }))).filter(x => x.k.bezield && !x.k.kapot);
+    if (kand[0]) { p.bondgenoot = kand[0].j; p.kring = kand[0].kr; } else p.ongeldig = true;
+  }
+  const uit = heeft("spreekUit");
+  if (uit && !uit.oudePoort) {
+    const kand = g.helden.flatMap((x, j) => x.kringen.map((k, kr) => ({ j, kr, k })))
+      .filter(x => x.k.spreuk && (uit.vanAnder || x.j === i) && (!uit.dezeBeurt || x.k.dezeBeurt))
+      .sort((a, b) => schadeVan(g, b.j, kaartDef(b.k.spreuk)) - schadeVan(g, a.j, kaartDef(a.k.spreuk)));
+    if (kand[0]) { p.bondgenoot = kand[0].j; p.kring = kand[0].kr; p.doel = kiesDoel(g, schadeVan(g, kand[0].j, kaartDef(kand[0].k.spreuk)) + (uit.bonus || 0)); }
+    else p.ongeldig = true;
+  }
+  if (uit?.oudePoort) {
+    const k = h.kringen.find(x => x.oud);
+    if (!k?.spreuk) p.ongeldig = true; else p.doel = kiesDoel(g, schadeVan(g, i, kaartDef(k.spreuk)) + k.bonus);
+  }
+  if (heeft("herhaalKristal") && !h.gespeeld.some(k => kaartDef(k).soort === "kristal")) p.ongeldig = true;
+  if ((versla || heeft("monsterOnderop")) && p.doel == null) p.ongeldig = true;
+  if (koop && p.stapel == null) p.ongeldig = true;
 }
 
 const waarde = k => k.kost + (k.soort === "spreuk" ? 0.5 : 0);
@@ -93,11 +151,14 @@ export function botActie(g) {
   // 1. Vloeken eerst kwijt, dan kristallen en artefacten.
   const vloek = h.hand.find(k => kaartDef(k).soort === "vloek");
   if (vloek) return { type: "speel", kaart: vloek.uid };
-  const speelbaar = h.hand.filter(k => ["kristal", "artefact"].includes(kaartDef(k).soort));
+  const speelbaar = h.hand.filter(k => ["kristal", "artefact"].includes(kaartDef(k).soort))
+    .map(k => ({ k, p: parametersVoor(g, i, kaartDef(k), [k.uid]) })).filter(x => !x.p.ongeldig);
   if (speelbaar.length) {
-    const k = speelbaar.sort((a, b) => kaartDef(a).kost - kaartDef(b).kost)[0];
+    const { k, p } = speelbaar.sort((a, b) => kaartDef(a.k).kost - kaartDef(b.k).kost)[0];
     const def = kaartDef(k);
-    const p = parametersVoor(g, i, def, [k.uid]);
+    if (def.id === "stormlantaarn") p.optie = h.kringen.some(x => !x.open && !x.kapot) && g.londen.leven > g.londen.max - 3 ? 0 : 1;
+    if (def.opties && def.opties.some(o => o.effecten.some(e => e.soort === "moed")) && !moedVol(g, i) && def.id !== "gitten-rozenkrans") p.optie = h.moed >= B.helden[h.id].vermogen.moed - 2 ? 1 : 0;
+    if (def.id === "mesmeristenpenning") { const z = zwaksteHeld(g, "lichaam"); if (g.helden[z].lichaam <= g.helden[z].maxLichaam - 3) { p.optie = 1; p.bondgenoot = z; } }
     if (def.id === "gitten-rozenkrans" && !moedVol(g, i) && h.moed >= B.helden[h.id].vermogen.moed - 1) p.optie = 1;
     return { type: "speel", kaart: k.uid, ...p };
   }
@@ -109,18 +170,24 @@ export function botActie(g) {
     if (a) return a;
   }
 
-  // 3. Waanzin verbannen.
+  // 3. Waanzin en Leugens verbannen; Splinters terugroven.
+  if (g.god.roofPrijs && g.god.splinters >= 3 && h.ether >= g.god.roofPrijs) return { type: "roof" };
   const waanzin = h.hand.find(k => kaartDef(k).soort === "waanzin");
   if (waanzin && h.ether >= VERBAN_PRIJS) return { type: "verban", kaart: waanzin.uid };
 
   // 4. Rituelen verstoren die bijna klaar zijn.
-  const ritueel = g.inSpel.filter(m => godDef(m).soort === "ritueel" && godDef(m).verstoren && m.teller <= 1 && godDef(m).verstoren.ether <= h.ether)
-    .sort((a, b) => godDef(b).verstoren.ether - godDef(a).verstoren.ether)[0];
-  if (ritueel) return { type: "verstoren", uid: ritueel.uid };
+  const kanBetalen = v => (v.ether || 0) <= h.ether && (v.moed || 0) <= h.moed && (v.kaarten || 0) <= h.hand.length && (!v.lichaam || h.lichaam > v.lichaam + 2);
+  const ritueel = g.inSpel.filter(m => godDef(m).soort === "ritueel" && godDef(m).verstoren && m.teller <= 1 && kanBetalen(godDef(m).verstoren))
+    .sort((a, b) => (godDef(b).verstoren.ether || 0) - (godDef(a).verstoren.ether || 0))[0];
+  if (ritueel) {
+    const v = godDef(ritueel).verstoren;
+    const prio = c => (isDodeKaart(c) ? -10 : kaartDef(c).kost);
+    return { type: "verstoren", uid: ritueel.uid, kaarten: v.kaarten ? h.hand.slice().sort((a, b) => prio(a) - prio(b)).slice(0, v.kaarten).map(c => c.uid) : undefined };
+  }
 
   // 5. Spreuken voorbereiden in vrije kringen.
   const spreuken = h.hand.filter(k => kaartDef(k).soort === "spreuk").sort((a, b) => kaartDef(b).kost - kaartDef(a).kost);
-  const vrij = h.kringen.map((k, j) => j).filter(j => kanVoorbereiden(h.kringen[j]));
+  const vrij = h.kringen.map((k, j) => j).filter(j => kanVoorbereiden(h.kringen[j], h, spreuken[0] && kaartDef(spreuken[0])));
   if (spreuken.length && vrij.length) {
     // de sterkste spreuk in een open kring, zodat hij niet geforceerd wordt
     const open = vrij.filter(j => h.kringen[j].open);
@@ -156,8 +223,8 @@ export function botActie(g) {
     if (d.id === "stormlantaarn") return aantalOpen < 3 ? 4 : 0;
     return d.kost;
   };
-  const koopbaar = g.markt.map((s, j) => ({ j, d: B.kaarten[s.id], over: s.over }))
-    .filter(x => x.over > 0 && x.d.kost <= h.ether && nut(x.d) >= 4);
+  const koopbaar = g.markt.map((s, j) => ({ j, d: B.kaarten[s.id], over: s.over, leugen: s.leugen }))
+    .filter(x => x.over > 0 && !x.leugen && marktPrijs(g, h, x.d.id) <= h.ether && nut(x.d) >= 4);
   if (koopbaar.length) {
     const b = koopbaar.sort((a, b) => nut(b.d) - nut(a.d))[0];
     // liever sparen voor een kring als er weinig open zijn
@@ -205,6 +272,26 @@ function vermogenActie(g, i) {
     if (h.lichaam <= h.maxLichaam - 3 || h.geest <= h.maxGeest - 3) return { ...a, optie: 0, bondgenoot: z };
     if (g.londen.leven <= g.londen.max - 4) return { ...a, optie: 1 };
     return null;
+  }
+  const v = B.helden[id].vermogen;
+  if (!VRAAGT[id]) {
+    // nieuwe helden: data-gedreven vermogen
+    let optie;
+    if (v.opties) {
+      optie = 0;
+      if (id === "ang-nima") optie = g.londen.leven <= g.londen.max - 6 && g.helden[i].lichaam >= 6 ? 1 : 0;
+      if (id === "benedict-ashcombe") optie = g.helden.filter(x => !x.bezweken && x.lichaam <= x.maxLichaam - 2).length >= 2 ? 1 : 0;
+      if (id === "septimus-crane") optie = g.helden[i].kringen.find(k => k.oud)?.spreuk && g.helden[i].kringen.find(k => k.oud).tekens >= 3 ? 1 : 0;
+      if (id === "cordelia-vane") optie = g.helden.some(x => x.kringen.some(k => k.bezield && !k.kapot)) && g.helden.some(x => x.lichaam <= x.maxLichaam - 4) ? 1 : 0;
+    }
+    const effecten = v.opties ? v.opties[optie].effecten : v.effecten;
+    const p = parametersVoor(g, i, { effecten }, []);
+    if (p.ongeldig) return null;
+    if (id === "paddy-flynn" && g.londen.leven > g.londen.max - 5) return null;
+    if (id === "benedict-ashcombe" && optie === 0) { const z = zwaksteHeld(g, "lichaam"); if (g.helden[z].lichaam > g.helden[z].maxLichaam - 3) return null; p.bondgenoot = z; }
+    if (id === "khalil-nasr" || id === "esme-valentine") p.bondgenoot = g.helden.map((h, j) => j).filter(j => j !== i)[0] ?? i;
+    if (id === "hester-quayle" || id === "winnie-lusk") p.bondgenoot = i;
+    return { ...a, ...p, optie };
   }
   if (vraagt.includes("doel")) a.doel = kiesDoel(g, 6);
   if (vraagt.includes("bondgenoot")) {
