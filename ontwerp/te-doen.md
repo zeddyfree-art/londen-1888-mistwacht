@@ -33,4 +33,6 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 
 ## Gedaan
 
+- 2026-11-29: beeldopdracht voor 123 beelden (`ontwerp/beeldopdracht.md`), Drive-map `mistwacht/` aangemaakt, `tools/haal-art.py` toegevoegd.
+
 - 2026-11-29: eerste versie (fase 1).
