@@ -17,6 +17,8 @@ Houd dit gelijk met `app/scherm/regels-tekst.js`.
 2. **Hoofdfase:** kristal/artefact/vloek spelen, kopen, Moed (2 Ether), afstemmen, openen (nodig × afstemprijs), voorbereiden (open kring of deze beurt afgestemd), ritueel verstoren, Waanzin verbannen (2 Ether), vermogen.
 3. **Trekken:** gespeelde kaarten naar de aflegstapel (in de volgorde van spelen), aanvullen tot 5, Ether en Kringether vervallen.
 
+Sleep de afbeelding van een spreuk uit je hand naar een vrije Kring die open of afgestemd is. Als je aan het begin van je beurt een spreuk met een doel mag uitspreken, kun je die uit de Kring naar een monster of de god slepen. Tikken werkt ook.
+
 ## Beurt van de god
 
 1. Monsters en rituelen in volgorde van binnenkomst: monster doet zijn doorlopende effect (tenzij **stil**: dan slaat het over); ritueel −1, op 0 effect en weg.

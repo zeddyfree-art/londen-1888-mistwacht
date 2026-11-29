@@ -35,6 +35,8 @@ export const REGELS = `
   <li><b>Trekken.</b> Gespeelde kaarten gaan naar je aflegstapel. Trek tot je 5 kaarten in je hand hebt. Ether die je niet gebruikte, is weg.</li>
 </ol>
 
+<p>Sleep de afbeelding van een spreuk uit je hand naar een vrije Kring die open of afgestemd is. Als je aan het begin van je beurt een spreuk met een doel mag uitspreken, kun je die uit de Kring naar een monster of de god slepen. Tikken werkt ook.</p>
+
 <h2>De beurt van de god</h2>
 <ol>
   <li>Elk monster doet zijn <b>doorlopende</b> effect, van oud naar nieuw. Elk ritueel telt 1 af. Staat een ritueel op 0, dan werkt het en gaat het weg.</li>

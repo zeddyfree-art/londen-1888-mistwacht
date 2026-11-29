@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 4,
+      "datum": "2026-11-29",
+      "titel": "Sleep je spreuken",
+      "tekst": "Sleep het schilderij van een spreuk naar een vrije Kring. In de fase Uitspreken kun je een spreuk met een doel vanuit de Kring op een monster of de god laten vallen. Tikken werkt ook."
+    },
+    {
       "id": 3,
       "datum": "2026-11-29",
       "titel": "Een nieuwe wacht",

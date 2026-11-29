@@ -417,3 +417,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* De afbeelding pakt de kaart op. Via de kaarttekst blijft de hand verschuifbaar. */
+[data-sleep-bron] { cursor: grab; }
+.handkaart[data-sleep-bron] .k-art, .kring[data-sleep-bron] { touch-action: none; }
+.sleep-bron-actief { opacity: .55; }
+.sleep-kaart {
+  position: fixed; z-index: 19; pointer-events: none; margin: 0;
+  box-shadow: 0 0 0 2px var(--goud-licht), 0 8px 22px #000; will-change: transform;
+}
+.sleep-uitleg {
+  position: fixed; z-index: 19; pointer-events: none; left: 50%; top: 58px;
+  transform: translateX(-50%); margin: 0; padding: 6px 12px; color: var(--goud-licht);
+  font-size: 16px; max-width: 90vw; text-align: center;
+}
+.sleep-doel { outline: 2px solid var(--ether); outline-offset: -2px; }
+.sleep-doel.sleep-boven { outline: 3px solid var(--goud-licht); outline-offset: -3px; }
