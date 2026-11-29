@@ -14,6 +14,7 @@
 - `ontwerp/regels.md`: de spelregels zoals de motor ze uitvoert.
 - `ontwerp/te-doen.md`: stand van de fasen, open punten, laatste balansmeting.
 - `ontwerp/woordenlijst.md`: vaste woorden.
+- `ontwerp/beeldopdracht.md`: alle beelden die nog gemaakt moeten worden (Drive-map `mistwacht/`), en hoe je ze ophaalt met `tools/haal-art.py`.
 
 # Opbouw
 
