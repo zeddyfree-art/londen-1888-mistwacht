@@ -9,12 +9,14 @@ import { esc, art, heldKaart, godKaart, heldPortret, marktTegel, pips, ROMEINS }
 import { geluidBij, muziekVoor, speel, instellingen, zet } from "./geluid.js";
 import { vervangScherm, vensterToets } from "./bediening.js";
 import { kaartPositie, beweegKaart, toonVerschil, beweegLeven } from "./beweging.js";
+import { koppelSlepen } from "./slepen.js";
 
 const OPSLAG = "mistwacht-potje";
 export function bewaard() { try { const s = localStorage.getItem(OPSLAG); return s ? JSON.parse(s) : null; } catch { return null; } }
 function wisBewaard() { try { localStorage.removeItem(OPSLAG); } catch { /* niets */ } }
 function bewaar(g) { try { if (g.uitslag) wisBewaard(); else localStorage.setItem(OPSLAG, JSON.stringify(g)); } catch { /* vol of verboden */ } }
 
+const sleepBediening = new WeakMap();
 let S = null; // { app, g, terug, sel, vraag, verslag, logOpen }
 
 export function toonSpel(app, g, terug, opts = {}) {
@@ -23,7 +25,8 @@ export function toonSpel(app, g, terug, opts = {}) {
   status.className = "scherm-lezer";
   status.setAttribute("role", "status");
   if (!status.isConnected) app.after(status);
-  S = { app, g, terug, status, sel: null, vraag: null, verslag: null, logOpen: false, laatsteHeld: null };
+  if (!sleepBediening.has(app)) sleepBediening.set(app, koppelSlepen(app, sleepRoute));
+  S = { app, g, terug, status, stopSlepen: sleepBediening.get(app), sel: null, vraag: null, verslag: null, logOpen: false, laatsteHeld: null };
   muziekVoor(B.goden[g.god.id].sfeer || "muziek");
   app.onclick = klik;
   app.onchange = null;
@@ -49,9 +52,9 @@ function actieBron(a) {
   return null;
 }
 
-function voer(a, bundel) {
+function voer(a, { bundel, zonderVlucht = false } = {}) {
   const voor = S.g;
-  const bron = bundel ? null : actieBron(a);
+  const bron = bundel || zonderVlucht ? null : actieBron(a);
   let r;
   try { r = doe(S.g, a); }
   catch (err) { if (!bundel) teken({ focus: ".sp-naam" }); toast(err.message); speel("slecht", 0.4); return false; }
@@ -140,6 +143,7 @@ function actieFeedback(voor, ev, a, bron) {
 }
 
 function naarStart() {
+  S.stopSlepen();
   S.status.textContent = "";
   S.terug();
 }
@@ -158,6 +162,10 @@ function sluitLaag() {
 }
 
 function toetsen(e) {
+  if (e.key === "Escape" && S.stopSlepen()) {
+    e.preventDefault();
+    return;
+  }
   if (S.vraag?.soort === "doel" && e.key === "Escape") {
     e.preventDefault();
     sluitLaag();
@@ -230,15 +238,19 @@ async function speelKaart(uid) {
   voer(a);
 }
 
-async function spreekUit(kr) {
+function spreukEffecten(def, h) {
+  return def.occult && isVerlicht(h) && def.verlicht ? def.verlicht : def.effecten;
+}
+
+async function spreekUit(kr, doel) {
   const g = S.g, i = aanDeBeurt(g), h = g.helden[i];
   const def = B.kaarten[h.kringen[kr].spreuk.id];
-  const effecten = def.occult && isVerlicht(h) && def.verlicht ? def.verlicht : def.effecten;
+  const effecten = spreukEffecten(def, h);
   const a = { type: "uitspreken", kring: kr };
   if (def.extra && h.moed >= (def.extra.kost?.moed || 0)) a.extra = (await kiesOptie(`${def.naam}`, ["Gewoon uitspreken", def.extra.tekst])) === 1;
   if (heeftBondgenoot(def)) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`);
-  if (heeftSchade(effecten)) a.doel = await kiesDoel(`${def.naam}: tik op de god of een monster.`);
-  voer(a);
+  if (heeftSchade(effecten)) a.doel = doel ?? await kiesDoel(`${def.naam}: tik op de god of een monster.`);
+  voer(a, { zonderVlucht: doel != null });
 }
 
 async function vermogen() {
@@ -266,6 +278,30 @@ async function vermogen() {
     }
   }
   voer(a);
+}
+
+function sleepRoute(bron) {
+  const g = S.g, i = aanDeBeurt(g);
+  if (i == null || S.vraag || S.verslag || S.menu || S.detail || S.logOpen) return null;
+  const h = g.helden[i];
+  if (bron.dataset.a === "hand") {
+    const kaart = Number(bron.dataset.uid);
+    const d = B.kaarten[h.hand.find(k => k.uid === kaart).id];
+    const doelen = [...S.app.querySelectorAll(".sp-kringen [data-a=kring]")].filter(el => kanVoorbereiden(h.kringen[el.dataset.k]));
+    return {
+      doelen,
+      tekst: doelen.length ? `Sleep ${d.naam} naar een vrije Kring.` : "Er is geen vrije, open of afgestemde Kring.",
+      laatLos: el => voer({ type: "voorbereiden", kaart, kring: Number(el.dataset.k) }, { zonderVlucht: true }),
+    };
+  }
+
+  const kring = Number(bron.dataset.k);
+  const doelen = [...S.app.querySelectorAll('.godvak, .inspel .g-monster[data-a="inspel"]')];
+  return {
+    doelen,
+    tekst: "Laat los op de god of een monster.",
+    laatLos: el => stil(spreekUit(kring, el.dataset.a === "god" ? "god" : Number(el.dataset.uid))),
+  };
 }
 
 // ---------- Tikken ----------
@@ -372,7 +408,7 @@ function klik(e) {
       const voor = S.g;
       const bron = actieBron({ kaart: lijst[0].uid });
       for (const k of lijst) {
-        if (!voer({ type: "speel", kaart: k.uid }, ev) || S.g.keuze || S.g.uitslag) break;
+        if (!voer({ type: "speel", kaart: k.uid }, { bundel: ev }) || S.g.keuze || S.g.uitslag) break;
       }
       toonActie(voor, ev, { type: "kristallen" }, bron);
       return;
@@ -429,9 +465,10 @@ function kringHTML(k, j, h, actief) {
   const g = S.g;
   const doelbaar = actief && S.sel != null && kanVoorbereiden(k);
   const uitspreekbaar = actief && k.spreuk && g.beurt?.fase === "uitspreken";
+  const sleepbaar = uitspreekbaar && heeftSchade(spreukEffecten(B.kaarten[k.spreuk.id], h));
   const moet = k.spreuk && !k.open;
   const draai = k.open ? 0 : Math.max(0, 4 - k.nodig) * 90;
-  return `<button class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" data-a="${actief ? "kring" : "detail"}" data-k="${j}">
+  return `<button class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" data-a="${actief ? "kring" : "detail"}" data-k="${j}" ${sleepbaar ? "data-sleep-bron" : ""}>
     <span class="k-schijf" style="--draai:${draai}deg"></span><span class="k-krijt"></span>
     <span class="k-nr">${ROMEINS[j]}</span>
     ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open${k.bonus ? ` · +${k.bonus}` : ""}</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
@@ -488,12 +525,13 @@ function handKnop(k, h, speelbaar) {
   const werkwoord = d.soort === "spreuk" ? "Bereid voor" : d.soort === "waanzin" ? "Bekijk" : "Speel";
   return `<div class="hand-item">
     <button class="handkaart${gekozen ? " gekozen" : ""}" data-a="hand" data-uid="${k.uid}" aria-label="${werkwoord}: ${esc(d.naam)}"
-      ${d.soort === "spreuk" ? `aria-pressed="${gekozen}"` : ""} ${speelbaar ? "" : "disabled"}>${heldKaart(k.id, { verlicht: isVerlicht(h) })}</button>
+      ${d.soort === "spreuk" ? `aria-pressed="${gekozen}" ${speelbaar ? "data-sleep-bron" : ""}` : ""} ${speelbaar ? "" : "disabled"}>${heldKaart(k.id, { verlicht: isVerlicht(h) })}</button>
     <button class="kaart-info" data-a="detail" data-uid="${k.uid}" data-kaart="${k.id}" aria-label="Bekijk kaart ${esc(d.naam)}">i</button>
   </div>`;
 }
 
 function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}) {
+  S.stopSlepen();
   const g = S.g;
   const i = aanDeBeurt(g);
   if (i != null) S.laatsteHeld = i;
@@ -577,7 +615,7 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
       </div>
       ${actief && (selectie || fase === "uitspreken") ? `<p class="kring-instructie" role="status">${selectie
         ? `Kies een kring voor ${esc(B.kaarten[selectie.id].naam)}.`
-        : moet ? "Spreek je verplichte spreuk uit." : "Tik op een spreuk om die uit te spreken."}</p>` : ""}
+        : moet ? "Spreek je verplichte spreuk uit." : "Tik om uit te spreken of sleep een spreuk met een doel."}</p>` : ""}
       <div class="sp-kringen">${h.kringen.map((k, j) => kringHTML(k, j, h, actief)).join("")}</div></div>
 
       <div class="sp-handvak" aria-label="Handkaarten">
