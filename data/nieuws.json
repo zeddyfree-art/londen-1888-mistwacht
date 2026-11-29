@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 10,
+      "datum": "2026-11-29",
+      "titel": "Weerkaarten en Poortbonussen",
+      "tekst": "Het weer van Ulvereth heeft eigen illustraties. Tik op het weer om de kaart en het effect te bekijken. Leugen heeft een eigen beeld. Boven een Poort met een schadebonus zie je hoeveel extra schade die open Poort geeft."
+    },
+    {
       "id": 9,
       "datum": "2026-11-29",
       "titel": "Alle goden en helden van Londen",

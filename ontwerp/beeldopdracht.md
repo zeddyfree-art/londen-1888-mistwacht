@@ -370,9 +370,9 @@ Op een **zuiver zwarte achtergrond** (het spel zet ze er met een lichtfilter op,
    - A9 → in `app/stijl.css` met `mix-blend-mode: screen`.
 4. Is er van een beeld een `-b`-variant, vraag dan welke Frédéric wil, of kies zelf en zeg welke.
 
-# Deel C — fase 3, nog nodig (7)
+# Deel C — fase 3, gemaakt en gekoppeld (7)
 
-Fase 3 speelt al zonder deze beelden: het weer staat nu als tekstlabel bovenaan het bord en de Leugen leent het beeld van een onheil. Met eigen beelden wordt het duidelijker. Maak in de Drive-map `mistwacht/` eerst de submap **`weer`** aan.
+De zes originele weerkaarten staan in `mistwacht/weer/` en Leugen staat in `mistwacht/kaarten/`. In het spel toont Ulvereth de huidige weerkaart naast het weerlabel. Leugen gebruikt haar eigen illustratie.
 
 ## C1. Weerkaarten van Ulvereth (6)
 
@@ -395,4 +395,4 @@ Formaat **3:2, 1536 × 1024**. Zet de kleurtoets voor **Onheil** vóór de stijl
 |---|---|
 | `kaarten/leugen.png` | a beautiful wrapped parcel on a shop counter, tied with a violet ribbon, but the brown paper is torn at one corner and inside there is only darkness and a crawling shadow, the shopkeeper's smiling face out of focus behind it |
 
-Daarna: zeg in een sessie met Claude Code "de beelden voor fase 3 staan in de Drive". Claude haalt ze op en zet de weerkaart als kaartje naast het weerlabel.
+De Drive-ID’s staan in `tools/art-drive.json` en de spelversies in `art/weer/` en `art/kaarten/`.

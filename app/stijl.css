@@ -347,7 +347,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .sp-kringen {
   --poort-gat: clamp(6px, 1vw, 14px); --poortmaat: clamp(69px, 8.7vw, 120px);
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--poort-gat);
-  width: min(100%, calc(4 * var(--poortmaat) + 3 * var(--poort-gat)));
+  width: min(100%, calc(4 * var(--poortmaat) + 3 * var(--poort-gat))); padding-top: 13px;
 }
 .sp-kringen .kring { width: 100%; }
 .kring { position: relative; width: clamp(69px, 8.7vw, 120px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
@@ -410,7 +410,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .detail-tekst { max-width: 560px; font-size: 17px; text-align: left; }
 .held-detail { display: flex; gap: 16px; text-align: left; }
 .held-detail p { margin: 4px 0; }
-.detail-kringen { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.detail-kringen { display: flex; gap: 8px; justify-content: center; margin-top: 15px; }
 .afleg-hand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .vraagbalk { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 25; display: flex; gap: 14px; align-items: center; padding: 10px 16px; font-size: 18px; border-color: #ff8a6a; }
 .doelmodus .speler, .doelmodus .markt, .doelmodus .helden { opacity: .4; pointer-events: none; }
@@ -557,7 +557,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .vernietig-lijst h4 { margin: 5px 0; font-family: var(--display); color: var(--goud-licht); }
 
 /* fase 3: bijzondere poorten, Leugens, godtellers, Verlicht */
-.k-kenmerk { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; line-height: 1.15; text-align: center;
+.k-boven { position: absolute; inset: auto auto calc(100% - 2px) 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; pointer-events: none; z-index: 3; }
+.k-bonus { color: #fff0b9; background: #342914; border: 1px solid var(--goud); border-radius: 8px; padding: 0 4px; line-height: 1.2; font-size: 11px; font-weight: 700; }
+.k-bonus.wacht { color: #dcc998; background: #1c211d; }
+.k-kenmerk { white-space: nowrap; font-size: 10.5px; line-height: 1.15; text-align: center;
   padding: 1px 6px; border-radius: 6px; background: rgba(20,14,6,.92); color: var(--goud-licht); border: 1px solid var(--goud); pointer-events: none; z-index: 2; }
 .k-kenmerk.bezield { border-color: var(--ether); color: var(--ether); box-shadow: 0 0 8px rgba(127,214,208,.5); }
 .mstapel { position: relative; }
@@ -565,6 +568,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0 0 .4em; le
 .leugen-label { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 0 6px; border-radius: 6px; background: #4b2266; color: #f1e3ff; }
 .mt-kost.duurder { background: var(--bloed); color: #fff; }
 .mt-kost.goedkoper { background: #2f6b46; color: #fff; }
+.weer-teken { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; }
+.weer-teken img { display: block; width: 45px; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; }
+.weer-detail { display: block; width: min(410px, 74vw); aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; }
 .teken.gevaar { border-color: var(--bloed); color: #ffb3a8; }
 .mt-occult { position: absolute; top: 3px; left: 4px; font-size: 15px; color: #c9a0e8; text-shadow: 0 1px 3px #000; }
 .mt-occult.aan { color: #fff; text-shadow: 0 0 8px var(--violet); }

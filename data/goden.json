@@ -98,15 +98,15 @@
       "expert": { "koers": 1 } }
   ],
   "weer": [
-    { "id": "heldere-nacht", "naam": "Heldere nacht", "hard": false,
+    { "id": "heldere-nacht", "art": "weer/heldere-nacht.jpg", "naam": "Heldere nacht", "hard": false,
       "tekst": "Elke held herstelt 1 Geest.",
       "effecten": [{ "soort": "herstelElk", "geest": 1 }] },
-    { "id": "zachte-avond", "naam": "Zachte avond", "hard": false, "tekst": "Londen herstelt 2.", "effecten": [{ "soort": "londenHerstel", "n": 2 }] },
-    { "id": "zonnige-middag", "naam": "Zonnige middag", "hard": false, "tekst": "Er gebeurt niets.", "effecten": [] },
-    { "id": "ijzel", "naam": "IJzel", "hard": true,
+    { "id": "zachte-avond", "art": "weer/zachte-avond.jpg", "naam": "Zachte avond", "hard": false, "tekst": "Londen herstelt 2.", "effecten": [{ "soort": "londenHerstel", "n": 2 }] },
+    { "id": "zonnige-middag", "art": "weer/zonnige-middag.jpg", "naam": "Zonnige middag", "hard": false, "tekst": "Er gebeurt niets.", "effecten": [] },
+    { "id": "ijzel", "art": "weer/ijzel.jpg", "naam": "IJzel", "hard": true,
       "tekst": "Elke held krijgt 1 schade.",
       "effecten": [{ "soort": "schade", "n": 1, "doel": "elk" }] },
-    { "id": "onweer", "naam": "Onweer", "hard": true, "tekst": "Londen krijgt 2 schade.", "effecten": [{ "soort": "londen", "n": 2 }] },
-    { "id": "dichte-mist", "naam": "Dichte mist", "hard": true, "tekst": "Elke held verliest 1 Moed.", "effecten": [{ "soort": "moedMin", "n": 1 }] }
+    { "id": "onweer", "art": "weer/onweer.jpg", "naam": "Onweer", "hard": true, "tekst": "Londen krijgt 2 schade.", "effecten": [{ "soort": "londen", "n": 2 }] },
+    { "id": "dichte-mist", "art": "weer/dichte-mist.jpg", "naam": "Dichte mist", "hard": true, "tekst": "Elke held verliest 1 Moed.", "effecten": [{ "soort": "moedMin", "n": 1 }] }
   ]
 }

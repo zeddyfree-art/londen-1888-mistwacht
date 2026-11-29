@@ -553,6 +553,11 @@ function klik(e) {
     case "muziek": zet("muziek", !instellingen.muziek); if (instellingen.muziek) muziekVoor(B.goden[g.god.id].sfeer); teken(); return;
     case "detail":
     case "stapel-kaart": toonDetail(el); return;
+    case "weer-kaart": {
+      const w = B.weer[g.god.weer];
+      S.detail = { titel: w.naam, tekst: `<img class="weer-detail" src="${art(w.art)}" alt=""><p>${esc(w.tekst)}</p>` };
+      teken(); return;
+    }
     case "stapel-open": S.stapel = el.dataset.id; teken(); return;
     case "voorbereide-kaart": toonVoorbereideSpreuk(+el.dataset.held, +el.dataset.k); return;
     case "bovenste-godkaart": {
@@ -749,10 +754,10 @@ function kringHTML(k, j, held, actief) {
   const tag = actief || k.spreuk ? "button" : "div";
   const actie = actief ? `data-a="kring" data-k="${j}"` : k.spreuk
     ? `data-a="voorbereide-kaart" data-held="${held}" data-k="${j}"` : 'role="img"';
-  return `<${tag} aria-label="Poort ${ROMEINS[j]}: ${k.kapot ? "gebroken" : k.open ? "open" : "dicht"}${k.spreuk ? ` · bekijk ${esc(B.kaarten[k.spreuk.id].naam)}` : ""}" class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" ${actie} ${sleepbaar ? "data-sleep-bron" : ""}>
+  return `<${tag} aria-label="Poort ${ROMEINS[j]}: ${k.kapot ? "gebroken" : k.open ? "open" : "dicht"}${!k.kapot && k.bonus ? ` · +${k.bonus} schade bij een open Poort` : ""}${k.spreuk ? ` · bekijk ${esc(B.kaarten[k.spreuk.id].naam)}` : ""}" class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" ${actie} ${sleepbaar ? "data-sleep-bron" : ""}>
     <span class="k-schijf" style="--draai:${draai}deg"></span><span class="k-krijt"></span>
     <span class="k-nr">${ROMEINS[j]}</span>
-    ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open${k.bonus ? ` · +${k.bonus}` : ""}</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
+    ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
     ${poortKenmerk(k)}
     ${k.spreuk ? `<span class="kr-spreuk">${heldKaart(k.spreuk.id, { klein: true, verlicht: isVerlicht(h) })}<span class="poort-info" aria-hidden="true">i</span></span>` : ""}
   </${tag}>`;
@@ -765,7 +770,9 @@ function poortKenmerk(k) {
   if (k.soort === "wacht") l.push("Wachtpoort · Londen +1");
   if (k.soort === "hemel") l.push("Hemelpoort");
   if (k.bezield) l.push("Bezield · +1 Moed");
-  return l.length ? `<span class="k-kenmerk${k.bezield ? " bezield" : ""}">${l.map(esc).join("<br>")}</span>` : "";
+  const bonus = k.bonus && !k.kapot ? `<span class="k-bonus${k.open ? "" : " wacht"}" aria-hidden="true">+${k.bonus}</span>` : "";
+  const kenmerk = l.length ? `<span class="k-kenmerk${k.bezield ? " bezield" : ""}">${l.map(esc).join("<br>")}</span>` : "";
+  return bonus || kenmerk ? `<span class="k-boven">${bonus}${kenmerk}</span>` : "";
 }
 
 function heldPictogram(h, j) {
@@ -809,7 +816,11 @@ function godExtra(g) {
     x.push(`<span class="teken${g.god.splinters >= 5 ? " gevaar" : ""}" title="Bij 7 Splinters verliezen jullie">Splinters ${g.god.splinters}/7</span>`);
     if (h && g.god.splinters > 0) x.push(`<button class="knop klein" data-a="roof" ${h.ether >= g.god.roofPrijs ? "" : "disabled"}>Splinter roven (${g.god.roofPrijs})</button>`);
   }
-  if (g.god.id === "ulvereth" && g.god.weer) x.push(`<span class="teken${B.weer[g.god.weer].hard ? " gevaar" : ""}" title="${esc(B.weer[g.god.weer].tekst)}">Weer: ${esc(B.weer[g.god.weer].naam)}</span>`);
+  if (g.god.id === "ulvereth" && g.god.weer) {
+    const w = B.weer[g.god.weer];
+    x.push(`<button class="teken weer-teken${w.hard ? " gevaar" : ""}" data-a="weer-kaart" aria-label="Bekijk weerkaart ${esc(w.naam)}">
+      <img src="${art(w.art)}" alt="">Weer: ${esc(w.naam)}</button>`);
+  }
   if (g.god.id === "sirrhae") x.push(`<span class="teken" title="Charisma-helden zijn immuun">Betovering: niet voor Charisma</span>`);
   if (g.god.id === "ouroch") x.push(`<span class="teken" title="Extra slagen voor de god in de klok">Dertiende slag ${g.god.extraSlagen}/${g.god.maxSlagen}</span>`);
   if (g.god.id === "yth-nemora") x.push(`<span class="teken" title="Stapels met een Leugen bovenop">Leugens ${g.markt.filter(m => m.leugen).length}</span>`);

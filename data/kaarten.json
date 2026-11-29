@@ -307,7 +307,7 @@
       "tekst": "Doet niets. In je hoofdfase: betaal 2 Ether om deze kaart te verbannen." },
     { "id": "waanzin-gefluister", "naam": "Het gefluister", "soort": "waanzin", "kost": 0, "groep": "waanzin", "art": "waanzin/het-gefluister.jpg",
       "tekst": "Doet niets. In je hoofdfase: betaal 2 Ether om deze kaart te verbannen." },
-    { "id": "leugen", "naam": "Leugen", "soort": "waanzin", "kost": 0, "groep": "leugen", "art": "onheil/extra-editie.jpg",
+    { "id": "leugen", "naam": "Leugen", "soort": "waanzin", "kost": 0, "groep": "leugen", "art": "kaarten/leugen.jpg",
       "tekst": "Doet niets. In je hoofdfase: betaal 2 Ether om deze kaart te verbannen." },
     { "id": "vloek-zand", "naam": "Zand in de mond", "soort": "vloek", "kost": 0, "groep": "vloek", "art": "vloeken/vloek-zand.jpg",
       "tekst": "Speel: je krijgt 1 Gruwel. Daarna wordt deze kaart verbannen.",

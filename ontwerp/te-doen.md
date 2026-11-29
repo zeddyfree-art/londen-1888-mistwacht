@@ -31,6 +31,8 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 
 ## Gedaan
 
+- 2026-11-29: zes weerkaarten en Leugen geïllustreerd en gekoppeld. Boven Poort III en IV staat de schadebonus die geldt bij openen.
+
 - 2026-11-29: **Fase 3 en balanspatch.** 8 nieuwe goden met eigen regel (Sterrenlicht, Kudde, Splinters, Weer, Betovering, Dertiende slag, Leugens, Koers) en elk 9 eigen kaarten. 20 nieuwe helden met eigen beginkaart en vermogen; daarbij een genezer (Benedict Ashcombe, naar Brama en Kadir), +1 Moed via een Poort (Cordelia's Bezieling, naar Soskel), Londen 7 laten herstellen bij 5 Moed (Paddy Flynn, naar Z'hana) en een Oude poort met Tekens (Septimus Crane, naar Gygar). Markt van 62 kaarten: 32 nieuw. Verstoorprijzen met kaarten, Moed of Lichaam. Alle 10 voorstellen uit de kaartanalyse doorgevoerd; Bloedsteen is weer occult. Verlicht is duidelijker: occulte kaarten (☾) tonen beide regels, de geldende licht op, en het spel meldt het als een held Verlicht raakt. Nieuw: `tools/opmaak.js` houdt de data compact.
 
 - 2026-11-29: kaartanalyse en balanstest (`ontwerp/kaartanalyse.md`, nieuwe `tools/kaarttest.js`). Voorstellen staan daar; nog niet doorgevoerd.

@@ -72,7 +72,10 @@ for (const g of B.lijstGoden) {
   for (const v of g.start.vloeken || []) if (!B.kaarten[v]) f(`${g.naam}: onbekende vloek ${v}`);
   if (g.sfeer && !fs.existsSync(path.join(root, "art/geluid", g.sfeer + ".mp3"))) f(`${g.naam}: sfeermuziek ontbreekt`);
 }
-for (const w of d.goden.weer || []) effecten("weer " + w.naam, w.effecten, GOD);
+for (const w of d.goden.weer || []) {
+  art("weer " + w.naam, w.art);
+  effecten("weer " + w.naam, w.effecten, GOD);
+}
 // teksten in de data: geen Engelse woorden uit Aeon's End
 const verboden = /\b(breach|aether|nemesis|gravehold|unleash|charge)\b/i;
 const zoekTekst = (o, w) => { if (typeof o === "string") { if (verboden.test(o)) f(`Engels woord in ${w}: ${o.slice(0, 60)}`); } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!k.startsWith("_")) zoekTekst(v, w + "." + k); };
