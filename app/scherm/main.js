@@ -6,7 +6,7 @@ import { esc, art, heldKaart, heldPortret, kaartTegel, ROMEINS } from "./kaart.j
 import { speel, muziekVoor, instellingen, zet } from "./geluid.js";
 import { toonSpel, bewaard } from "./spel-scherm.js";
 import { vervangScherm, vensterToets } from "./bediening.js";
-import { REGELS } from "./regels-tekst.js";
+import { wikiHTML, koppelWiki } from "./wiki.js";
 
 const app = document.getElementById("app");
 const KLASSE = { kennis: "Kennis", waarneming: "Waarneming", kracht: "Kracht", charisma: "Charisma" };
@@ -22,7 +22,8 @@ async function start() {
   try { await laadInBrowser(); nieuws = (await (await fetch("data/nieuws.json")).json()).berichten || []; }
   catch (e) { app.innerHTML = `<div class="fout">De gegevens konden niet worden geladen.<br>${esc(e.message)}</div>`; return; }
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-  startScherm();
+  if (new URLSearchParams(location.search).get("scherm") === "handleiding") regelsScherm(() => startScherm('[data-a="regels"]'));
+  else startScherm();
 }
 
 export function startScherm(focus) {
@@ -35,7 +36,7 @@ export function startScherm(focus) {
       <div class="startknoppen">
         ${b ? `<button class="knop" data-a="verder">Verder spelen<small>${esc(B.goden[b.god.id]?.naam || "")} · beurt ${b.beurt?.nr || 1}</small></button>` : ""}
         <button class="knop${b ? " stil" : ""}" data-a="nieuw">Nieuw potje</button>
-        <button class="knop stil" data-a="regels">Spelregels</button>
+        <button class="knop stil" data-a="regels">Handleiding</button>
       </div>
       <div class="start-hulp">
         <button class="knop klein stil" data-a="geluid" aria-label="Geluidseffecten" aria-pressed="${!!instellingen.geluid}">Geluid ${instellingen.geluid ? "aan" : "uit"}</button>
@@ -65,9 +66,9 @@ export function startScherm(focus) {
 }
 
 export function regelsScherm(terug) {
-  vervangScherm(app, `<main class="scherm scroll regels"><div class="achtergrond vast" style="background-image:url('${art("scherm/uitleg.jpg")}')"></div>
-    <nav class="regels-terug"><button class="knop stil" data-a="terug">Terug naar het startscherm</button></nav>
-    <div class="regels-inhoud inhoud">${REGELS}</div></main>`, { focus: '[data-a="terug"]' });
+  vervangScherm(app, `<main class="scherm wiki-scherm"><div class="achtergrond" style="background-image:url('${art("scherm/groene-mist.jpg")}')"></div>
+    ${wikiHTML("terug", "Terug naar start")}</main>`, { focus: '[data-a="terug"]' });
+  koppelWiki(app);
   app.onclick = e => { if (e.target.closest("[data-a=terug]")) terug(); };
   app.onkeydown = e => { if (e.key === "Escape") terug(); };
 }

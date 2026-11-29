@@ -22,6 +22,7 @@ Lees eerst `CLAUDE.md` en `ontwerp/brief.md`.
 | Wat | Waar |
 |---|---|
 | Spelregels (pure functies, geen DOM) | `app/motor/` |
+| Handleiding (ook in het spel) | [Spelregels](ontwerp/regels.md) en [woordenlijst](ontwerp/woordenlijst.md) |
 | Scherm, tikken, geluid | `app/scherm/` |
 | Kaarten, helden, goden, moeilijkheid | `data/` |
 | Data controleren | `node tools/controleer.js` |

@@ -172,7 +172,7 @@ const STAPPEN = {
     if (d.soort === "monster") {
       if (m.stil) { m.stil = false; log(g, `${d.naam} slaat een beurt over.`); return; }
       ev(g, { t: "doorlopend", uid: m.uid });
-      g.rij.splice(1, 0, ...d.doorlopend.map(e => ({ soort: "effect", e, bron: d.naam })));
+      g.rij.splice(1, 0, ...d.doorlopend.map(e => ({ soort: "effect", e, bron: d.naam, uitleg: d.tekst })));
     } else {
       m.teller--;
       ev(g, { t: "teller", uid: m.uid });
@@ -181,7 +181,7 @@ const STAPPEN = {
         g.godAfleg.push({ uid: m.uid, id: m.id });
         log(g, `Het ritueel ${d.naam} is voltooid.`);
         ev(g, { t: "ritueel", uid: m.uid, id: m.id });
-        g.rij.splice(1, 0, ...d.effecten.map(e => ({ soort: "effect", e, bron: d.naam })));
+        g.rij.splice(1, 0, ...d.effecten.map(e => ({ soort: "effect", e, bron: d.naam, uitleg: d.tekst })));
       }
     }
   },
@@ -215,13 +215,13 @@ const STAPPEN = {
     }
     if (d.soort === "onheil") {
       g.godAfleg.push(k);
-      g.rij.splice(1, 0, ...d.effecten.map(e => ({ soort: "effect", e, bron: d.naam })));
+      g.rij.splice(1, 0, ...d.effecten.map(e => ({ soort: "effect", e, bron: d.naam, uitleg: d.tekst })));
     } else if (d.soort === "monster") {
       g.inSpel.push({ uid: k.uid, id: k.id, leven: d.leven, max: d.leven, schild: d.schild || 0, nieuw: true });
-      if (d.meteen) g.rij.splice(1, 0, ...d.meteen.map(e => ({ soort: "effect", e, bron: d.naam })));
+      if (d.meteen) g.rij.splice(1, 0, ...d.meteen.map(e => ({ soort: "effect", e, bron: d.naam, uitleg: d.tekst })));
     } else {
       g.inSpel.push({ uid: k.uid, id: k.id, teller: d.teller, nieuw: true });
-      if (d.meteen) g.rij.splice(1, 0, ...d.meteen.map(e => ({ soort: "effect", e, bron: d.naam })));
+      if (d.meteen) g.rij.splice(1, 0, ...d.meteen.map(e => ({ soort: "effect", e, bron: d.naam, uitleg: d.tekst })));
     }
   },
 
@@ -282,13 +282,25 @@ export function doe(g0, a) {
     spreekUit(g, i, a.kring, a);
   } else if (a.type === "verder") {
     if (g.beurt.fase === "uitspreken") naarHoofdfase(g, i);
-    else g.rij.push({ soort: "eindeBeurt" });
+    else {
+      kiesAflegvolgorde(h, a.aflegvolgorde);
+      g.rij.push({ soort: "eindeBeurt" });
+    }
   } else {
     if (g.beurt.fase === "uitspreken") naarHoofdfase(g, i);
     hoofdActie(g, i, h, a);
   }
   verwerk(g);
   return { g, ev: g.ev };
+}
+
+function kiesAflegvolgorde(h, volgorde) {
+  if (volgorde == null) return;
+  const kaarten = new Map(h.gespeeld.map(k => [k.uid, k]));
+  if (!Array.isArray(volgorde) || volgorde.length !== kaarten.size || new Set(volgorde).size !== kaarten.size || volgorde.some(uid => !kaarten.has(uid))) {
+    fout("Kies elke gespeelde kaart één keer.");
+  }
+  h.gespeeld = volgorde.map(uid => kaarten.get(uid));
 }
 
 function moetNog(h) { return h.kringen.filter(k => k.spreuk && !k.open); }

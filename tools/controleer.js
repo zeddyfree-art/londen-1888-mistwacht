@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import { laad, root } from "./laad.js";
 import { B } from "../app/motor/bibliotheek.js";
+import { leesWiki, meldWikiWijzigingen } from "./wiki-regels.js";
 
 const d = laad();
 const fouten = [];
@@ -64,6 +65,8 @@ for (const g of B.lijstGoden) {
 const verboden = /\b(breach|aether|nemesis|gravehold|unleash|charge)\b/i;
 const zoekTekst = (o, w) => { if (typeof o === "string") { if (verboden.test(o)) f(`Engels woord in ${w}: ${o.slice(0, 60)}`); } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!k.startsWith("_")) zoekTekst(v, w + "." + k); };
 zoekTekst(d, "data");
+try { meldWikiWijzigingen(root, leesWiki(root).hoofdstukken); }
+catch (err) { f(err.message); }
 
 if (fouten.length) { console.log(fouten.map(x => "✗ " + x).join("\n")); process.exit(1); }
 console.log(`✓ Data in orde: ${Object.keys(B.kaarten).length} heldenkaarten, ${Object.keys(B.godkaarten).length} godkaarten, ${B.lijstHelden.length} helden, ${B.lijstGoden.length} goden.`);

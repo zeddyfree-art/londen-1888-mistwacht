@@ -76,3 +76,34 @@ export function monsterSymbolen(d, stil) {
   ).join("");
   return `<span class="mt-symbolen monster-symbolen" aria-hidden="true">${uitvoer}${stil ? munt("overslaan", null, "Slaat de volgende beurt over") : ""}</span>`;
 }
+
+export function wikiPictogrammen() {
+  const uitleg = [
+    ["ether", "Ether", "Betaal kaarten, Moed en andere acties. Op een marktkaart staat de prijs apart bovenaan."],
+    ["poort", "Poort", "Een effect op een Poort of Ether die je alleen aan Poorten kunt uitgeven."],
+    ["schade", "Schade", "Het getal geeft aan hoeveel schade de kaart doet."],
+    ["trek", "Trekken", "Neem het getoonde aantal kaarten van je trekstapel."],
+    ["moed", "Moed", "Vul het vermogen van een held. Het getal geeft de verandering aan."],
+    ["lichaam", "Lichaam", "Een plus herstelt Lichaam. Een min is schade."],
+    ["geest", "Geest", "Een plus herstelt Geest. Een min is Gruwel. Een pijl omhoog wijst de held met de meeste Geest aan."],
+    ["held", "Doelheld", "Een vraagteken betekent held naar keuze. Een pijl omlaag of omhoog wijst het minste of meeste Lichaam aan."],
+    ["londen", "Londen", "Het effect verandert het Leven van de stad."],
+    ["god", "God", "Het effect raakt de god of laat de god zich roeren. Tik voor de volledige tekst."],
+    ["monster", "Monster", "Het effect raakt een monster. Bij Wisselkind geeft de plus aan hoeveel doornwichten erbij komen."],
+    ["vernietig", "Kaart weg", "Vernietig of verban een kaart. De kaarttekst vertelt waar je kiest."],
+    ["overslaan", "Stil", "Het monster slaat zijn volgende doorlopende effect over."],
+    ["terug", "Spreuk terug", "Neem een spreuk terug zoals de kaart aangeeft."],
+    ["verlicht", "Verlicht", "De occulte kaart heeft een ander effect als je Verlicht bent."],
+    ["voorwaarde", "Onder een voorwaarde", "Een deel van het effect heeft een voorwaarde. Lees die op de kaart."],
+  ];
+  const extra = [
+    [munt("getij", null, "Getij", "fiches/getij.jpg"), "Getij", "Het water stijgt. Bij een vol Getij komt de Vloed."],
+    [munt("vloek", null, "Vloek", "vloeken/vloek-scarabee.jpg"), "Vloek", "De held krijgt een Vloek in zijn aflegstapel."],
+    ['<span class="wiki-badge leven">5</span>', "Leven", "Ronde rode teller op een monster. Bij 0 is het verslagen."],
+    ['<span class="wiki-badge schild">1</span>', "Schild", "Blauwe schildteller. Elk Schild vangt één hele aanval op."],
+    ['<span class="wiki-badge teller">2</span>', "Ritueelteller", "Lichte teller. Het ritueel gaat af wanneer deze teller 0 wordt."],
+    ['<span class="wiki-badge">i</span>', "Info", "Open de volledige kaarttekst en de kaartsoort."],
+  ];
+  return `<dl class="wiki-pictos">${[...uitleg.map(([id, naam, tekst]) => [munt(id), naam, tekst]), ...extra]
+    .map(([beeld, naam, tekst]) => `<div><dt><span aria-hidden="true">${beeld}</span> ${naam}</dt><dd>${tekst}</dd></div>`).join("")}</dl>`;
+}
