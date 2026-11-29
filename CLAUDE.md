@@ -4,7 +4,7 @@
 - **Bij elke update die spelers merken:** een nieuw bericht bovenaan `data/nieuws.json` (hoger `id`) en een regel in `ontwerp/te-doen.md`.
 - **Alle teksten in het spel zijn Nederlands (B1).** Code, bestandsnamen en data-sleutels ook. Geen Engelse Aeon's End-woorden in de data: `tools/controleer.js` zoekt naar breach, aether, nemesis, gravehold, unleash en charge.
 - **Vaste woorden:** gebruik overal de termen uit `ontwerp/woordenlijst.md` (Poort, Afstemmen, Ether, Moed, Uitspreken, Voorbereiden, Roert zich, Bezweken, Klokslag, …).
-- **Regels op twee plekken:** `app/scherm/regels-tekst.js` (in het spel) en `ontwerp/regels.md`. Houd ze gelijk.
+- **Handleiding:** schrijf de spelregels in `ontwerp/regels.md` en termen in `ontwerp/woordenlijst.md`. De build gebruikt die teksten in de wiki. Elk regelhoofdstuk linkt naar de motor. Als daar regels veranderen, pas het gekoppelde hoofdstuk bij dezelfde wijziging aan. De kaart-, goden- en heldenpagina’s lezen direct uit `data/`.
 - **Bronnen:** clone `zeddyfree-art/londen-1888-kaartspel` en `zeddyfree-art/londen-1888` naast deze repo. `node tools/kopieer-art.js ../londen-1888-kaartspel ../londen-1888` haalt alle art en geluid die de data noemt.
 
 # Documenten

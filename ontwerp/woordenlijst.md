@@ -29,6 +29,7 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Schild** | Vangt één hele aanval op een monster op. |
 | **Teller** | Hoeveel godbeurten een ritueel nog nodig heeft. |
 | **Getij** | Teller van Vathrûn. Vol = Vloed. |
+| **Vloed** | Het gevolg van een vol Getij. Het water trekt door Londen en het Getij loopt terug. |
 
 ## Handelingen
 
@@ -45,6 +46,7 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Trekken** | Kaarten van je trekstapel in je hand nemen (aanvullen tot 5). |
 | **Omdraaien** | Je trekstapel is op: de aflegstapel wordt de nieuwe trekstapel, **zonder schudden**. |
 | **Verstoren** | Een ritueel weghalen door te betalen. |
+| **Stil** | Een monster slaat zijn volgende doorlopende effect over. |
 | **Roert zich** (unleash) | De god doet zijn eigen effect. |
 | **Bezwijken** (exhausted) | Lichaam op 0. |
 | **Herstellen** | Lichaam, Geest of Leven terugkrijgen, nooit boven het maximum. |
@@ -64,5 +66,8 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Markt** (supply) | De stapels waaruit je koopt. Standaard negen, met minstens één stapel per soort. |
 | **Klok**, **klokslag** (turn order) | Bepaalt wie er aan de beurt is. 6 slagen; **vrije slag** = de helden kiezen. |
 | **Godstapel** | De stapel van de god, in 3 **lagen**. |
+| **Laag** | Deel van de godstapel. Eerst komt laag 1, dan 2 en 3. |
+| **Trekstapel** | De kaarten die je als volgende trekt, met de eerstvolgende bovenop. |
+| **Aflegstapel** | De kaarten die je hebt afgelegd, met de laatst afgelegde kaart bovenop. |
 | **Knekelput** | Verslagen monsters van Morghast. |
 | **Vermogen** (ability) | De eigen kracht van een held, voor volle Moed. |

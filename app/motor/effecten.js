@@ -122,7 +122,7 @@ function doelHelden(g, stap, doel, wat) {
   }
   if (opties.length === 1) return opties;
   if (stap.antwoord != null && opties.includes(stap.antwoord)) return [stap.antwoord];
-  g.keuze = { soort: "held", opties, tekst: `${stap.bron ? stap.bron + ": " : ""}${tekstDoel(doel)} ${wat}?` };
+  g.keuze = { soort: "held", opties, tekst: `${stap.bron ? stap.bron + ": " : ""}${tekstDoel(doel)} ${wat}?`, uitleg: stap.uitleg };
   return null;
 }
 
@@ -146,7 +146,7 @@ export function godEffect(g, stap) {
         for (const r of def.roert) {
           const x = { ...r };
           if (x.soort === "wicht" && god.wichtExtra) x.n += god.wichtExtra;
-          stappen.push({ soort: "effect", e: x, bron: `${def.naam} roert zich` });
+          stappen.push({ soort: "effect", e: x, bron: `${def.naam} roert zich`, uitleg: def.roertTekst });
         }
       }
       ev(g, { t: "roert", n: e.n || 1 });
@@ -165,7 +165,7 @@ export function godEffect(g, stap) {
       let weg;
       if (h.hand.length <= e.n) weg = [...h.hand];
       else if (Array.isArray(stap.antwoord) && stap.antwoord.length === e.n) weg = h.hand.filter(k => stap.antwoord.includes(k.uid));
-      else { g.keuze = { soort: "afleggen", held: stap.held, n: e.n, tekst: `${bron}: ${naam(g, stap.held)} legt ${e.n} kaarten uit de hand af. Welke?` }; return "wacht"; }
+      else { g.keuze = { soort: "afleggen", held: stap.held, n: e.n, tekst: `${bron}: ${naam(g, stap.held)} legt ${e.n} kaarten uit de hand af. Welke?`, uitleg: stap.uitleg }; return "wacht"; }
       h.hand = h.hand.filter(k => !weg.includes(k));
       h.afleg.push(...weg);
       if (weg.length) {

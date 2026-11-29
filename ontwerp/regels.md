@@ -1,42 +1,68 @@
-# Spelregels (zoals de motor ze uitvoert)
+# Handleiding Londen 1888: Mistwacht
 
-Houd dit gelijk met `app/scherm/regels-tekst.js`.
+Deze handleiding verschijnt in het spel. De hoofdstukken hieronder koppelen uitleg aan de functies die de regels uitvoeren. De kaarten, helden, goden, standen en aantallen per laag komen in het spel rechtstreeks uit de spelgegevens.
 
-## Opzet
+[Beginnen](#beginnen) · [Big Ben](#big-ben) · [Je beurt](#je-beurt) · [Je stapels](#je-stapels) · [De godenbeurt](#de-godenbeurt) · [Lichaam, Geest en Moed](#lichaam-geest-en-moed) · [Woordenlijst](woordenlijst.md)
 
-- Kies een god, 1–4 helden en een moeilijkheid. De markt: 9 stapels (3 kristallen waarvan één van 3 Ether, 2 artefacten, 4 spreuken). Kristallen 7 stuks per stapel, de rest 5.
-- Elke held: 4 poorten (zie `data/helden.json`), beginhand van 5 en een trekstapel van 5 in vaste volgorde.
-- **Godstapel:** drie lagen, onderop laag 3, bovenop laag 1, elk geschud. Per laag 3 eigen kaarten van de god plus gewone kaarten: laag 1 = 1/3/5/8, laag 2 = 3/5/6/7, laag 3 = 7 (voor 1/2/3/4 helden).
-- **Klok:** 1 held: 3× held + vrije slag + 2× god. 2 helden: 2× elk + 2× god. 3 helden: 1× elk + vrije slag + 2× god. 4 helden: 1× elk + 2× god.
-- **Moeilijkheid:** Beginner 12 Lichaam / 10 Geest / Londen 35 / god −10. Normaal 10/8/30/±0. Expert 10/8/30/±0 + extra regels van de god. Uitsterven 8/6/25/+10 + extra regels.
-- **Aantal helden:** met 3 helden Londen +5 en god −5, met 4 helden Londen +10 en god −10 (afwijking van Aeon's End, gevonden met de testbot).
+De basis ligt in de [spelmotor](../app/motor/spel.js), met de [algemene regels](../app/motor/regels.js), [kaarteffecten](../app/motor/effecten.js) en [heldenvermogens](../app/motor/vermogens.js). In de [speelbare handleiding](https://zeddyfree-art.github.io/londen-1888-mistwacht/?scherm=handleiding) wijst elk hoofdstuk naar de precieze code.
 
-Bij de opzet kies je per soort hoeveel stapels er in de markt liggen. Minstens één per soort. De standaard is drie kristallen, twee artefacten en vier spreuken.
+## Beginnen
+<!-- bronnen: app/motor/spel.js#export function maakSpel, app/motor/spel.js#export function willekeurigeMarkt, app/motor/regels.js#export function controleerLegeStapel -->
 
-## Beurt van een held
+Kies een god, één tot vier helden en een moeilijkheid. In je eentje bestuur je de hele ploeg. Kies je voor doorgeven, dan vertelt Big Ben wanneer de volgende speler de iPad krijgt.
 
-1. **Uitspreken:** spreuken in poorten mogen; in een niet-open poort moeten ze. Spreuk naar de aflegstapel, dan het effect. Open poorten met een bonus (III en IV) geven +1 schade.
-2. **Hoofdfase:** kristal/artefact/vloek spelen, kopen, Moed (2 Ether), afstemmen, openen (nodig × afstemprijs), voorbereiden (open poort of deze beurt afgestemd), ritueel verstoren, Waanzin verbannen (2 Ether), vermogen.
-3. **Trekken:** gespeelde kaarten naar de aflegstapel (in de volgorde van spelen), aanvullen tot 5, Ether en Poortether vervallen.
+- **Winnen.** Breng de god op 0 Leven. Je wint ook als aan het eind van een beurt de godstapel leeg is en er geen monsters of rituelen meer liggen.
+- **Verliezen.** Londen valt op 0 Leven. Jullie verliezen ook als alle helden zijn bezweken, of als de eigen verliesregel van de god afgaat.
+- **Markt.** Kies minstens één stapel per soort. Tik bij de opzet op een kaart om die te vervangen.
 
-Sleep de afbeelding van een spreuk uit je hand naar een vrije Poort die open of afgestemd is. Als je aan het begin van je beurt een spreuk met een doel mag uitspreken, kun je die uit de Poort naar een monster of de god slepen. Tikken werkt ook. **Herstel beurt** zet alle zetten van de huidige held terug naar het begin van diens beurt.
+## Big Ben
+<!-- bronnen: app/motor/spel.js#volgendeSlag(g), app/motor/spel.js#joker(g, app/scherm/spel-scherm.js#function klokMoment -->
 
-## Beurt van de god
+Een klokslag wijst een held of de god aan. Bij een vrije slag kiezen jullie de held. In een potje met één held kiest het spel die held automatisch.
 
-1. Monsters en rituelen in volgorde van binnenkomst: monster doet zijn doorlopende effect (tenzij **stil**: dan slaat het over); ritueel −1, op 0 effect en weg.
-2. Trek een godkaart. Onheil: effect, weg. Monster/ritueel: in spel. Is de stapel op: de god roert zich 3×.
-3. Odile's Voorgevoel kan een getrokken Onheil of Ritueel afleggen. Aggie's Muur werkt als de klok de god aanwijst.
+Na elke beurt trekt Big Ben de volgende slag. Na de laatste slag worden de gebruikte klokslagen opnieuw geschud. Na de godenbeurt zie je wat er met Londen en elke held gebeurde.
 
-## Keuzes van de helden
+## Je beurt
+<!-- bronnen: app/motor/spel.js#function naarHoofdfase, app/motor/spel.js#export function spreekUit, app/motor/spel.js#function hoofdActie, app/scherm/spel-scherm.js#function herstelActie -->
 
-Raakt een effect "een held naar keuze", of is er een gelijkspel bij "minste/meeste", dan kiezen de helden (`g.keuze`).
+**Uitspreken.** Laat een spreuk uit een Poort werken. Een spreuk in een Poort die nog dicht is moet je uitspreken. Bij een open Poort mag de spreuk blijven liggen. Kies een monster of de god als de spreuk een doel nodig heeft. Tik op de voorbereide spreuk en kies **Spreek uit**, of sleep haar rechtstreeks naar een doel.
 
-## Lichaam, Geest, bezwijken
+**Hoofdfase.** Je kiest de volgorde. Speel kristallen voor Ether, gebruik artefacten voor directe effecten en koop kaarten uit de markt. Gekochte kaarten gaan meteen op je aflegstapel. Je kunt ook Moed kopen, een vermogen gebruiken, een ritueel verstoren of Waanzin verbannen als je genoeg Ether hebt.
 
-- Gruwel → Geest. Geest ≤ helft = Verlicht. Geest 0 → Waanzin op de aflegstapel, Geest naar de helft.
-- Lichaam 0 → bezweken: god roert zich 2×, held kiest een poort die breekt (spreuk erin naar de aflegstapel), Moed 0. Geen herstel meer. Schade/Gruwel op een bezweken held gaat ×2 naar Londen.
+**Poorten.** Betaal om een dichte Poort één stap af te stemmen. Wil je haar meteen openen, betaal dan de afstemprijs maal het aantal stappen dat nog nodig is. Een open Poort blijft open. Tik of sleep een spreuk uit je hand naar een vrije Poort die open is of deze beurt is afgestemd. Een Poort houdt één spreuk. Sommige open Poorten geven extra schade bij het uitspreken.
 
-## Einde
+**Einde beurt.** Leg gespeelde kaarten af, vul je hand aan en laat je ongebruikte Ether achter. Kaarten die je eerder kocht of uitsprak, liggen al op je aflegstapel.
 
-- Winst: god op 0 Leven, of godstapel leeg en geen monsters/rituelen aan het eind van een beurt.
-- Verlies: Londen 0, alle helden bezweken, of 8 doornwichten (Ysmara).
+**Herstel actie.** Draai binnen je huidige beurt per tik één actie terug. Met **Speel kristallen** zet je bij herstel één gespeeld kristal per tik terug.
+
+## Je stapels
+<!-- bronnen: app/motor/regels.js#export function trek, app/motor/spel.js#function kiesAflegvolgorde, app/scherm/stapels.js#export function stapelHTML -->
+
+Tik links naast je hand op de **trekstapel** om de komende kaarten te zien. De eerste in de lijst trek je als volgende. Tik rechts op de **aflegstapel**. Daar staat de laatst afgelegde kaart bovenaan. Tik op een kaart in het overzicht om de volledige tekst te lezen.
+
+Speelde je meerdere kaarten? Bij **Einde beurt** kies je hun aflegvolgorde met de pijlen en bevestig je met **Afleggen en trekken**. De bovenste kaart in die lijst leg je als eerste af.
+
+Als de trekstapel op is, draai je de aflegstapel om. Je schudt je kaarten nooit, ook niet bij het omdraaien. De oudste afgelegde kaart komt het eerst terug. De volgorde waarin je kaarten aflegt is dus ook de volgorde waarin je ze later trekt.
+
+## De godenbeurt
+<!-- bronnen: app/motor/spel.js#godBeurt(g), app/motor/spel.js#kaartBeurt(g, app/motor/spel.js#godKaart(g, app/motor/spel.js#godTrek(g), app/motor/effecten.js#export function godEffect -->
+
+Eerst werken de monsters en rituelen op tafel in de volgorde waarin ze zijn binnengekomen. Daarna trekt de god één kaart. Is de godstapel leeg, dan roert de god zich drie keer in plaats van te trekken.
+
+- **Monster.** Blijft op tafel. Elke godenbeurt doet het zijn doorlopende effect. Een stil monster slaat zijn volgende beurt over. Breng het op 0 Leven om het te verslaan. Elk Schild vangt één hele aanval op en verdwijnt daarna.
+- **Ritueel.** Blijft op tafel en telt elke godenbeurt één stap af. Op 0 werkt het effect en wordt de kaart afgelegd. Tik in je hoofdfase op een ritueel en betaal het bedrag **Verstoren** om het voortijdig weg te halen.
+- **Onheil.** Werkt één keer, meteen nadat de god het trekt. Daarna gaat het naar de aflegstapel van de god. Het laatste Onheil staat nog op het bord om na te lezen. Odile kan met **Voorgevoel** een getrokken Onheil of ritueel tegenhouden voordat het werkt.
+- **Roert zich.** De god voert zijn eigen effect uit. Kijk bij de god wat dat is. Vathrûn verhoogt bijvoorbeeld het Getij, terwijl Ysmara doornwichten oproept.
+
+De godstapel telt drie afzonderlijk geschudde **lagen**. Laag 1 ligt bovenop, daaronder liggen laag 2 en 3. Elke laag bevat eigen kaarten van de gekozen god plus gewone kaarten. De latere lagen bevatten zwaardere dreigingen.
+
+## Lichaam, Geest en Moed
+<!-- bronnen: app/motor/regels.js#export function schadeHeld, app/motor/regels.js#export function gruwelHeld, app/motor/regels.js#export function bezwijk, app/motor/vermogens.js#export function gebruikVermogen -->
+
+**Lichaam** daalt door schade. **Geest** daalt door Gruwel. Een held met de helft van zijn Geest of minder is **Verlicht**. Een occulte kaart gebruikt dan het Verlichte effect.
+
+Bij 0 Geest gaat een **Waanzin** naar je aflegstapel en herstelt je Geest tot de helft. Waanzin neemt ruimte in je hand in. Je kunt die uit je hand verbannen met Ether. Een **Vloek** van Nebet-Ankhu heeft bij het spelen een negatief effect en wordt daarna verbannen.
+
+Bij 0 Lichaam **bezwijk** je. Je verliest al je Moed en kiest een Poort die breekt, inclusief de spreuk erin. De god roert zich twee keer. Je blijft spelen, maar kunt niet herstellen. Verdere schade en Gruwel voor jou gaan dubbel naar Londen.
+
+**Moed** vult het vermogen van een held. Bij volle Moed kun je het vermogen gebruiken op het moment dat op je held staat. Daarna begint het vullen opnieuw.

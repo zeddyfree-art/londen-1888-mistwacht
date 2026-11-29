@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 7,
+      "datum": "2026-11-29",
+      "titel": "Je stapels en de handleiding",
+      "tekst": "Bekijk je trekstapel links naast je hand en je aflegstapel rechts. Kies bij Einde beurt de volgorde van je gespeelde kaarten. Met Herstel actie zet je per tik één actie terug. In de handleiding zoek je kaarten op en lees je de regels, helden, goden en pictogrammen."
+    },
+    {
       "id": 6,
       "datum": "2026-11-29",
       "titel": "Meer beeld op het speelveld",

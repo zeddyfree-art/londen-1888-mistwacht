@@ -11,6 +11,8 @@ import { vervangScherm, vensterToets } from "./bediening.js";
 import { kaartPositie, beweegKaart, toonVerschil, beweegLeven } from "./beweging.js";
 import { koppelSlepen } from "./slepen.js";
 import { verzamelKlok, gevolgenPerHeld } from "./klok-verslag.js";
+import { stapelKnop, stapelHTML, aflegvolgordeHTML } from "./stapels.js";
+import { wikiHTML, koppelWiki } from "./wiki.js";
 
 const OPSLAG = "mistwacht-potje";
 function leesOpslag() {
@@ -19,38 +21,29 @@ function leesOpslag() {
 export function bewaard() {
   const opslag = leesOpslag();
   if (!opslag) return null;
-  const { herstelBeurt, klokVerslag, ...spel } = opslag;
+  const { herstelBeurt, herstelActies, klokVerslag, ...spel } = opslag;
   return spel;
 }
 function wisBewaard() { try { localStorage.removeItem(OPSLAG); } catch { /* niets */ } }
 function bewaar(g) {
   try {
     if (g.uitslag) wisBewaard();
-    else localStorage.setItem(OPSLAG, JSON.stringify({ ...g, herstelBeurt: S.herstel, ...(S.klokVerslag ? { klokVerslag: S.klokVerslag } : {}) }));
+    else localStorage.setItem(OPSLAG, JSON.stringify({ ...g, herstelActies: S.herstel, ...(S.klokVerslag ? { klokVerslag: S.klokVerslag } : {}) }));
   } catch { /* vol of verboden */ }
 }
 
-function beginHerstel(g) {
-  return aanDeBeurt(g) == null ? null : { spel: structuredClone(g), gewijzigd: false };
-}
-
-function herstelBeurt() {
-  const g = structuredClone(S.herstel.spel);
-  g.doorgeven = S.g.doorgeven;
-  S.g = g;
-  S.herstel = beginHerstel(g);
-  S.beurtVragen = false;
-  S.sel = S.detail = S.verslag = S.afleg = null;
+function herstelActie() {
+  S.g = { ...S.herstel.pop(), doorgeven: S.g.doorgeven };
+  S.sel = S.detail = S.verslag = S.afleg = S.aflegvolgorde = S.stapel = null;
   S.klokVerslag = null;
   S.verslagKaart = null;
-  S.logOpen = false;
-  bewaar(g);
-  teken({ focus: ".sp-naam", nieuweFocus: true });
-  S.status.textContent = "De beurt is hersteld.";
+  bewaar(S.g);
+  teken({ focus: S.herstel.length ? ".herstel-knop" : ".sp-naam", nieuweFocus: true });
+  S.status.textContent = "De laatste actie is hersteld.";
 }
 
 const sleepBediening = new WeakMap();
-let S = null; // { app, g, terug, sel, vraag, verslag, logOpen }
+let S = null;
 
 export function toonSpel(app, g, terug, opts = {}) {
   const status = document.getElementById("spelmeldingen") || document.createElement("p");
@@ -59,13 +52,12 @@ export function toonSpel(app, g, terug, opts = {}) {
   status.setAttribute("role", "status");
   if (!status.isConnected) app.after(status);
   if (!sleepBediening.has(app)) sleepBediening.set(app, koppelSlepen(app, sleepRoute));
-  S = { app, g, terug, status, stopSlepen: sleepBediening.get(app), sel: null, vraag: null, verslag: null, logOpen: false, laatsteHeld: null };
+  S = { app, g, terug, status, stopSlepen: sleepBediening.get(app), sel: null, vraag: null, verslag: null, laatsteHeld: null };
   const opslag = opts.nieuw ? null : leesOpslag();
-  const herstel = opslag?.herstelBeurt;
   S.klokVerslag = opslag?.klokVerslag ?? null;
   if (S.klokVerslag) S.laatsteHeld = S.klokVerslag.laatsteHeld;
-  S.herstel = herstel?.spel && herstel.spel.seed === g.seed && herstel.spel.beurt?.nr === g.beurt?.nr
-    ? herstel : beginHerstel(g);
+  S.herstel = Array.isArray(opslag?.herstelActies)
+    ? opslag.herstelActies.filter(stap => stap.seed === g.seed && stap.beurt?.nr === g.beurt?.nr) : [];
   muziekVoor(B.goden[g.god.id].sfeer || "muziek");
   app.onclick = klik;
   app.onchange = null;
@@ -106,9 +98,10 @@ function voer(a, { bundel, zonderVlucht = false } = {}) {
   S.g = r.g;
   S.sel = null;
   if (voor.beurt?.nr !== r.g.beurt?.nr || r.ev.some(e => e.t === "klokslag")) {
-    S.herstel = beginHerstel(r.g);
-  } else if (S.herstel) S.herstel.gewijzigd = true;
-  else S.herstel = beginHerstel(r.g);
+    S.herstel = [];
+  } else if (a.type !== "kies") {
+    S.herstel.push(voor);
+  }
   if (bundel) {
     bundel.push(...r.ev);
     bewaar(S.g);
@@ -206,7 +199,7 @@ function naarStart() {
 }
 
 function sluitLaag() {
-  if (S.beurtVragen) S.beurtVragen = false;
+  if (S.wiki) S.wiki = false;
   else if (S.verslag) {
     if (S.verslagKaart) {
       S.verslagKaart = null;
@@ -219,8 +212,9 @@ function sluitLaag() {
     sluitVraag(null, true);
     return;
   } else if (S.detail) S.detail = null;
+  else if (S.stapel) S.stapel = null;
+  else if (S.aflegvolgorde) S.aflegvolgorde = null;
   else if (S.menu) S.menu = false;
-  else if (S.logOpen) S.logOpen = false;
   teken({ focus: '.sp-naam' });
 }
 
@@ -232,10 +226,10 @@ function toetsen(e) {
   if (S.vraag?.soort === "doel" && e.key === "Escape") {
     e.preventDefault();
     sluitLaag();
-  } else if (!S.g.keuze || S.beurtVragen || S.verslag || S.detail || S.menu || S.vraag) {
+  } else if (!S.g.keuze || S.wiki || S.verslag || S.detail || S.menu || S.vraag) {
     vensterToets(e, S.app, sluitLaag);
   } else {
-    vensterToets(e, S.app, () => { if (S.logOpen) { S.logOpen = false; teken(); } });
+    vensterToets(e, S.app, () => {});
   }
 }
 
@@ -356,7 +350,7 @@ async function vermogen() {
 
 function sleepRoute(bron) {
   const g = S.g, i = aanDeBeurt(g);
-  if (i == null || S.vraag || S.verslag || S.menu || S.detail || S.logOpen) return null;
+  if (i == null || S.vraag || S.verslag || S.menu || S.detail || S.wiki || S.stapel || S.aflegvolgorde) return null;
   const h = g.helden[i];
   if (bron.dataset.a === "hand") {
     const kaart = Number(bron.dataset.uid);
@@ -402,11 +396,9 @@ function klik(e) {
     return;
   }
 
-  if (a === "beurt-vraag" && S.herstel?.gewijzigd) { S.beurtVragen = true; teken(); return; }
-  if (a === "beurt-herstel" && S.beurtVragen) { herstelBeurt(); return; }
-  if (a === "beurt-annuleer" && S.beurtVragen) { sluitLaag(); return; }
-  if (S.beurtVragen || a === "niets") return;
-  if (a === "verslag-dicht" || a === "detail-dicht" || a === "log-sluit") { sluitLaag(); return; }
+  if (a === "herstel-actie" && S.herstel.length) { herstelActie(); return; }
+  if (a === "niets") return;
+  if (["verslag-dicht", "detail-dicht", "stapel-sluit", "wiki-sluit", "afleg-annuleer"].includes(a)) { sluitLaag(); return; }
   if (S.verslag) {
     if (a === "verslag-kaart") {
       S.verslagKaart = el.dataset.kaart;
@@ -418,7 +410,7 @@ function klik(e) {
   if (a === "menu") { S.menu = !S.menu; teken(); return; }
   if (a === "naar-start") { naarStart(); return; }
   if (a === "doorgeven") { g.doorgeven = !g.doorgeven; bewaar(g); teken(); return; }
-  if (a === "log") { S.logOpen = !S.logOpen; teken(); return; }
+  if (a === "wiki") { S.wiki = true; teken(); return; }
 
   // Een vraag van de motor moet eerst worden beantwoord.
   if (g.keuze) {
@@ -431,7 +423,9 @@ function klik(e) {
   switch (a) {
     case "geluid": zet("geluid", !instellingen.geluid); teken(); return;
     case "muziek": zet("muziek", !instellingen.muziek); if (instellingen.muziek) muziekVoor(B.goden[g.god.id].sfeer); teken(); return;
-    case "detail": toonDetail(el); return;
+    case "detail":
+    case "stapel-kaart": toonDetail(el); return;
+    case "stapel-open": S.stapel = el.dataset.id; teken(); return;
     case "voorbereide-kaart": toonVoorbereideSpreuk(+el.dataset.held, +el.dataset.k); return;
     case "bovenste-godkaart": {
       if (!g.zicht.god || !g.godStapel.length) return;
@@ -512,7 +506,25 @@ function klik(e) {
       toonActie(voor, ev, { type: "kristallen" }, bron);
       return;
     }
-    case "verder": voer({ type: "verder" }); return;
+    case "verder": {
+      if (g.beurt.fase === "hoofd" && h.gespeeld.length > 1) {
+        S.aflegvolgorde = h.gespeeld.map(k => k.uid);
+        teken();
+      } else voer({ type: "verder" });
+      return;
+    }
+    case "afleg-verplaats": {
+      const rij = S.aflegvolgorde, j = rij.indexOf(+el.dataset.uid), k = j + Number(el.dataset.w);
+      [rij[j], rij[k]] = [rij[k], rij[j]];
+      teken({ focus: `[data-a="afleg-verplaats"][data-uid="${el.dataset.uid}"]:not(:disabled)` });
+      return;
+    }
+    case "afleg-bevestig": {
+      const aflegvolgorde = S.aflegvolgorde;
+      S.aflegvolgorde = null;
+      voer({ type: "verder", aflegvolgorde });
+      return;
+    }
   }
 }
 
@@ -674,7 +686,7 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
       <span class="teken londen"><i class="fiche" style="background-image:url('${art("fiches/londen.jpg")}')"></i>Londen <b>${g.londen.leven}</b>/${g.londen.max}</span>
       ${godExtra(g)}
       <span class="ronde muted">Beurt ${g.beurt?.nr || 0}</span>
-      <button class="knop klein stil" data-a="log">Logboek</button>
+      <button class="knop klein stil" data-a="wiki">Handleiding</button>
     </header>
 
     <aside class="helden" aria-label="Andere helden" data-scroll="helden" ${buitenDoel}>${g.helden.map((x, j) => j === toon ? "" : heldPictogram(x, j)).join("")}</aside>
@@ -741,7 +753,9 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
       <div class="sp-kringen">${h.kringen.map((k, j) => kringHTML(k, j, toon, actief)).join("")}</div></div>
 
       <div class="sp-handvak" aria-label="Handkaarten">
-        <div class="sp-hand" data-scroll="hand">${h.hand.map(k => handKnop(k, h, magHoofd)).join("") || `<div class="leeg muted">Geen kaarten in de hand.</div>`}</div>
+        <div class="sp-handrij">${stapelKnop(h, "stapel")}
+          <div class="sp-hand" data-scroll="hand">${h.hand.map(k => handKnop(k, h, magHoofd)).join("") || `<div class="leeg muted">Geen kaarten in de hand.</div>`}</div>
+          ${stapelKnop(h, "afleg")}</div>
         ${h.gespeeld.length ? `<div class="gespeeld" data-scroll="gespeeld"><span>Gespeeld</span>${h.gespeeld.map(k => `
           <button class="gespeeld-kaart" data-a="detail" data-uid="${k.uid}" data-kaart="${k.id}" aria-label="Bekijk ${esc(B.kaarten[k.id].naam)}">
             <img src="${art(B.kaarten[k.id].art)}" alt="" decoding="async">
@@ -755,32 +769,25 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
     </section>
     ${laag}
   </div>`, { focus, herstelScroll: !wisselt, nieuweFocus });
+  if (S.wiki) koppelWiki(S.app);
 }
 
 function herstelKnop() {
-  return `<button class="knop klein stil herstel-knop" data-a="beurt-vraag" ${S.herstel?.gewijzigd ? "" : "disabled"}><span aria-hidden="true">↶</span> Herstel beurt</button>`;
+  return `<button class="knop klein stil herstel-knop" data-a="herstel-actie" ${S.herstel.length ? "" : "disabled"}><span aria-hidden="true">↶</span> Herstel actie</button>`;
 }
 
 function spelLaag(g, v) {
-  if (S.beurtVragen) return `<div class="laag"><div class="modaal paneel" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="beurt-herstel">
-    <h2 id="venstertitel">Beurt herstellen?</h2>
-    <p>Je gaat terug naar het begin van deze heldenbeurt. Alle zetten van deze beurt worden hersteld.</p>
-    <div class="keuzeknoppen"><button class="knop stil" data-a="beurt-annuleer" data-startfocus>Annuleren</button><button class="knop" data-a="beurt-herstel">Herstel beurt</button></div>
-  </div></div>`;
+  if (S.wiki) return `<div class="laag"><div class="modaal paneel wikivenster" role="dialog" aria-modal="true" aria-labelledby="wiki-titel" data-venster="wiki">${wikiHTML("wiki-sluit", "Terug naar het spel")}</div></div>`;
   if (S.verslagKaart) return detailHTML({ titel: B.godkaarten[S.verslagKaart].naam, html: godKaart({ id: S.verslagKaart }) }, true);
   if (S.verslag) return verslagHTML(S.verslag);
   if (v) return vraagHTML(v);
   if (S.detail) return detailHTML();
+  const h = g.helden[aanDeBeurt(g) ?? S.laatsteHeld ?? 0];
+  if (S.stapel) return stapelHTML(h, S.stapel);
+  if (S.aflegvolgorde) return aflegvolgordeHTML(h, S.aflegvolgorde);
   if (S.menu) return menuHTML();
   if (g.keuze) return keuzeHTML(g);
-  if (S.logOpen) return `<div class="laag"><div class="modaal paneel logboek" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="log">
-    <header><h2 id="venstertitel">Logboek</h2><button class="knop stil" data-a="log-sluit" data-startfocus>Sluiten</button></header>${logLijst(g)}
-  </div></div>`;
   return "";
-}
-
-function logLijst(g) {
-  return `<ol class="log-lijst" data-scroll="log">${g.log.slice(-120).reverse().map(t => `<li>${esc(t)}</li>`).join("")}</ol>`;
 }
 
 function menuHTML() {
@@ -828,15 +835,16 @@ function keuzeHTML(g) {
       <button class="knop" data-a="afleg-klaar" ${sel.length === k.n ? "" : "disabled"}>Afleggen (${sel.length}/${k.n})</button>`;
   }
   return `<div class="laag${S.klokVerslag ? " klok-keuze" : ""}"><div class="modaal paneel keuze" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="keuze">
-    <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(k.tekst)}</h3>${inhoud}<button class="knop stil" data-a="log" aria-expanded="${S.logOpen}">${S.logOpen ? "Sluit logboek" : "Logboek"}</button>
-    ${S.logOpen ? logLijst(g) : ""}${S.herstel?.gewijzigd ? herstelKnop() : ""}</div></div>`;
+    <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(k.tekst)}</h3>${k.uitleg ? `<p class="keuze-uitleg">${esc(k.uitleg)}</p>` : ""}${inhoud}
+    <button class="knop stil" data-a="wiki">Handleiding</button>
+    ${S.herstel.length ? herstelKnop() : ""}</div></div>`;
 }
 
 function detailHTML(d = S.detail, bijVerslag = false) {
   return `<div class="laag" data-a="detail-dicht"><div class="modaal paneel detail" data-a="niets" role="dialog" aria-modal="true" aria-label="${esc(d.titel || "Details")}" data-venster="${bijVerslag ? "verslag-kaart" : "detail"}">
     ${d.html ? `<div class="detail-kaart">${d.html}</div>` : ""}${d.tekst ? `<div class="detail-tekst">${d.tekst}</div>` : ""}
     <div class="keuzeknoppen">${(d.knoppen || []).map(b => `<button class="knop goud" data-a="${b.a}" ${b.disabled ? "disabled" : ""} ${b.j != null ? `data-j="${b.j}"` : ""} ${b.uid != null ? `data-uid="${b.uid}"` : ""} ${b.k != null ? `data-k="${b.k}"` : ""}>${esc(b.tekst)}</button>`).join("")}
-    <button class="knop stil" data-a="detail-dicht" data-startfocus>${bijVerslag ? "Terug naar verslag" : "Sluiten"}</button></div>
+    <button class="knop stil" data-a="detail-dicht" data-startfocus>${bijVerslag ? "Terug naar verslag" : S.stapel ? "Terug naar stapel" : "Sluiten"}</button></div>
   </div></div>`;
 }
 
@@ -868,7 +876,7 @@ function verslagHTML(v) {
       <div class="verslag-voet">
         ${naam ? `<div class="volgende">${heldPortret(g.helden[v.held].id)}<p>${v.geefDoor ? `Geef de iPad door aan <b>${naam}</b>.` : `<b>${naam}</b> is aan de beurt.`}</p></div>` : ""}
         <button class="knop goud" data-a="verslag-dicht" data-startfocus>${verder}</button>
-        ${v.einde && S.herstel?.gewijzigd ? herstelKnop() : ""}
+        ${v.einde && S.herstel.length ? herstelKnop() : ""}
       </div>
     </div></div>`;
 }

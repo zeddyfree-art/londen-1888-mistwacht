@@ -52,7 +52,8 @@ Zie `ontwerp/regels.md` voor de volledige spelregels zoals de motor ze uitvoert,
 ### Fase 2 — Gevoel en uitleg
 - Animaties: kaart vliegt naar poort, spreuk slaat in, god-kaart draait om.
 - Uitleg-modus voor het eerste potje (stap voor stap, zoals in de app: "Tik of sleep een spreuk naar een poort").
-- Kaartdetail bij lang drukken. Logboek terug te lezen.
+- Kaartdetail met een tik. Doorzoekbare handleiding met regels en links naar de motor.
+- Trekstapel en aflegstapel bekijken. Zelf kiezen in welke volgorde gespeelde kaarten worden afgelegd.
 - Sfeermuziek per god (staat al in `art/geluid/sfeer-*.mp3`).
 
 ### Fase 3 — Meer inhoud

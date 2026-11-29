@@ -19,10 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node tools/controleer.js
+        env:
+          WIKI_VERGELIJK_MET: ${{ github.event.before }}
       - run: node tools/bouw.js
       - uses: actions/configure-pages@v5
         with:
