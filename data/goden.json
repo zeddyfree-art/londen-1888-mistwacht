@@ -14,7 +14,7 @@
     },
     {
       "id": "morghast", "naam": "Morghast", "titel": "De Slaper in de knekelputten", "moeilijkheid": 5, "leven": 50,
-      "art": "goden/morghast.jpg", "veld": "akte3/pestputten.jpg", "sfeer": "sfeer-morghast",
+      "art": "goden/morghast.jpg", "veld": "scheur/morghast.jpg", "sfeer": "sfeer-morghast",
       "verhaal": "In 1665 gooiden ze de pestdoden in putten onder de City. Nu graven de spoortunnels erdoorheen, en de doden blijven niet liggen.",
       "regel": "Verslagen monsters gaan naar de knekelput.",
       "roertTekst": "Het laatst verslagen monster in de knekelput staat op met de helft van zijn Leven. Is de knekelput leeg: Londen krijgt 2 schade.",

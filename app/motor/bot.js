@@ -45,7 +45,7 @@ function zwaksteHeld(g, wat = "lichaam") {
   return lev.sort((a, b) => (g.helden[a][wat] / g.helden[a]["max" + wat[0].toUpperCase() + wat.slice(1)]) - (g.helden[b][wat] / g.helden[b]["max" + wat[0].toUpperCase() + wat.slice(1)]))[0];
 }
 
-function parametersVoor(g, i, def) {
+function parametersVoor(g, i, def, uitgesloten = []) {
   const p = {};
   const effecten = [...(def.effecten || []), ...(def.verlicht || []), ...(def.opties || []).flatMap(o => o.effecten)];
   if (effecten.some(e => e.wie === "bondgenoot")) {
@@ -55,6 +55,18 @@ function parametersVoor(g, i, def) {
       const andere = g.helden.map((h, j) => j).filter(j => j !== i && !moedVol(g, j));
       p.bondgenoot = andere[0] ?? i;
     }
+  }
+  const herstel = effecten.find(e => e.soort === "herstel" && e.keuze);
+  if (herstel) {
+    const h = g.helden[p.bondgenoot ?? i];
+    p.herstel = h.maxGeest - h.geest > h.maxLichaam - h.lichaam ? "geest" : "lichaam";
+  }
+  const vernietig = effecten.find(e => e.soort === "vernietigKaart");
+  if (vernietig) {
+    const h = g.helden[i];
+    const stapel = vernietig.alleenHand ? h.hand : [...h.afleg, ...h.hand];
+    const kandidaten = stapel.filter(x => !uitgesloten.includes(x.uid));
+    p.vernietig = (kandidaten.find(x => kaartDef(x).soort === "waanzin") || kandidaten.find(x => x.id === "kwarts" && (def.soort === "spreuk" || h.ether >= 3)))?.uid;
   }
   if (effecten.some(e => e.soort === "schade")) p.doel = kiesDoel(g, schadeVan(g, i, def) || 2);
   if (def.opties) p.optie = 0;
@@ -85,11 +97,7 @@ export function botActie(g) {
   if (speelbaar.length) {
     const k = speelbaar.sort((a, b) => kaartDef(a).kost - kaartDef(b).kost)[0];
     const def = kaartDef(k);
-    const p = parametersVoor(g, i, def);
-    if (def.effecten?.some(e => e.soort === "vernietigKaart")) {
-      const kandidaten = [...h.afleg, ...h.hand].filter(x => x.uid !== k.uid);
-      p.vernietig = (kandidaten.find(x => kaartDef(x).soort === "waanzin") || kandidaten.find(x => x.id === "kwarts" && h.ether >= 3))?.uid;
-    }
+    const p = parametersVoor(g, i, def, [k.uid]);
     if (def.id === "gitten-rozenkrans" && !moedVol(g, i) && h.moed >= B.helden[h.id].vermogen.moed - 1) p.optie = 1;
     return { type: "speel", kaart: k.uid, ...p };
   }
@@ -184,7 +192,11 @@ function vermogenActie(g, i) {
       if (!beste || s > beste.s) beste = { s, held: j, kring: kr };
     }));
     if (!beste || beste.s < 3) return null;
-    return { ...a, held: beste.held, kring: beste.kring, doel: kiesDoel(g, beste.s), doel2: "god" };
+    const spreuk = g.helden[beste.held].kringen[beste.kring].spreuk;
+    const def = kaartDef(spreuk);
+    const eerste = parametersVoor(g, beste.held, def, [spreuk.uid]);
+    return { ...a, ...eerste, held: beste.held, kring: beste.kring, doel2: "god",
+      herhaling: parametersVoor(g, beste.held, def, [spreuk.uid, eerste.vernietig]) };
   }
   if (id === "ezra-whitlock") {
     const z = zwaksteHeld(g, "lichaam");

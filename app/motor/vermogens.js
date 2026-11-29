@@ -42,13 +42,14 @@ export function gebruikVermogen(g, i, a) {
       const def = kaartDef(spreuk);
       log(g, `${naam(g, i)} laat ${def.naam} twee keer klinken.`);
       const bonus = k.open ? k.bonus : 0;
-      const ctx = { held: eigenaar, doel: a.doel ?? "god", kaart: spreuk, bonus };
-      spelerEffecten(g, effectenVan(g, eigenaar, def), ctx);
+      const effecten = effectenVan(g, eigenaar, def);
+      const ctx = { held: eigenaar, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, vernietig: a.vernietig, kaart: spreuk, bonus };
+      spelerEffecten(g, effecten, ctx);
       if (g.uitslag) break;
       k.spreuk = null;
       g.helden[eigenaar].afleg.push(spreuk);
       ev(g, { t: "kringen", held: eigenaar });
-      spelerEffecten(g, effectenVan(g, eigenaar, def), { held: eigenaar, doel: a.doel2 ?? a.doel ?? "god", kaart: spreuk, bonus });
+      spelerEffecten(g, effectenVan(g, eigenaar, def), { ...ctx, doel: a.doel2 ?? ctx.doel, bonus, bondgenoot: a.herhaling?.bondgenoot, herstel: a.herhaling?.herstel, vernietig: a.herhaling?.vernietig });
       break;
     }
     case "silas-rook": trek(g, andere, 4); log(g, `${naam(g, andere)} trekt 4 kaarten.`); break;

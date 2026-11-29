@@ -46,7 +46,12 @@ export function spelerEffect(g, e, ctx) {
       break;
     case "trek": for (const i of wie(g, ctx, e.wie)) trek(g, i, e.n); break;
     case "moed": for (const i of wie(g, ctx, e.wie)) geefMoed(g, i, e.n); break;
-    case "herstel": for (const i of wie(g, ctx, e.wie)) herstelHeld(g, i, e.lichaam || 0, e.geest || 0); break;
+    case "herstel": {
+      const lichaam = e.keuze && ctx.herstel === "geest" ? 0 : e.lichaam || 0;
+      const geest = e.keuze && ctx.herstel !== "geest" ? 0 : e.geest || 0;
+      for (const i of wie(g, ctx, e.wie)) herstelHeld(g, i, lichaam, geest);
+      break;
+    }
     case "londenHerstel": londenHerstel(g, e.n); break;
     case "gruwelZelf": gruwelHeld(g, ctx.held, e.n, kaartDef(ctx.kaart)?.naam); break;
     case "schadeZelf": schadeHeld(g, ctx.held, e.n, kaartDef(ctx.kaart)?.naam); break;
@@ -70,11 +75,17 @@ export function spelerEffect(g, e, ctx) {
       }
       break;
     }
+    case "vernietigZelf":
     case "vernietigKaart": {
-      if (ctx.vernietig == null) break;
-      const stapel = [h.hand, h.afleg].find(kaarten => kaarten.some(k => k.uid === ctx.vernietig));
-      if (!stapel) throw new Error("Kies een kaart uit je hand of aflegstapel.");
-      const [kaart] = stapel.splice(stapel.findIndex(k => k.uid === ctx.vernietig), 1);
+      const zelf = e.soort === "vernietigZelf";
+      const uid = zelf ? ctx.kaart.uid : ctx.vernietig;
+      if (uid == null) break;
+      const stapels = zelf ? [h.gespeeld, h.afleg] : e.alleenHand ? [h.hand] : [h.hand, h.afleg];
+      const stapel = stapels.find(kaarten => kaarten.some(k => k.uid === uid));
+      if (!stapel || (!zelf && uid === ctx.kaart.uid)) {
+        throw new Error(e.alleenHand ? "Kies een kaart uit je hand." : "Kies een andere kaart uit je hand of aflegstapel.");
+      }
+      const [kaart] = stapel.splice(stapel.findIndex(k => k.uid === uid), 1);
       log(g, `${naam(g, ctx.held)} vernietigt ${kaartDef(kaart).naam}.`);
       ev(g, { t: "vernietigd", held: ctx.held, uid: kaart.uid });
       break;

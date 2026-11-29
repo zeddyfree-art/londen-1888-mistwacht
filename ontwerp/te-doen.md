@@ -23,11 +23,12 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] **Morghast met 3–4 helden** is veel te zwaar voor de bot (±5%). Opstaan van monsters bijstellen, of minder Leven bij meer helden.
 - [ ] **Nebet-Ankhu** is voor de bot de makkelijkste (moeilijkheid 3), Morghast de zwaarste (5). Na echte potjes opnieuw wegen.
 - [ ] Uitleg-modus voor het eerste potje.
-- [ ] Scheurbeeld voor Morghast ontbreekt ook in Londen 1888: het speelveld gebruikt nu `akte3/pestputten.jpg`. Beeld `scheur/morghast.png` staat in de beeldopdracht (A10).
 - [ ] Fase 3 en 4: de beelden staan al in `art/` (onheil, rituelen, kaarten, veldtocht); alleen nog koppelen als die kaarten in de data komen.
 - [ ] Fase 3: de andere 8 goden en 20 helden uit Londen 1888.
 
 ## Gedaan
+
+- 2026-11-29: eigen Scheurbeeld voor Morghast in Mistwacht. Drie marktkaarten voor het opschonen van je hand en aflegstapel. Fluistering van de doden krijgt herstelkeuze buiten Verlichting.
 
 - 2026-11-29: Fase 2 gecontroleerd. De kaartvlucht, spreukinslag, klokslag, godkaartanimatie en sfeermuziek per god zitten in het spel. Kaartdetails gaan met een tik open. De handleiding heeft het logboek vervangen, met kaarten, helden, goden, pictogrammen en regels gekoppeld aan de motor. De stapels zijn in te kijken, gespeelde kaarten krijgen een gekozen aflegvolgorde en acties zijn één voor één te herstellen.
 

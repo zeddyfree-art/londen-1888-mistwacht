@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 8,
+      "datum": "2026-11-29",
+      "titel": "De Scheur van Morghast",
+      "tekst": "Morghast heeft een eigen speelveld. Drie nieuwe marktkaarten helpen je kaarten vernietigen. Fluistering van de doden doet 3 schade en laat een held 1 Lichaam of 1 Geest herstellen."
+    },
+    {
       "id": 7,
       "datum": "2026-11-29",
       "titel": "Je stapels en de handleiding",
