@@ -29,6 +29,8 @@ Na elke beurt trekt Big Ben de volgende slag. Na de laatste slag worden de gebru
 
 **Hoofdfase.** Je kiest de volgorde. Speel kristallen voor Ether, gebruik artefacten voor directe effecten en koop kaarten uit de markt. Gekochte kaarten gaan meteen op je aflegstapel. Je kunt ook Moed kopen, een vermogen gebruiken, een ritueel verstoren of Waanzin verbannen als je genoeg Ether hebt.
 
+**Vernietigen.** Kies alleen uit de plekken die de kaart noemt. Een vernietigde kaart is weg voor de rest van het potje. Een kaart die zichzelf vernietigt, komt ook niet terug in je aflegstapel. Zegt de tekst dat je een kaart mág vernietigen, dan kun je die keuze overslaan.
+
 **Poorten.** Betaal om een dichte Poort één stap af te stemmen. Wil je haar meteen openen, betaal dan de afstemprijs maal het aantal stappen dat nog nodig is. Een open Poort blijft open. Tik of sleep een spreuk uit je hand naar een vrije Poort die open is of deze beurt is afgestemd. Een Poort houdt één spreuk. Sommige open Poorten geven extra schade bij het uitspreken.
 
 **Einde beurt.** Leg gespeelde kaarten af, vul je hand aan en laat je ongebruikte Ether achter. Kaarten die je eerder kocht of uitsprak, liggen al op je aflegstapel.

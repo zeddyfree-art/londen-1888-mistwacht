@@ -321,7 +321,7 @@ export function spreekUit(g, i, kr, a = {}) {
   h.afleg.push(spreuk);
   ev(g, { t: "uitspreken", held: i, kring: kr, id: spreuk.id });
   log(g, `${naam(g, i)} spreekt ${def.naam} uit.`);
-  const ctx = { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, kaart: spreuk, bonus: spreukBonus(g, i) + (k.open ? k.bonus : 0) };
+  const ctx = { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, vernietig: a.vernietig, kaart: spreuk, bonus: spreukBonus(g, i) + (k.open ? k.bonus : 0) };
   if (a.extra && def.extra) {
     if ((def.extra.kost?.moed || 0) > h.moed) fout("Je hebt niet genoeg Moed.");
     h.moed -= def.extra.kost?.moed || 0;
@@ -350,7 +350,7 @@ function hoofdActie(g, i, h, a) {
       if (def.soort === "vloek") { ev(g, { t: "verbannen", held: i }); log(g, `${naam(g, i)} speelt de Vloek ${def.naam} en is er vanaf.`); }
       else { h.gespeeld.push(k); if (def.soort === "kristal") h.kristallenGespeeld++; log(g, `${naam(g, i)} speelt ${def.naam}.`); }
       ev(g, { t: "speel", held: i, id: k.id });
-      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, kring: a.kring, vernietig: a.vernietig, kaart: k, bonus: 0 });
+      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, kring: a.kring, vernietig: a.vernietig, kaart: k, bonus: 0 });
       break;
     }
     case "koop": {

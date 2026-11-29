@@ -9,7 +9,7 @@ import { leesWiki, meldWikiWijzigingen } from "./wiki-regels.js";
 const d = laad();
 const fouten = [];
 const f = t => fouten.push(t);
-const SPELER = ["ether", "kringEther", "schadeBonus", "schade", "schadeGod", "schadeMonsters", "trek", "moed", "herstel", "londenHerstel", "gruwelZelf", "schadeZelf", "londenSchade", "etherKwijt", "zieGod", "afstemGratis", "spreukTerug", "verbanWaanzin", "vernietigKaart"];
+const SPELER = ["ether", "kringEther", "schadeBonus", "schade", "schadeGod", "schadeMonsters", "trek", "moed", "herstel", "londenHerstel", "gruwelZelf", "schadeZelf", "londenSchade", "etherKwijt", "zieGod", "afstemGratis", "spreukTerug", "verbanWaanzin", "vernietigKaart", "vernietigZelf"];
 const GOD = ["londen", "schade", "gruwel", "roert", "afleggen", "spreukenWeg", "moedWeg", "getij", "vloed", "wicht", "schadePerWicht", "londenPerWicht", "opstaan", "vloek", "godHerstel"];
 const DOEL = ["minste", "meeste", "keuze", "elk", "meesteSpreuken", "meesteGeest"];
 const art = (wat, p) => { if (!p) f(`${wat}: geen art`); else if (!fs.existsSync(path.join(root, "art", p))) f(`${wat}: art ontbreekt (${p})`); };

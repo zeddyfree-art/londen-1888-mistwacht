@@ -275,10 +275,22 @@ async function kiesHeld(tekst, uitleg) {
   return vraag({ soort: "held", tekst, uitleg });
 }
 
-function kiesVernietigen(h, uid, def) {
-  const hand = h.hand.filter(k => k.uid !== uid);
-  if (!hand.length && !h.afleg.length) return null;
-  return vraag({ soort: "vernietig", tekst: `${def.naam}: kies een kaart`, uitleg: def.tekst, hand, afleg: h.afleg });
+function kiesVernietigen(h, uitgesloten, def, effect) {
+  const beschikbaar = k => !uitgesloten.includes(k.uid);
+  const hand = h.hand.filter(beschikbaar);
+  const afleg = effect.alleenHand ? [] : h.afleg.filter(beschikbaar);
+  if (!hand.length && !afleg.length) return null;
+  return vraag({ soort: "vernietig", tekst: `${def.naam}: kies een kaart`, uitleg: def.tekst, hand, afleg });
+}
+
+async function kiesKaartGevolgen(def, h, effecten, a, uitgesloten) {
+  if (effecten.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
+  if (effecten.some(e => e.soort === "herstel" && e.keuze)) {
+    const herstel = await kiesOptie(`${def.naam}: wat herstelt de held?`, ["1 Lichaam", "1 Geest"]);
+    a.herstel = herstel === 1 ? "geest" : "lichaam";
+  }
+  const vernietig = effecten.find(e => e.soort === "vernietigKaart");
+  if (vernietig) a.vernietig = await kiesVernietigen(h, uitgesloten, def, vernietig);
 }
 
 function kaartUitleg(def, h, optie) {
@@ -296,9 +308,8 @@ async function speelKaart(uid) {
   const a = { type: "speel", kaart: uid };
   if (def.opties) a.optie = await kiesOptie(`${def.naam}: kies`, def.opties.map(o => o.tekst));
   const effecten = def.opties ? def.opties[a.optie].effecten : def.occult && isVerlicht(h) && def.verlicht ? def.verlicht : def.effecten;
-  if (effecten?.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
+  await kiesKaartGevolgen(def, h, effecten || [], a, [uid]);
   if (heeftSchade(effecten)) a.doel = await kiesDoel(`${def.naam}: tik op de god of een monster.`);
-  if (effecten?.some(e => e.soort === "vernietigKaart")) a.vernietig = await kiesVernietigen(h, uid, def);
   if ((effecten || []).some(e => e.soort === "afstemGratis")) {
     const dicht = h.kringen.map((x, j) => j).filter(j => !h.kringen[j].open && !h.kringen[j].kapot);
     if (dicht.length > 1) a.kring = await kiesOptie(`${def.naam}: welke poort stem je af?`, dicht.map(j => `Poort ${ROMEINS[j]} (nog ${h.kringen[j].nodig}×)`)).then(x => dicht[x]);
@@ -316,7 +327,7 @@ async function spreekUit(kr, doel) {
   const effecten = spreukEffecten(def, h);
   const a = { type: "uitspreken", kring: kr };
   if (def.extra && h.moed >= (def.extra.kost?.moed || 0)) a.extra = (await kiesOptie(`${def.naam}`, ["Gewoon uitspreken", def.extra.tekst])) === 1;
-  if (effecten?.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
+  await kiesKaartGevolgen(def, h, effecten || [], a, []);
   if (heeftSchade(effecten)) a.doel = doel ?? await kiesDoel(`${def.naam}: tik op de god of een monster.`);
   voer(a, { zonderVlucht: doel != null });
 }
@@ -338,8 +349,14 @@ async function vermogen() {
       if (!lijst.length) { toast("Er is geen voorbereide spreuk."); return; }
       const j = await kiesOptie(`${v.naam}: welke spreuk?`, lijst.map(x => x.naam));
       a.held = lijst[j].hj; a.kring = lijst[j].kr;
-      const def = B.kaarten[g.helden[a.held].kringen[a.kring].spreuk.id];
-      if (heeftSchade(def.effecten)) {
+      const eigenaar = g.helden[a.held];
+      const spreuk = eigenaar.kringen[a.kring].spreuk;
+      const def = B.kaarten[spreuk.id];
+      const effecten = spreukEffecten(def, eigenaar) || [];
+      a.herhaling = {};
+      await kiesKaartGevolgen(def, eigenaar, effecten, a, [spreuk.uid]);
+      await kiesKaartGevolgen(def, eigenaar, effecten, a.herhaling, [spreuk.uid, a.vernietig]);
+      if (heeftSchade(effecten)) {
         a.doel = await kiesDoel(`${def.naam}, eerste keer: tik op een doel.`);
         a.doel2 = await kiesDoel(`${def.naam}, tweede keer: tik op een doel.`);
       }
@@ -693,7 +710,7 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
 
     <main class="veld">
       <button class="godvak${doelModus ? " doel" : ""}" data-a="god" aria-label="${doelModus ? "Richt op " : "Bekijk "}${esc(gd.naam)}, ${g.god.leven} van ${g.god.max} Leven">
-        <span class="god-art" style="background-image:url('${art(gd.art)}')"></span>
+        <span class="god-art${gd.id === "morghast" ? " god-scheur" : ""}" style="background-image:url('${art(gd.id === "morghast" ? gd.veld : gd.art)}')"></span>
         <span class="god-naam">${esc(gd.naam)}</span>
         <span class="god-leven">${g.god.leven}<small>/${g.god.max}</small></span>
         <span class="god-balk"><i style="--leven:${g.god.leven / g.god.max}"></i></span>

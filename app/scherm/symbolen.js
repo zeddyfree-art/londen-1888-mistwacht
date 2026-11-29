@@ -11,7 +11,7 @@ const VAST = {
   ether: "ether", kringEther: "poort", schade: "schade", trek: "trek", moed: "moed",
   londenHerstel: "londen", gruwelZelf: "geest", schadeZelf: "lichaam", londenSchade: "londen",
   etherKwijt: "ether", zieGod: "god", afstemGratis: "poort", spreukTerug: "terug",
-  verbanWaanzin: "vernietig", vernietigKaart: "vernietig", schadeBonus: "schade",
+  verbanWaanzin: "vernietig", vernietigKaart: "vernietig", vernietigZelf: "vernietig", schadeBonus: "schade",
 };
 
 function munt(naam, n, titel = LABEL[naam], beeld = `symbolen/${naam}.png`) {
@@ -20,7 +20,8 @@ function munt(naam, n, titel = LABEL[naam], beeld = `symbolen/${naam}.png`) {
 
 function effect(e) {
   if (e.soort === "herstel") {
-    return (e.lichaam ? munt("lichaam", `+${e.lichaam}`) : "") + (e.geest ? munt("geest", `+${e.geest}`) : "");
+    const of = e.keuze ? '<span class="mt-of">/</span>' : "";
+    return (e.lichaam ? munt("lichaam", `+${e.lichaam}`) : "") + of + (e.geest ? munt("geest", `+${e.geest}`) : "");
   }
   if (e.soort === "schadeGod" || e.soort === "schadeMonsters") {
     return munt("schade", e.n) + munt(e.soort === "schadeGod" ? "god" : "monster");

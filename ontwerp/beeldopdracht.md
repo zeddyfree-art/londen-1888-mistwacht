@@ -205,7 +205,7 @@ Op een **zuiver zwarte achtergrond** (het spel zet ze er met een lichtfilter op,
 
 ---
 
-## A10. Speelveld van Morghast (1) — nog te maken
+## A10. Speelveld van Morghast (1) — in het spel
 
 1:1, 1024 × 1024. Zelfde gebruik als A2.
 
