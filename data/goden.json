@@ -1,0 +1,49 @@
+{
+  "_uitleg": "De oude goden van fase 1. roert = wat er gebeurt als de god zich roert. expert = extra regels voor Expert en Uitsterven. moeilijkheid 1-10 zoals in Aeon's End.",
+  "goden": [
+    {
+      "id": "vathrun", "naam": "Vathrûn", "titel": "Die onder de rivier ademt", "moeilijkheid": 4, "leven": 65,
+      "art": "goden/vathrun.jpg", "sfeer": "sfeer-vathrun",
+      "verhaal": "Al eeuwen ligt er iets in het slib onder de Theems. Het nieuwe graafwerk heeft een oude deur geraakt, en elke vloed brengt meer van zijn adem mee.",
+      "regel": "Het getij begint op 0. Bereikt het getij 5, dan komt de Vloed: Londen krijgt 4 schade, de held met het minste Lichaam krijgt 2 schade en het getij gaat terug naar 0.",
+      "roertTekst": "Het getij stijgt 1.",
+      "roert": [{ "soort": "getij", "n": 1 }],
+      "start": { "getij": 0, "vloedBij": 5 },
+      "expertTekst": "Het getij begint op 1 en de Vloed komt al bij 4.",
+      "expert": { "getij": 1, "vloedBij": 4 }
+    },
+    {
+      "id": "morghast", "naam": "Morghast", "titel": "De Slaper in de knekelputten", "moeilijkheid": 5, "leven": 50,
+      "art": "goden/morghast.jpg", "sfeer": "sfeer-morghast",
+      "verhaal": "In 1665 gooiden ze de pestdoden in putten onder de City. Nu graven de spoortunnels erdoorheen, en de doden blijven niet liggen.",
+      "regel": "Verslagen monsters gaan naar de knekelput.",
+      "roertTekst": "Het laatst verslagen monster in de knekelput staat op met de helft van zijn Leven. Is de knekelput leeg: Londen krijgt 2 schade.",
+      "roert": [{ "soort": "opstaan" }],
+      "start": {},
+      "expertTekst": "Opgestane monsters hebben hun volle Leven.",
+      "expert": { "volOpstaan": true }
+    },
+    {
+      "id": "ysmara", "naam": "Ysmara", "titel": "De Doornkoningin, die de kinderen roept", "moeilijkheid": 4, "leven": 60,
+      "art": "goden/ysmara.jpg", "sfeer": "sfeer-ysmara",
+      "verhaal": "Voordat er een stad was, stond hier een woud. Onder de straten groeit het nog, en de koningin roept de kinderen terug.",
+      "regel": "Doornwichten zijn monsters met 1 Leven. Doorlopend: Londen krijgt 1 schade. Liggen er 8 doornwichten tegelijk, dan verliezen de helden.",
+      "roertTekst": "Er komt 1 doornwicht bij.",
+      "roert": [{ "soort": "wicht", "n": 1 }],
+      "start": { "wichtenVerlies": 8 },
+      "expertTekst": "Als de god zich roert, komen er 2 doornwichten bij.",
+      "expert": { "wichtExtra": 1 }
+    },
+    {
+      "id": "nebet-ankhu", "naam": "Nebet-Ankhu", "titel": "De farao zonder gezicht", "moeilijkheid": 3, "leven": 70,
+      "art": "goden/nebet-ankhu.jpg", "sfeer": "sfeer-nebet-ankhu",
+      "verhaal": "Een expeditie heeft uit de vallei bij Thebe iets meegenomen dat opgesloten had moeten blijven. Het heeft geen gezicht, maar het kijkt toch.",
+      "regel": "Er zijn 8 Vloeken. Een Vloek komt bovenop je aflegstapel. Speel je hem, dan werkt hij en wordt hij verbannen. Zijn de Vloeken op, dan krijgt Londen 2 schade.",
+      "roertTekst": "De held met de meeste Geest krijgt een Vloek en 1 Gruwel.",
+      "roert": [{ "soort": "vloek", "doel": "meesteGeest" }, { "soort": "gruwel", "n": 1, "doel": "meesteGeest" }],
+      "start": { "vloeken": ["vloek-zand", "vloek-zand", "vloek-masker", "vloek-masker", "vloek-scarabee", "vloek-scarabee", "vloek-naam", "vloek-naam"] },
+      "expertTekst": "Wie een Vloek krijgt, krijgt ook 1 Gruwel.",
+      "expert": { "vloekGruwel": 1 }
+    }
+  ]
+}

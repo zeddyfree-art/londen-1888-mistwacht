@@ -1,0 +1,1 @@
+{"name":"londen-1888-mistwacht","private":true,"type":"module","scripts":{"bouw":"node tools/bouw.js","test":"node tools/controleer.js && node tools/testbot.js --potjes 20 --stand normaal"}}

@@ -1,0 +1,17 @@
+{
+  "name": "Londen 1888: Mistwacht",
+  "short_name": "Mistwacht",
+  "description": "Een coöperatief kaartspel in het Londen van 1888.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1113",
+  "theme_color": "#0b1113",
+  "icons": [
+    { "src": "icoon/amethist-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icoon/amethist-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icoon/amethist-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

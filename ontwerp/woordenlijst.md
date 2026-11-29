@@ -1,0 +1,68 @@
+# Woordenlijst
+
+Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartteksten, in de regels, in de code en in de data. Tussen haakjes het woord in Aeon's End, alleen ter uitleg.
+
+## Spelers en tegenstanders
+
+| Woord | Betekenis |
+|---|---|
+| **Held** (mage) | Een speler. 1 tot 4 helden, op één scherm. |
+| **Londen** (Gravehold) | De stad. Heeft Leven. Op 0 verliezen de helden. |
+| **Oude god** of **god** (nemesis) | De eindbaas. Heeft Leven en een eigen stapel. |
+| **Monster** (minion) | Godkaart die blijft liggen, met Leven en soms Schild. |
+| **Ritueel** (power) | Godkaart die aftelt en op 0 werkt. |
+| **Onheil** (attack) | Godkaart die één keer werkt. |
+| **Doornwicht** | Klein monster van Ysmara (1 Leven). |
+
+## Getallen
+
+| Woord | Betekenis |
+|---|---|
+| **Lichaam** | Het leven van een held. |
+| **Geest** | Het verstand van een held. |
+| **Leven** | Van Londen, de god en monsters. |
+| **Schade** | Gaat van Lichaam of Leven af. |
+| **Gruwel** | Gaat van de Geest af. |
+| **Ether** (aether) | Betaalmiddel tijdens je beurt. Vervalt aan het eind. |
+| **Kringether** | Ether die je alleen aan kringen mag besteden. |
+| **Moed** (charge) | Vult het vermogen van een held. 1 Moed kost 2 Ether. |
+| **Schild** | Vangt één hele aanval op een monster op. |
+| **Teller** | Hoeveel godbeurten een ritueel nog nodig heeft. |
+| **Getij** | Teller van Vathrûn. Vol = Vloed. |
+
+## Handelingen
+
+| Woord | Betekenis |
+|---|---|
+| **Spelen** | Een kristal, artefact of vloek uit je hand gebruiken. |
+| **Voorbereiden** (prep) | Een spreuk in een kring leggen. |
+| **Uitspreken** (cast) | Een voorbereide spreuk laten werken, aan het begin van je beurt. |
+| **Afstemmen** (focus) | Een dichte kring een stap dichter bij open brengen. Deze beurt mag er een spreuk in. |
+| **Openen** (open) | Een kring in één keer open maken. |
+| **Kopen** (gain) | Een kaart uit de markt nemen; hij gaat op je aflegstapel. |
+| **Afleggen** | Een kaart gaat naar de aflegstapel. |
+| **Verbannen** | Een kaart is weg voor de rest van het potje. |
+| **Trekken** | Kaarten van je trekstapel in je hand nemen (aanvullen tot 5). |
+| **Omdraaien** | Je trekstapel is op: de aflegstapel wordt de nieuwe trekstapel, **zonder schudden**. |
+| **Verstoren** | Een ritueel weghalen door te betalen. |
+| **Roert zich** (unleash) | De god doet zijn eigen effect. |
+| **Bezwijken** (exhausted) | Lichaam op 0. |
+| **Herstellen** | Lichaam, Geest of Leven terugkrijgen, nooit boven het maximum. |
+
+## Dingen
+
+| Woord | Betekenis |
+|---|---|
+| **Kring** (breach) | Krijtcirkel waarin een spreuk wordt voorbereid. Vier per held: I is open, II–IV moeten worden afgestemd. Open kringen III en IV geven +1 schade. |
+| **Kristal** (gem) | Kaart die Ether geeft. |
+| **Artefact** (relic) | Kaart met een direct effect. |
+| **Spreuk** (spell) | Kaart die je voorbereidt en uitspreekt. |
+| **Occult** | Spreuk of kristal die sterker is als je Verlicht bent. |
+| **Verlicht** | Je Geest staat op de helft of lager. |
+| **Waanzin** | Dode kaart die je krijgt als je Geest op 0 valt. Verbannen kost 2 Ether. |
+| **Vloek** | Kaart van Nebet-Ankhu. Speel hem: hij werkt (slecht) en wordt verbannen. |
+| **Markt** (supply) | De 9 stapels waaruit je koopt. |
+| **Klok**, **klokslag** (turn order) | Bepaalt wie er aan de beurt is. 6 slagen; **vrije slag** = de helden kiezen. |
+| **Godstapel** | De stapel van de god, in 3 **lagen**. |
+| **Knekelput** | Verslagen monsters van Morghast. |
+| **Vermogen** (ability) | De eigen kracht van een held, voor volle Moed. |

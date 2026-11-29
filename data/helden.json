@@ -1,0 +1,77 @@
+{
+  "_uitleg": "Kringen: open = meteen open; anders 'nodig' keer afstemmen; bonus = extra schade voor spreuken uit deze kring als hij open is tegen 'kost' Ether per keer (openen in één keer kost nodig × kost). Hand en stapel: in deze volgorde (stapel: eerste kaart wordt eerst getrokken). vermogen.moed = hoeveel Moed het vermogen nodig heeft; wanneer = hoofd (in je eigen hoofdfase) of een moment in de beurt van de god.",
+  "helden": [
+    {
+      "id": "ambrose-pell", "naam": "Professor Ambrose Pell", "klasse": "kennis", "art": "helden/ambrose-pell.jpg",
+      "kort": "Sterrenkundige uit Bloomsbury. Ziet de klok vooruit en geeft anderen moed.",
+      "kringen": [{ "open": true }, { "nodig": 1, "kost": 2 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["sterrenkaart", "kwarts", "kwarts", "vonk", "vonk"],
+      "stapel": ["kwarts", "kwarts", "vonk", "kwarts", "vonk"],
+      "vermogen": { "naam": "Hemelmechaniek", "moed": 5, "wanneer": "hoofd",
+        "tekst": "Elke andere held krijgt 2 Moed. Londen herstelt 2. Je ziet de volgende 2 klokslagen." }
+    },
+    {
+      "id": "bridie-kavanagh", "naam": "Bridie Kavanagh", "klasse": "kennis", "art": "helden/bridie-kavanagh.jpg",
+      "kort": "Leest theebladeren in een keuken in Spitalfields. Laat één spreuk twee keer klinken.",
+      "kringen": [{ "open": true }, { "nodig": 2, "kost": 2 }, { "nodig": 2, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["theekopje", "kwarts", "kwarts", "kwarts", "vonk"],
+      "stapel": ["vonk", "kwarts", "kwarts", "vonk", "vonk"],
+      "vermogen": { "naam": "Het kopje draait", "moed": 5, "wanneer": "hoofd",
+        "tekst": "Spreek een voorbereide spreuk van een held uit zonder hem af te leggen. Spreek hem daarna nog een keer uit." }
+    },
+    {
+      "id": "odile-fairweather", "naam": "Madame Odile Fairweather", "klasse": "waarneming", "art": "helden/odile-fairweather.jpg",
+      "kort": "Medium uit Marylebone. Ziet het onheil komen voordat het er is.",
+      "kringen": [{ "open": true }, { "nodig": 2, "kost": 2 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["kristallen-bol", "kwarts", "kwarts", "vonk", "vonk"],
+      "stapel": ["kwarts", "kwarts", "kwarts", "vonk", "vonk"],
+      "vermogen": { "naam": "Voorgevoel", "moed": 5, "wanneer": "godTrekt",
+        "tekst": "Als de god een Onheil of Ritueel trekt: leg het af voordat het werkt." }
+    },
+    {
+      "id": "silas-rook", "naam": "Silas Rook", "klasse": "waarneming", "art": "helden/silas-rook.jpg",
+      "kort": "Privédetective met een dik dossier. Geeft anderen precies wat ze nodig hebben.",
+      "kringen": [{ "open": true }, { "nodig": 1, "kost": 3 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["revolver-silas", "kwarts", "kwarts", "kwarts", "vonk"],
+      "stapel": ["vonk", "kwarts", "vonk", "kwarts", "vonk"],
+      "vermogen": { "naam": "Dossier", "moed": 5, "wanneer": "hoofd",
+        "tekst": "Een held naar keuze trekt 4 kaarten." }
+    },
+    {
+      "id": "hu-yiping", "naam": "Hu Yiping", "klasse": "kracht", "art": "helden/hu-yiping.jpg",
+      "kort": "Vechtkunstenaar uit Limehouse. Rust, adem en dan één harde slag.",
+      "kringen": [{ "open": true }, { "nodig": 2, "kost": 2 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["ademhaling", "kwarts", "kwarts", "vonk", "vonk"],
+      "stapel": ["kwarts", "vonk", "kwarts", "kwarts", "vonk"],
+      "vermogen": { "naam": "IJzeren vuist", "moed": 5, "wanneer": "hoofd",
+        "tekst": "Doe 6 schade aan de god of een monster." }
+    },
+    {
+      "id": "aggie-pruitt", "naam": "Agnes \"Aggie\" Pruitt", "klasse": "kracht", "art": "helden/aggie-pruitt.jpg",
+      "kort": "Wasvrouw uit Whitechapel met brede schouders. Gaat voor de stad staan.",
+      "kringen": [{ "open": true }, { "nodig": 2, "kost": 2 }, { "nodig": 2, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["opgerolde-mouwen", "kwarts", "kwarts", "kwarts", "vonk"],
+      "stapel": ["kwarts", "vonk", "vonk", "kwarts", "vonk"],
+      "vermogen": { "naam": "Muur van Whitechapel", "moed": 6, "wanneer": "klokslag",
+        "tekst": "Als de klok de god aanwijst: deze beurt krijgen de helden en Londen geen schade en geen Gruwel." }
+    },
+    {
+      "id": "ezra-whitlock", "naam": "Broeder Ezra Whitlock", "klasse": "charisma", "art": "helden/ezra-whitlock.jpg",
+      "kort": "Runt een gaarkeuken in de East End. Niemand gaat met lege handen weg.",
+      "kringen": [{ "open": true }, { "nodig": 2, "kost": 2 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["gezegend-brood", "kwarts", "kwarts", "vonk", "vonk"],
+      "stapel": ["kwarts", "kwarts", "vonk", "kwarts", "vonk"],
+      "vermogen": { "naam": "Gaarkeuken", "moed": 4, "wanneer": "hoofd",
+        "tekst": "Kies: een held herstelt 4 Lichaam en 2 Geest, of Londen herstelt 4." }
+    },
+    {
+      "id": "clementine-ashby", "naam": "Clementine Ashby", "klasse": "charisma", "art": "helden/clementine-ashby.jpg",
+      "kort": "Violiste in de concertzalen van het West End. Haar muziek laat de klok anders slaan.",
+      "kringen": [{ "open": true }, { "nodig": 1, "kost": 2 }, { "nodig": 3, "kost": 3, "bonus": 1 }, { "nodig": 3, "kost": 4, "bonus": 1 }],
+      "hand": ["viool", "kwarts", "kwarts", "kwarts", "vonk"],
+      "stapel": ["kwarts", "vonk", "kwarts", "vonk", "vonk"],
+      "vermogen": { "naam": "Droommelodie", "moed": 5, "wanneer": "hoofd",
+        "tekst": "Kies een held: zijn klokslag komt bovenop de klok, dus hij is zo weer aan de beurt. Elke held herstelt 1 Geest." }
+    }
+  ]
+}

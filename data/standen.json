@@ -1,0 +1,22 @@
+{
+  "_uitleg": "Moeilijkheidsstanden zoals in Aeon's End. godLeven wordt opgeteld bij het Leven van de god.",
+  "standen": [
+    { "id": "beginner", "naam": "Beginner", "lichaam": 12, "geest": 10, "londen": 35, "godLeven": -10, "expert": false },
+    { "id": "normaal", "naam": "Normaal", "lichaam": 10, "geest": 8, "londen": 30, "godLeven": 0, "expert": false },
+    { "id": "expert", "naam": "Expert", "lichaam": 10, "geest": 8, "londen": 30, "godLeven": 0, "expert": true },
+    { "id": "uitsterven", "naam": "Uitsterven", "lichaam": 8, "geest": 6, "londen": 25, "godLeven": 10, "expert": true }
+  ],
+  "godstapel": {
+    "_uitleg": "Aantal gewone godkaarten per laag, per aantal helden (1, 2, 3, 4). Elke laag krijgt ook de 3 eigen kaarten van de god.",
+    "laag1": [1, 3, 5, 8],
+    "laag2": [3, 5, 6, 7],
+    "laag3": [7, 7, 7, 7]
+  },
+  "klokslagen": {
+    "_uitleg": "Per aantal helden: welke slagen in de klok zitten. 0-3 = held 1-4, 'joker' = de helden kiezen, 'god' = de god.",
+    "1": [0, 0, 0, "joker", "god", "god"],
+    "2": [0, 0, 1, 1, "god", "god"],
+    "3": [0, 1, 2, "joker", "god", "god"],
+    "4": [0, 1, 2, 3, "god", "god"]
+  }
+}
