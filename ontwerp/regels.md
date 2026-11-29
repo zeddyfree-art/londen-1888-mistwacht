@@ -2,7 +2,7 @@
 
 Deze handleiding verschijnt in het spel. De hoofdstukken hieronder koppelen uitleg aan de functies die de regels uitvoeren. De kaarten, helden, goden, standen en aantallen per laag komen in het spel rechtstreeks uit de spelgegevens.
 
-[Beginnen](#beginnen) · [Big Ben](#big-ben) · [Je beurt](#je-beurt) · [Je stapels](#je-stapels) · [De godenbeurt](#de-godenbeurt) · [Lichaam, Geest en Moed](#lichaam-geest-en-moed) · [Woordenlijst](woordenlijst.md)
+[Beginnen](#beginnen) · [Big Ben](#big-ben) · [Je beurt](#je-beurt) · [Je stapels](#je-stapels) · [Bijzondere poorten](#bijzondere-poorten) · [De godenbeurt](#de-godenbeurt) · [De regels van de goden](#de-regels-van-de-goden) · [Lichaam, Geest en Moed](#lichaam-geest-en-moed) · [Woordenlijst](woordenlijst.md)
 
 De basis ligt in de [spelmotor](../app/motor/spel.js), met de [algemene regels](../app/motor/regels.js), [kaarteffecten](../app/motor/effecten.js) en [heldenvermogens](../app/motor/vermogens.js). In de [speelbare handleiding](https://zeddyfree-art.github.io/londen-1888-mistwacht/?scherm=handleiding) wijst elk hoofdstuk naar de precieze code.
 
@@ -46,22 +46,48 @@ Speelde je meerdere kaarten? Bij **Einde beurt** kies je hun aflegvolgorde met d
 
 Als de trekstapel op is, draai je de aflegstapel om. Je schudt je kaarten nooit, ook niet bij het omdraaien. De oudste afgelegde kaart komt het eerst terug. De volgorde waarin je kaarten aflegt is dus ook de volgorde waarin je ze later trekt.
 
+## Bijzondere poorten
+<!-- bronnen: app/motor/effecten.js#export function spreekSpreukUit, app/motor/effecten.js#case "teken", app/motor/spel.js#export function kanVoorbereiden -->
+
+Sommige helden hebben een Poort die anders werkt. Op het bord staat er een label boven.
+
+- **Bezieling.** Lady Cordelia Vane legt een Bezieling op de Poort van een held. Spreekt die held daar een spreuk uit, dan krijgt hij 1 Moed. Haalt ze de Bezieling weg, dan herstelt die held 4 Lichaam.
+- **Oude poort.** Dr. Septimus Crane kerft **Tekens** in zijn Oude poort. Elk Teken geeft +1 schade aan spreuken uit die Poort, het hele potje. Er passen hoogstens 3 Tekens in.
+- **Wachtpoort.** Sergeant Tobias Hale houdt de wacht. Spreekt hij een spreuk uit zijn Wachtpoort uit, dan herstelt Londen 1.
+- **Hemelpoort.** Pema Lhamo's laatste Poort geeft +2 schade als hij open is.
+
+Sommige kaarten laten je een spreuk voorbereiden in een Poort die nog dicht is en niet is afgestemd. Dat staat dan op de kaart.
+
 ## De godenbeurt
 <!-- bronnen: app/motor/spel.js#godBeurt(g), app/motor/spel.js#kaartBeurt(g, app/motor/spel.js#godKaart(g, app/motor/spel.js#godTrek(g), app/motor/effecten.js#export function godEffect -->
 
 Eerst werken de monsters en rituelen op tafel in de volgorde waarin ze zijn binnengekomen. Daarna trekt de god één kaart. Is de godstapel leeg, dan roert de god zich drie keer in plaats van te trekken.
 
 - **Monster.** Blijft op tafel. Elke godenbeurt doet het zijn doorlopende effect. Een stil monster slaat zijn volgende beurt over. Breng het op 0 Leven om het te verslaan. Elk Schild vangt één hele aanval op en verdwijnt daarna.
-- **Ritueel.** Blijft op tafel en telt elke godenbeurt één stap af. Op 0 werkt het effect en wordt de kaart afgelegd. Tik in je hoofdfase op een ritueel en betaal het bedrag **Verstoren** om het voortijdig weg te halen.
+- **Ritueel.** Blijft op tafel en telt elke godenbeurt één stap af. Op 0 werkt het effect en wordt de kaart afgelegd. Tik in je hoofdfase op een ritueel en betaal de prijs bij **Verstoren** om het voortijdig weg te halen. Die prijs is Ether, maar kan ook kaarten afleggen, Moed of Lichaam zijn.
 - **Onheil.** Werkt één keer, meteen nadat de god het trekt. Daarna gaat het naar de aflegstapel van de god. Het laatste Onheil staat nog op het bord om na te lezen. Odile kan met **Voorgevoel** een getrokken Onheil of ritueel tegenhouden voordat het werkt.
 - **Roert zich.** De god voert zijn eigen effect uit. Kijk bij de god wat dat is. Vathrûn verhoogt bijvoorbeeld het Getij, terwijl Ysmara doornwichten oproept.
 
 De godstapel telt drie afzonderlijk geschudde **lagen**. Laag 1 ligt bovenop, daaronder liggen laag 2 en 3. Elke laag bevat eigen kaarten van de gekozen god plus gewone kaarten. De latere lagen bevatten zwaardere dreigingen.
 
+## De regels van de goden
+<!-- bronnen: app/motor/effecten.js#case "kudde", app/motor/effecten.js#case "splinter", app/motor/effecten.js#case "weer", app/motor/effecten.js#case "betover", app/motor/effecten.js#case "extraSlag", app/motor/effecten.js#case "leugen", app/motor/effecten.js#case "koers", app/motor/spel.js#case "roof" -->
+
+Elke god heeft een eigen regel. Je ziet die bovenaan het bord en bij de god zelf. Op **Expert** en **Uitsterven** maakt elke god zijn regel zwaarder.
+
+- **Azh-Ilareth: Sterrenlicht.** Aan het begin van elke godenbeurt krijgt de held met de meeste Geest 1 Gruwel.
+- **Ommeth: Kudde.** Schade aan Ommeth haalt eerst Kudde weg. Aan het begin van elke godenbeurt krijgt Londen 1 schade per 6 Kudde.
+- **Karathos: Splinters.** Bij 7 Splinters is Karathos heel en verliezen jullie. Met **Splinter roven** betaal je Ether om er één terug te nemen.
+- **Ulvereth: Weer.** Aan het begin van elke godenbeurt valt een weerkaart. Drie zijn zacht, drie zijn hard.
+- **Sirrhae: Betovering.** Wie Betoverd raakt, verliest Moed. Wat hij niet met Moed kan betalen, betaalt hij met Lichaam. Charisma-helden zijn immuun.
+- **Ouroch: Dertiende slag.** Sommige kaarten zetten een extra slag voor de god achteraan in de klok. Die slaat één keer en verdwijnt dan.
+- **Yth-Nemora: Leugens.** Een marktstapel kan een Leugen bovenop hebben. Koop je daar, dan betaal je en krijg je een Leugen: een dode kaart. Daarna is de Leugen weg.
+- **Gul-Marrach: Koers.** Alles in de markt kost de koers extra, van +0 tot +3.
+
 ## Lichaam, Geest en Moed
 <!-- bronnen: app/motor/regels.js#export function schadeHeld, app/motor/regels.js#export function gruwelHeld, app/motor/regels.js#export function bezwijk, app/motor/vermogens.js#export function gebruikVermogen -->
 
-**Lichaam** daalt door schade. **Geest** daalt door Gruwel. Een held met de helft van zijn Geest of minder is **Verlicht**. Een occulte kaart gebruikt dan het Verlichte effect.
+**Lichaam** daalt door schade. **Geest** daalt door Gruwel. Een held met de helft van zijn Geest of minder is **Verlicht**. Bij sommige helden ligt die grens anders; je ziet hem bij de held. Een occulte kaart heeft het teken ☾. Er staan twee regels op: boven het gewone effect, onder het Verlichte effect. De regel die nu geldt, licht op. Zodra een held Verlicht raakt, meldt het spel dat.
 
 Bij 0 Geest gaat een **Waanzin** naar je aflegstapel en herstelt je Geest tot de helft. Waanzin neemt ruimte in je hand in. Je kunt die uit je hand verbannen met Ether. Een **Vloek** van Nebet-Ankhu heeft bij het spelen een negatief effect en wordt daarna verbannen.
 

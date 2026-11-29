@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 9,
+      "datum": "2026-11-29",
+      "titel": "Alle goden en helden van Londen",
+      "tekst": "Acht nieuwe goden, elk met een eigen regel: Sterrenlicht, Kudde, Splinters, Weer, Betovering, de Dertiende slag, Leugens en Koers. Twintig nieuwe helden met een eigen kaart en vermogen, en vier bijzondere Poorten. De markt groeit naar 62 kaarten. Occulte kaarten (☾) tonen nu beide regels; de regel die geldt licht op."
+    },
+    {
       "id": 8,
       "datum": "2026-11-29",
       "titel": "De Scheur van Morghast",

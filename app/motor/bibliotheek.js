@@ -3,7 +3,7 @@
 
 export const B = {
   kaarten: {}, helden: {}, goden: {}, godkaarten: {}, standen: {},
-  gewoon: [], eigen: {}, doornwicht: null, godstapel: null, klokslagen: null,
+  gewoon: [], eigen: {}, doornwicht: null, weer: {}, godstapel: null, klokslagen: null,
   lijstHelden: [], lijstGoden: [], lijstMarkt: [], lijstStanden: [],
 };
 
@@ -18,6 +18,7 @@ export function zetData(d) {
   B.gewoon = d.godkaarten.gewoon;
   B.eigen = d.godkaarten.eigen;
   B.doornwicht = d.godkaarten.doornwicht;
+  B.weer = Object.fromEntries((d.goden.weer || []).map(w => [w.id, w]));
   B.godkaarten = {};
   for (const k of B.gewoon) B.godkaarten[k.id] = k;
   for (const lijst of Object.values(B.eigen)) for (const k of lijst) B.godkaarten[k.id] = k;

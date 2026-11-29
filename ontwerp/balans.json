@@ -1,600 +1,1755 @@
 {
  "datum": "2026-11-29",
- "potjes": 100,
+ "potjes": 60,
  "standen": {
   "beginner": {
-   "winkans": 0.73
+   "winkans": 0.79
   },
   "normaal": {
-   "winkans": 0.46
+   "winkans": 0.51
   },
   "expert": {
-   "winkans": 0.38
+   "winkans": 0.39
   },
   "uitsterven": {
-   "winkans": 0.14
+   "winkans": 0.16
   }
  },
  "goden": {
   "beginner/vathrun/1": {
-   "winkans": 0.87,
-   "beurten": 36,
+   "winkans": 0.8,
+   "beurten": 37,
    "redenen": {
-    "winst": 87,
-    "Alle helden zijn bezweken.": 13
+    "winst": 48,
+    "Alle helden zijn bezweken.": 12
    }
   },
   "beginner/vathrun/2": {
-   "winkans": 0.83,
-   "beurten": 56,
+   "winkans": 0.7,
+   "beurten": 55,
    "redenen": {
-    "Alle helden zijn bezweken.": 10,
-    "winst": 83,
-    "Londen is gevallen.": 7
+    "winst": 42,
+    "Alle helden zijn bezweken.": 14,
+    "Londen is gevallen.": 4
    }
   },
   "beginner/vathrun/3": {
-   "winkans": 0.8,
-   "beurten": 66,
+   "winkans": 0.73,
+   "beurten": 67,
    "redenen": {
-    "Londen is gevallen.": 18,
-    "winst": 80,
-    "Alle helden zijn bezweken.": 2
+    "winst": 44,
+    "Londen is gevallen.": 11,
+    "Alle helden zijn bezweken.": 5
    }
   },
   "beginner/vathrun/4": {
-   "winkans": 0.71,
-   "beurten": 76,
+   "winkans": 0.7,
+   "beurten": 77,
    "redenen": {
-    "winst": 71,
-    "Londen is gevallen.": 28,
-    "Alle helden zijn bezweken.": 1
-   }
-  },
-  "beginner/morghast/1": {
-   "winkans": 0.91,
-   "beurten": 36,
-   "redenen": {
-    "winst": 91,
-    "Alle helden zijn bezweken.": 9
-   }
-  },
-  "beginner/morghast/2": {
-   "winkans": 0.66,
-   "beurten": 54,
-   "redenen": {
-    "winst": 66,
-    "Londen is gevallen.": 13,
-    "Alle helden zijn bezweken.": 21
-   }
-  },
-  "beginner/morghast/3": {
-   "winkans": 0.38,
-   "beurten": 64,
-   "redenen": {
-    "Alle helden zijn bezweken.": 14,
-    "Londen is gevallen.": 48,
-    "winst": 38
-   }
-  },
-  "beginner/morghast/4": {
-   "winkans": 0.21,
-   "beurten": 74,
-   "redenen": {
-    "winst": 21,
-    "Londen is gevallen.": 68,
-    "Alle helden zijn bezweken.": 11
-   }
-  },
-  "beginner/ysmara/1": {
-   "winkans": 0.9,
-   "beurten": 39,
-   "redenen": {
-    "winst": 90,
-    "Alle helden zijn bezweken.": 10
-   }
-  },
-  "beginner/ysmara/2": {
-   "winkans": 0.84,
-   "beurten": 59,
-   "redenen": {
-    "winst": 84,
-    "Alle helden zijn bezweken.": 11,
-    "Londen is gevallen.": 5
-   }
-  },
-  "beginner/ysmara/3": {
-   "winkans": 0.69,
-   "beurten": 71,
-   "redenen": {
-    "Alle helden zijn bezweken.": 13,
-    "winst": 69,
+    "winst": 42,
     "Londen is gevallen.": 18
    }
   },
-  "beginner/ysmara/4": {
-   "winkans": 0.64,
-   "beurten": 83,
+  "beginner/morghast/1": {
+   "winkans": 0.88,
+   "beurten": 35,
    "redenen": {
+    "winst": 53,
+    "Alle helden zijn bezweken.": 7
+   }
+  },
+  "beginner/morghast/2": {
+   "winkans": 0.75,
+   "beurten": 52,
+   "redenen": {
+    "winst": 45,
+    "Alle helden zijn bezweken.": 10,
+    "Londen is gevallen.": 5
+   }
+  },
+  "beginner/morghast/3": {
+   "winkans": 0.72,
+   "beurten": 61,
+   "redenen": {
+    "winst": 43,
     "Alle helden zijn bezweken.": 4,
-    "winst": 64,
-    "Londen is gevallen.": 32
+    "Londen is gevallen.": 13
+   }
+  },
+  "beginner/morghast/4": {
+   "winkans": 0.77,
+   "beurten": 64,
+   "redenen": {
+    "winst": 46,
+    "Londen is gevallen.": 9,
+    "Alle helden zijn bezweken.": 5
+   }
+  },
+  "beginner/ysmara/1": {
+   "winkans": 0.8,
+   "beurten": 41,
+   "redenen": {
+    "winst": 48,
+    "Alle helden zijn bezweken.": 12
+   }
+  },
+  "beginner/ysmara/2": {
+   "winkans": 0.62,
+   "beurten": 61,
+   "redenen": {
+    "winst": 37,
+    "Alle helden zijn bezweken.": 15,
+    "Londen is gevallen.": 8
+   }
+  },
+  "beginner/ysmara/3": {
+   "winkans": 0.67,
+   "beurten": 73,
+   "redenen": {
+    "winst": 40,
+    "Alle helden zijn bezweken.": 10,
+    "Londen is gevallen.": 10
+   }
+  },
+  "beginner/ysmara/4": {
+   "winkans": 0.53,
+   "beurten": 80,
+   "redenen": {
+    "Londen is gevallen.": 18,
+    "winst": 32,
+    "Alle helden zijn bezweken.": 9,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 1
    }
   },
   "beginner/nebet-ankhu/1": {
-   "winkans": 0.91,
+   "winkans": 0.83,
    "beurten": 41,
    "redenen": {
-    "winst": 91,
-    "Alle helden zijn bezweken.": 9
+    "winst": 50,
+    "Alle helden zijn bezweken.": 9,
+    "Londen is gevallen.": 1
    }
   },
   "beginner/nebet-ankhu/2": {
-   "winkans": 0.88,
-   "beurten": 59,
+   "winkans": 0.85,
+   "beurten": 61,
    "redenen": {
-    "winst": 88,
-    "Londen is gevallen.": 10,
-    "Alle helden zijn bezweken.": 2
+    "winst": 51,
+    "Alle helden zijn bezweken.": 3,
+    "Londen is gevallen.": 6
    }
   },
   "beginner/nebet-ankhu/3": {
-   "winkans": 0.75,
+   "winkans": 0.67,
    "beurten": 70,
    "redenen": {
-    "winst": 75,
-    "Londen is gevallen.": 24,
-    "Alle helden zijn bezweken.": 1
+    "Londen is gevallen.": 20,
+    "winst": 40
    }
   },
   "beginner/nebet-ankhu/4": {
-   "winkans": 0.71,
-   "beurten": 79,
+   "winkans": 0.8,
+   "beurten": 78,
    "redenen": {
-    "winst": 71,
-    "Londen is gevallen.": 29
+    "Londen is gevallen.": 12,
+    "winst": 48
    }
   },
-  "normaal/vathrun/1": {
-   "winkans": 0.66,
+  "beginner/azh-ilareth/1": {
+   "winkans": 0.98,
    "beurten": 38,
    "redenen": {
-    "winst": 66,
-    "Alle helden zijn bezweken.": 34
+    "winst": 59,
+    "Londen is gevallen.": 1
    }
   },
-  "normaal/vathrun/2": {
-   "winkans": 0.51,
-   "beurten": 54,
+  "beginner/azh-ilareth/2": {
+   "winkans": 0.93,
+   "beurten": 57,
    "redenen": {
-    "Alle helden zijn bezweken.": 35,
-    "winst": 51,
-    "Londen is gevallen.": 14
+    "winst": 56,
+    "Londen is gevallen.": 4
    }
   },
-  "normaal/vathrun/3": {
-   "winkans": 0.46,
-   "beurten": 67,
+  "beginner/azh-ilareth/3": {
+   "winkans": 0.93,
+   "beurten": 65,
+   "redenen": {
+    "winst": 56,
+    "Londen is gevallen.": 4
+   }
+  },
+  "beginner/azh-ilareth/4": {
+   "winkans": 0.97,
+   "beurten": 72,
+   "redenen": {
+    "Londen is gevallen.": 2,
+    "winst": 58
+   }
+  },
+  "beginner/ommeth/1": {
+   "winkans": 0.87,
+   "beurten": 41,
+   "redenen": {
+    "winst": 52,
+    "Alle helden zijn bezweken.": 8
+   }
+  },
+  "beginner/ommeth/2": {
+   "winkans": 0.87,
+   "beurten": 63,
+   "redenen": {
+    "winst": 52,
+    "Londen is gevallen.": 6,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "beginner/ommeth/3": {
+   "winkans": 0.7,
+   "beurten": 74,
+   "redenen": {
+    "winst": 42,
+    "Londen is gevallen.": 18
+   }
+  },
+  "beginner/ommeth/4": {
+   "winkans": 0.72,
+   "beurten": 87,
+   "redenen": {
+    "winst": 43,
+    "Londen is gevallen.": 17
+   }
+  },
+  "beginner/karathos/1": {
+   "winkans": 0.73,
+   "beurten": 36,
+   "redenen": {
+    "winst": 44,
+    "Alle helden zijn bezweken.": 15,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 1
+   }
+  },
+  "beginner/karathos/2": {
+   "winkans": 0.77,
+   "beurten": 56,
    "redenen": {
     "winst": 46,
-    "Londen is gevallen.": 41,
+    "Alle helden zijn bezweken.": 7,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 7
+   }
+  },
+  "beginner/karathos/3": {
+   "winkans": 0.8,
+   "beurten": 67,
+   "redenen": {
+    "winst": 48,
+    "Alle helden zijn bezweken.": 5,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 5,
+    "Londen is gevallen.": 2
+   }
+  },
+  "beginner/karathos/4": {
+   "winkans": 0.8,
+   "beurten": 74,
+   "redenen": {
+    "winst": 48,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 11,
+    "Londen is gevallen.": 1
+   }
+  },
+  "beginner/ulvereth/1": {
+   "winkans": 0.93,
+   "beurten": 35,
+   "redenen": {
+    "winst": 56,
+    "Alle helden zijn bezweken.": 4
+   }
+  },
+  "beginner/ulvereth/2": {
+   "winkans": 0.83,
+   "beurten": 51,
+   "redenen": {
+    "winst": 50,
+    "Alle helden zijn bezweken.": 8,
+    "Londen is gevallen.": 2
+   }
+  },
+  "beginner/ulvereth/3": {
+   "winkans": 0.8,
+   "beurten": 57,
+   "redenen": {
+    "winst": 48,
+    "Londen is gevallen.": 5,
+    "Alle helden zijn bezweken.": 7
+   }
+  },
+  "beginner/ulvereth/4": {
+   "winkans": 0.9,
+   "beurten": 62,
+   "redenen": {
+    "winst": 54,
+    "Londen is gevallen.": 4,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "beginner/sirrhae/1": {
+   "winkans": 0.83,
+   "beurten": 35,
+   "redenen": {
+    "winst": 50,
+    "Alle helden zijn bezweken.": 10
+   }
+  },
+  "beginner/sirrhae/2": {
+   "winkans": 0.67,
+   "beurten": 52,
+   "redenen": {
+    "winst": 40,
+    "Alle helden zijn bezweken.": 19,
+    "Londen is gevallen.": 1
+   }
+  },
+  "beginner/sirrhae/3": {
+   "winkans": 0.78,
+   "beurten": 62,
+   "redenen": {
+    "winst": 47,
     "Alle helden zijn bezweken.": 13
    }
   },
-  "normaal/vathrun/4": {
-   "winkans": 0.34,
-   "beurten": 77,
+  "beginner/sirrhae/4": {
+   "winkans": 0.95,
+   "beurten": 70,
    "redenen": {
-    "Londen is gevallen.": 64,
-    "winst": 34,
+    "winst": 57,
+    "Londen is gevallen.": 1,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "beginner/ouroch/1": {
+   "winkans": 0.77,
+   "beurten": 36,
+   "redenen": {
+    "winst": 46,
+    "Alle helden zijn bezweken.": 14
+   }
+  },
+  "beginner/ouroch/2": {
+   "winkans": 0.77,
+   "beurten": 52,
+   "redenen": {
+    "winst": 46,
+    "Alle helden zijn bezweken.": 6,
+    "Londen is gevallen.": 8
+   }
+  },
+  "beginner/ouroch/3": {
+   "winkans": 0.8,
+   "beurten": 58,
+   "redenen": {
+    "winst": 48,
+    "Londen is gevallen.": 12
+   }
+  },
+  "beginner/ouroch/4": {
+   "winkans": 0.97,
+   "beurten": 58,
+   "redenen": {
+    "winst": 58,
+    "Londen is gevallen.": 2
+   }
+  },
+  "beginner/yth-nemora/1": {
+   "winkans": 0.88,
+   "beurten": 40,
+   "redenen": {
+    "winst": 53,
+    "Alle helden zijn bezweken.": 6,
+    "Londen is gevallen.": 1
+   }
+  },
+  "beginner/yth-nemora/2": {
+   "winkans": 0.88,
+   "beurten": 60,
+   "redenen": {
+    "winst": 53,
+    "Londen is gevallen.": 6,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "beginner/yth-nemora/3": {
+   "winkans": 0.8,
+   "beurten": 69,
+   "redenen": {
+    "Londen is gevallen.": 11,
+    "winst": 48,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "beginner/yth-nemora/4": {
+   "winkans": 0.82,
+   "beurten": 79,
+   "redenen": {
+    "winst": 49,
+    "Londen is gevallen.": 11
+   }
+  },
+  "beginner/gul-marrach/1": {
+   "winkans": 0.62,
+   "beurten": 40,
+   "redenen": {
+    "winst": 37,
+    "Londen is gevallen.": 5,
+    "Alle helden zijn bezweken.": 18
+   }
+  },
+  "beginner/gul-marrach/2": {
+   "winkans": 0.6,
+   "beurten": 56,
+   "redenen": {
+    "Alle helden zijn bezweken.": 8,
+    "Londen is gevallen.": 16,
+    "winst": 36
+   }
+  },
+  "beginner/gul-marrach/3": {
+   "winkans": 0.57,
+   "beurten": 64,
+   "redenen": {
+    "Londen is gevallen.": 18,
+    "Alle helden zijn bezweken.": 8,
+    "winst": 34
+   }
+  },
+  "beginner/gul-marrach/4": {
+   "winkans": 0.82,
+   "beurten": 63,
+   "redenen": {
+    "winst": 49,
+    "Londen is gevallen.": 11
+   }
+  },
+  "normaal/vathrun/1": {
+   "winkans": 0.6,
+   "beurten": 38,
+   "redenen": {
+    "Alle helden zijn bezweken.": 23,
+    "winst": 36,
+    "Londen is gevallen.": 1
+   }
+  },
+  "normaal/vathrun/2": {
+   "winkans": 0.32,
+   "beurten": 54,
+   "redenen": {
+    "Alle helden zijn bezweken.": 28,
+    "winst": 19,
+    "Londen is gevallen.": 13
+   }
+  },
+  "normaal/vathrun/3": {
+   "winkans": 0.42,
+   "beurten": 66,
+   "redenen": {
+    "winst": 25,
+    "Londen is gevallen.": 20,
+    "Alle helden zijn bezweken.": 15
+   }
+  },
+  "normaal/vathrun/4": {
+   "winkans": 0.33,
+   "beurten": 78,
+   "redenen": {
+    "Londen is gevallen.": 38,
+    "winst": 20,
     "Alle helden zijn bezweken.": 2
    }
   },
   "normaal/morghast/1": {
-   "winkans": 0.75,
-   "beurten": 39,
+   "winkans": 0.78,
+   "beurten": 36,
    "redenen": {
-    "winst": 75,
-    "Alle helden zijn bezweken.": 20,
-    "Londen is gevallen.": 5
+    "winst": 47,
+    "Alle helden zijn bezweken.": 11,
+    "Londen is gevallen.": 2
    }
   },
   "normaal/morghast/2": {
-   "winkans": 0.32,
-   "beurten": 53,
+   "winkans": 0.45,
+   "beurten": 54,
    "redenen": {
-    "Alle helden zijn bezweken.": 38,
-    "winst": 32,
-    "Londen is gevallen.": 30
+    "Alle helden zijn bezweken.": 20,
+    "winst": 27,
+    "Londen is gevallen.": 13
    }
   },
   "normaal/morghast/3": {
-   "winkans": 0.12,
+   "winkans": 0.4,
    "beurten": 63,
    "redenen": {
-    "Londen is gevallen.": 59,
-    "Alle helden zijn bezweken.": 29,
-    "winst": 12
+    "Londen is gevallen.": 21,
+    "Alle helden zijn bezweken.": 15,
+    "winst": 24
    }
   },
   "normaal/morghast/4": {
-   "winkans": 0.09,
-   "beurten": 73,
+   "winkans": 0.37,
+   "beurten": 72,
    "redenen": {
-    "Londen is gevallen.": 79,
-    "winst": 9,
-    "Alle helden zijn bezweken.": 12
+    "winst": 22,
+    "Londen is gevallen.": 25,
+    "Alle helden zijn bezweken.": 13
    }
   },
   "normaal/ysmara/1": {
-   "winkans": 0.68,
-   "beurten": 40,
+   "winkans": 0.73,
+   "beurten": 41,
    "redenen": {
-    "winst": 68,
-    "Alle helden zijn bezweken.": 32
+    "Alle helden zijn bezweken.": 16,
+    "winst": 44
    }
   },
   "normaal/ysmara/2": {
-   "winkans": 0.58,
+   "winkans": 0.38,
    "beurten": 60,
    "redenen": {
-    "winst": 58,
-    "Alle helden zijn bezweken.": 26,
-    "Londen is gevallen.": 16
+    "Londen is gevallen.": 16,
+    "winst": 23,
+    "Alle helden zijn bezweken.": 20,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 1
    }
   },
   "normaal/ysmara/3": {
-   "winkans": 0.41,
-   "beurten": 71,
+   "winkans": 0.25,
+   "beurten": 72,
    "redenen": {
-    "Londen is gevallen.": 39,
-    "Alle helden zijn bezweken.": 20,
-    "winst": 41
+    "Alle helden zijn bezweken.": 21,
+    "winst": 15,
+    "Londen is gevallen.": 24
    }
   },
   "normaal/ysmara/4": {
-   "winkans": 0.36,
-   "beurten": 81,
+   "winkans": 0.27,
+   "beurten": 80,
    "redenen": {
-    "Londen is gevallen.": 45,
-    "Alle helden zijn bezweken.": 19,
-    "winst": 36
+    "Alle helden zijn bezweken.": 14,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 1,
+    "winst": 16,
+    "Londen is gevallen.": 29
    }
   },
   "normaal/nebet-ankhu/1": {
-   "winkans": 0.71,
-   "beurten": 42,
+   "winkans": 0.8,
+   "beurten": 43,
    "redenen": {
-    "winst": 71,
-    "Alle helden zijn bezweken.": 28,
+    "Alle helden zijn bezweken.": 11,
+    "winst": 48,
     "Londen is gevallen.": 1
    }
   },
   "normaal/nebet-ankhu/2": {
-   "winkans": 0.54,
-   "beurten": 60,
+   "winkans": 0.53,
+   "beurten": 61,
    "redenen": {
-    "Alle helden zijn bezweken.": 14,
-    "winst": 54,
-    "Londen is gevallen.": 32
+    "winst": 32,
+    "Londen is gevallen.": 22,
+    "Alle helden zijn bezweken.": 6
    }
   },
   "normaal/nebet-ankhu/3": {
-   "winkans": 0.42,
+   "winkans": 0.58,
    "beurten": 70,
    "redenen": {
-    "Londen is gevallen.": 55,
-    "Alle helden zijn bezweken.": 3,
-    "winst": 42
+    "Londen is gevallen.": 23,
+    "winst": 35,
+    "Alle helden zijn bezweken.": 2
    }
   },
   "normaal/nebet-ankhu/4": {
-   "winkans": 0.39,
+   "winkans": 0.28,
+   "beurten": 81,
+   "redenen": {
+    "winst": 17,
+    "Londen is gevallen.": 43
+   }
+  },
+  "normaal/azh-ilareth/1": {
+   "winkans": 0.87,
+   "beurten": 40,
+   "redenen": {
+    "winst": 52,
+    "Alle helden zijn bezweken.": 8
+   }
+  },
+  "normaal/azh-ilareth/2": {
+   "winkans": 0.7,
+   "beurten": 60,
+   "redenen": {
+    "winst": 42,
+    "Alle helden zijn bezweken.": 2,
+    "Londen is gevallen.": 16
+   }
+  },
+  "normaal/azh-ilareth/3": {
+   "winkans": 0.62,
+   "beurten": 71,
+   "redenen": {
+    "winst": 37,
+    "Londen is gevallen.": 22,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "normaal/azh-ilareth/4": {
+   "winkans": 0.6,
    "beurten": 79,
    "redenen": {
-    "Londen is gevallen.": 60,
+    "winst": 36,
+    "Londen is gevallen.": 24
+   }
+  },
+  "normaal/ommeth/1": {
+   "winkans": 0.77,
+   "beurten": 43,
+   "redenen": {
+    "winst": 46,
+    "Alle helden zijn bezweken.": 13,
+    "Londen is gevallen.": 1
+   }
+  },
+  "normaal/ommeth/2": {
+   "winkans": 0.58,
+   "beurten": 64,
+   "redenen": {
+    "winst": 35,
+    "Londen is gevallen.": 18,
+    "Alle helden zijn bezweken.": 7
+   }
+  },
+  "normaal/ommeth/3": {
+   "winkans": 0.43,
+   "beurten": 75,
+   "redenen": {
+    "winst": 26,
+    "Londen is gevallen.": 34
+   }
+  },
+  "normaal/ommeth/4": {
+   "winkans": 0.38,
+   "beurten": 85,
+   "redenen": {
+    "Londen is gevallen.": 37,
+    "winst": 23
+   }
+  },
+  "normaal/karathos/1": {
+   "winkans": 0.65,
+   "beurten": 39,
+   "redenen": {
     "winst": 39,
+    "Alle helden zijn bezweken.": 20,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 1
+   }
+  },
+  "normaal/karathos/2": {
+   "winkans": 0.57,
+   "beurten": 58,
+   "redenen": {
+    "Alle helden zijn bezweken.": 16,
+    "winst": 34,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 10
+   }
+  },
+  "normaal/karathos/3": {
+   "winkans": 0.53,
+   "beurten": 69,
+   "redenen": {
+    "winst": 32,
+    "Alle helden zijn bezweken.": 6,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 18,
+    "Londen is gevallen.": 4
+   }
+  },
+  "normaal/karathos/4": {
+   "winkans": 0.5,
+   "beurten": 79,
+   "redenen": {
+    "winst": 30,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 22,
+    "Alle helden zijn bezweken.": 5,
+    "Londen is gevallen.": 3
+   }
+  },
+  "normaal/ulvereth/1": {
+   "winkans": 0.62,
+   "beurten": 35,
+   "redenen": {
+    "Alle helden zijn bezweken.": 22,
+    "winst": 37,
+    "Londen is gevallen.": 1
+   }
+  },
+  "normaal/ulvereth/2": {
+   "winkans": 0.5,
+   "beurten": 52,
+   "redenen": {
+    "winst": 30,
+    "Alle helden zijn bezweken.": 21,
+    "Londen is gevallen.": 9
+   }
+  },
+  "normaal/ulvereth/3": {
+   "winkans": 0.4,
+   "beurten": 60,
+   "redenen": {
+    "Londen is gevallen.": 14,
+    "Alle helden zijn bezweken.": 22,
+    "winst": 24
+   }
+  },
+  "normaal/ulvereth/4": {
+   "winkans": 0.33,
+   "beurten": 65,
+   "redenen": {
+    "Alle helden zijn bezweken.": 13,
+    "Londen is gevallen.": 27,
+    "winst": 20
+   }
+  },
+  "normaal/sirrhae/1": {
+   "winkans": 0.58,
+   "beurten": 35,
+   "redenen": {
+    "winst": 35,
+    "Alle helden zijn bezweken.": 25
+   }
+  },
+  "normaal/sirrhae/2": {
+   "winkans": 0.38,
+   "beurten": 54,
+   "redenen": {
+    "Alle helden zijn bezweken.": 28,
+    "winst": 23,
+    "Londen is gevallen.": 9
+   }
+  },
+  "normaal/sirrhae/3": {
+   "winkans": 0.48,
+   "beurten": 64,
+   "redenen": {
+    "winst": 29,
+    "Alle helden zijn bezweken.": 23,
+    "Londen is gevallen.": 8
+   }
+  },
+  "normaal/sirrhae/4": {
+   "winkans": 0.52,
+   "beurten": 73,
+   "redenen": {
+    "Londen is gevallen.": 17,
+    "winst": 31,
+    "Alle helden zijn bezweken.": 12
+   }
+  },
+  "normaal/ouroch/1": {
+   "winkans": 0.43,
+   "beurten": 35,
+   "redenen": {
+    "winst": 26,
+    "Alle helden zijn bezweken.": 33,
+    "Londen is gevallen.": 1
+   }
+  },
+  "normaal/ouroch/2": {
+   "winkans": 0.38,
+   "beurten": 53,
+   "redenen": {
+    "Londen is gevallen.": 19,
+    "winst": 23,
+    "Alle helden zijn bezweken.": 18
+   }
+  },
+  "normaal/ouroch/3": {
+   "winkans": 0.4,
+   "beurten": 61,
+   "redenen": {
+    "Londen is gevallen.": 30,
+    "winst": 24,
+    "Alle helden zijn bezweken.": 6
+   }
+  },
+  "normaal/ouroch/4": {
+   "winkans": 0.53,
+   "beurten": 70,
+   "redenen": {
+    "winst": 32,
+    "Londen is gevallen.": 28
+   }
+  },
+  "normaal/yth-nemora/1": {
+   "winkans": 0.78,
+   "beurten": 44,
+   "redenen": {
+    "winst": 47,
+    "Alle helden zijn bezweken.": 13
+   }
+  },
+  "normaal/yth-nemora/2": {
+   "winkans": 0.48,
+   "beurten": 63,
+   "redenen": {
+    "winst": 29,
+    "Londen is gevallen.": 18,
+    "Alle helden zijn bezweken.": 13
+   }
+  },
+  "normaal/yth-nemora/3": {
+   "winkans": 0.53,
+   "beurten": 73,
+   "redenen": {
+    "winst": 32,
+    "Londen is gevallen.": 24,
+    "Alle helden zijn bezweken.": 4
+   }
+  },
+  "normaal/yth-nemora/4": {
+   "winkans": 0.53,
+   "beurten": 82,
+   "redenen": {
+    "Londen is gevallen.": 27,
+    "winst": 32,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "normaal/gul-marrach/1": {
+   "winkans": 0.55,
+   "beurten": 38,
+   "redenen": {
+    "Alle helden zijn bezweken.": 25,
+    "winst": 33,
+    "Londen is gevallen.": 2
+   }
+  },
+  "normaal/gul-marrach/2": {
+   "winkans": 0.3,
+   "beurten": 56,
+   "redenen": {
+    "Alle helden zijn bezweken.": 18,
+    "winst": 18,
+    "Londen is gevallen.": 24
+   }
+  },
+  "normaal/gul-marrach/3": {
+   "winkans": 0.32,
+   "beurten": 65,
+   "redenen": {
+    "Londen is gevallen.": 38,
+    "winst": 19,
+    "Alle helden zijn bezweken.": 3
+   }
+  },
+  "normaal/gul-marrach/4": {
+   "winkans": 0.48,
+   "beurten": 73,
+   "redenen": {
+    "Londen is gevallen.": 30,
+    "winst": 29,
     "Alle helden zijn bezweken.": 1
    }
   },
   "expert/vathrun/1": {
-   "winkans": 0.6,
-   "beurten": 36,
+   "winkans": 0.5,
+   "beurten": 35,
    "redenen": {
-    "winst": 60,
-    "Alle helden zijn bezweken.": 38,
-    "Londen is gevallen.": 2
-   }
-  },
-  "expert/vathrun/2": {
-   "winkans": 0.36,
-   "beurten": 53,
-   "redenen": {
-    "Alle helden zijn bezweken.": 30,
-    "Londen is gevallen.": 34,
-    "winst": 36
-   }
-  },
-  "expert/vathrun/3": {
-   "winkans": 0.27,
-   "beurten": 65,
-   "redenen": {
-    "Londen is gevallen.": 64,
-    "winst": 27,
-    "Alle helden zijn bezweken.": 9
-   }
-  },
-  "expert/vathrun/4": {
-   "winkans": 0.24,
-   "beurten": 74,
-   "redenen": {
-    "winst": 24,
-    "Londen is gevallen.": 72,
-    "Alle helden zijn bezweken.": 4
-   }
-  },
-  "expert/morghast/1": {
-   "winkans": 0.63,
-   "beurten": 38,
-   "redenen": {
-    "Alle helden zijn bezweken.": 36,
-    "winst": 63,
+    "Alle helden zijn bezweken.": 29,
+    "winst": 30,
     "Londen is gevallen.": 1
    }
   },
-  "expert/morghast/2": {
-   "winkans": 0.15,
-   "beurten": 51,
+  "expert/vathrun/2": {
+   "winkans": 0.3,
+   "beurten": 56,
    "redenen": {
-    "Alle helden zijn bezweken.": 43,
-    "winst": 15,
-    "Londen is gevallen.": 42
+    "winst": 18,
+    "Alle helden zijn bezweken.": 22,
+    "Londen is gevallen.": 20
    }
   },
-  "expert/morghast/3": {
-   "winkans": 0.04,
-   "beurten": 58,
+  "expert/vathrun/3": {
+   "winkans": 0.2,
+   "beurten": 64,
    "redenen": {
-    "Londen is gevallen.": 73,
-    "Alle helden zijn bezweken.": 23,
-    "winst": 4
+    "Londen is gevallen.": 30,
+    "Alle helden zijn bezweken.": 18,
+    "winst": 12
    }
   },
-  "expert/morghast/4": {
-   "winkans": 0.03,
-   "beurten": 67,
+  "expert/vathrun/4": {
+   "winkans": 0.27,
+   "beurten": 74,
    "redenen": {
-    "Londen is gevallen.": 88,
-    "winst": 3,
-    "Alle helden zijn bezweken.": 9
-   }
-  },
-  "expert/ysmara/1": {
-   "winkans": 0.73,
-   "beurten": 41,
-   "redenen": {
-    "winst": 73,
-    "Alle helden zijn bezweken.": 24,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 3
-   }
-  },
-  "expert/ysmara/2": {
-   "winkans": 0.41,
-   "beurten": 59,
-   "redenen": {
-    "winst": 41,
-    "Londen is gevallen.": 26,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 10,
-    "Alle helden zijn bezweken.": 23
-   }
-  },
-  "expert/ysmara/3": {
-   "winkans": 0.21,
-   "beurten": 67,
-   "redenen": {
-    "winst": 21,
-    "Londen is gevallen.": 37,
-    "Alle helden zijn bezweken.": 17,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 25
-   }
-  },
-  "expert/ysmara/4": {
-   "winkans": 0.07,
-   "beurten": 75,
-   "redenen": {
-    "Alle helden zijn bezweken.": 10,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 35,
-    "Londen is gevallen.": 48,
-    "winst": 7
-   }
-  },
-  "expert/nebet-ankhu/1": {
-   "winkans": 0.78,
-   "beurten": 43,
-   "redenen": {
-    "winst": 78,
-    "Alle helden zijn bezweken.": 22
-   }
-  },
-  "expert/nebet-ankhu/2": {
-   "winkans": 0.69,
-   "beurten": 60,
-   "redenen": {
-    "winst": 69,
-    "Alle helden zijn bezweken.": 9,
-    "Londen is gevallen.": 22
-   }
-  },
-  "expert/nebet-ankhu/3": {
-   "winkans": 0.39,
-   "beurten": 70,
-   "redenen": {
-    "winst": 39,
-    "Londen is gevallen.": 60,
+    "Londen is gevallen.": 43,
+    "winst": 16,
     "Alle helden zijn bezweken.": 1
    }
   },
-  "expert/nebet-ankhu/4": {
-   "winkans": 0.41,
-   "beurten": 81,
+  "expert/morghast/1": {
+   "winkans": 0.73,
+   "beurten": 38,
    "redenen": {
-    "Londen is gevallen.": 59,
-    "winst": 41
-   }
-  },
-  "uitsterven/vathrun/1": {
-   "winkans": 0.27,
-   "beurten": 32,
-   "redenen": {
-    "winst": 27,
-    "Alle helden zijn bezweken.": 73
-   }
-  },
-  "uitsterven/vathrun/2": {
-   "winkans": 0.1,
-   "beurten": 48,
-   "redenen": {
-    "Alle helden zijn bezweken.": 54,
-    "Londen is gevallen.": 36,
-    "winst": 10
-   }
-  },
-  "uitsterven/vathrun/3": {
-   "winkans": 0.02,
-   "beurten": 57,
-   "redenen": {
-    "winst": 2,
-    "Alle helden zijn bezweken.": 29,
-    "Londen is gevallen.": 69
-   }
-  },
-  "uitsterven/vathrun/4": {
-   "winkans": 0.04,
-   "beurten": 66,
-   "redenen": {
-    "Londen is gevallen.": 88,
-    "winst": 4,
-    "Alle helden zijn bezweken.": 8
-   }
-  },
-  "uitsterven/morghast/1": {
-   "winkans": 0.36,
-   "beurten": 39,
-   "redenen": {
-    "winst": 36,
-    "Alle helden zijn bezweken.": 54,
-    "Londen is gevallen.": 10
-   }
-  },
-  "uitsterven/morghast/2": {
-   "winkans": 0,
-   "beurten": 47,
-   "redenen": {
-    "Londen is gevallen.": 51,
-    "Alle helden zijn bezweken.": 49
-   }
-  },
-  "uitsterven/morghast/3": {
-   "winkans": 0,
-   "beurten": 54,
-   "redenen": {
-    "Londen is gevallen.": 66,
-    "Alle helden zijn bezweken.": 34
-   }
-  },
-  "uitsterven/morghast/4": {
-   "winkans": 0.01,
-   "beurten": 62,
-   "redenen": {
-    "Londen is gevallen.": 94,
-    "Alle helden zijn bezweken.": 5,
-    "winst": 1
-   }
-  },
-  "uitsterven/ysmara/1": {
-   "winkans": 0.44,
-   "beurten": 40,
-   "redenen": {
-    "Alle helden zijn bezweken.": 53,
     "winst": 44,
-    "Londen is gevallen.": 1,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 2
-   }
-  },
-  "uitsterven/ysmara/2": {
-   "winkans": 0.15,
-   "beurten": 52,
-   "redenen": {
-    "winst": 15,
-    "Alle helden zijn bezweken.": 46,
-    "Londen is gevallen.": 31,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 8
-   }
-  },
-  "uitsterven/ysmara/3": {
-   "winkans": 0.04,
-   "beurten": 60,
-   "redenen": {
-    "Alle helden zijn bezweken.": 20,
-    "Londen is gevallen.": 57,
-    "winst": 4,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 19
-   }
-  },
-  "uitsterven/ysmara/4": {
-   "winkans": 0,
-   "beurten": 67,
-   "redenen": {
-    "Londen is gevallen.": 41,
     "Alle helden zijn bezweken.": 13,
-    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 46
+    "Londen is gevallen.": 3
    }
   },
-  "uitsterven/nebet-ankhu/1": {
-   "winkans": 0.48,
-   "beurten": 43,
+  "expert/morghast/2": {
+   "winkans": 0.4,
+   "beurten": 53,
    "redenen": {
-    "Alle helden zijn bezweken.": 45,
-    "winst": 48,
-    "Londen is gevallen.": 7
+    "winst": 24,
+    "Londen is gevallen.": 17,
+    "Alle helden zijn bezweken.": 19
    }
   },
-  "uitsterven/nebet-ankhu/2": {
-   "winkans": 0.23,
-   "beurten": 57,
+  "expert/morghast/3": {
+   "winkans": 0.22,
+   "beurten": 63,
    "redenen": {
+    "Alle helden zijn bezweken.": 26,
+    "Londen is gevallen.": 21,
+    "winst": 13
+   }
+  },
+  "expert/morghast/4": {
+   "winkans": 0.38,
+   "beurten": 72,
+   "redenen": {
+    "Londen is gevallen.": 27,
     "winst": 23,
-    "Londen is gevallen.": 55,
+    "Alle helden zijn bezweken.": 10
+   }
+  },
+  "expert/ysmara/1": {
+   "winkans": 0.53,
+   "beurten": 42,
+   "redenen": {
+    "Alle helden zijn bezweken.": 26,
+    "winst": 32,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 1,
+    "Londen is gevallen.": 1
+   }
+  },
+  "expert/ysmara/2": {
+   "winkans": 0.37,
+   "beurten": 58,
+   "redenen": {
+    "winst": 22,
+    "Londen is gevallen.": 7,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 9,
     "Alle helden zijn bezweken.": 22
    }
   },
-  "uitsterven/nebet-ankhu/3": {
-   "winkans": 0.08,
-   "beurten": 66,
+  "expert/ysmara/3": {
+   "winkans": 0.17,
+   "beurten": 65,
    "redenen": {
-    "Londen is gevallen.": 86,
+    "Londen is gevallen.": 22,
+    "Alle helden zijn bezweken.": 10,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 18,
+    "winst": 10
+   }
+  },
+  "expert/ysmara/4": {
+   "winkans": 0.1,
+   "beurten": 74,
+   "redenen": {
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 29,
+    "Londen is gevallen.": 23,
+    "winst": 6,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "expert/nebet-ankhu/1": {
+   "winkans": 0.67,
+   "beurten": 44,
+   "redenen": {
+    "winst": 40,
+    "Alle helden zijn bezweken.": 18,
+    "Londen is gevallen.": 2
+   }
+  },
+  "expert/nebet-ankhu/2": {
+   "winkans": 0.47,
+   "beurten": 63,
+   "redenen": {
+    "Alle helden zijn bezweken.": 14,
+    "winst": 28,
+    "Londen is gevallen.": 18
+   }
+  },
+  "expert/nebet-ankhu/3": {
+   "winkans": 0.48,
+   "beurten": 72,
+   "redenen": {
+    "Londen is gevallen.": 28,
+    "winst": 29,
+    "Alle helden zijn bezweken.": 3
+   }
+  },
+  "expert/nebet-ankhu/4": {
+   "winkans": 0.32,
+   "beurten": 82,
+   "redenen": {
+    "winst": 19,
+    "Londen is gevallen.": 40,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "expert/azh-ilareth/1": {
+   "winkans": 0.85,
+   "beurten": 45,
+   "redenen": {
+    "winst": 51,
+    "Alle helden zijn bezweken.": 8,
+    "Londen is gevallen.": 1
+   }
+  },
+  "expert/azh-ilareth/2": {
+   "winkans": 0.62,
+   "beurten": 61,
+   "redenen": {
+    "Londen is gevallen.": 17,
+    "winst": 37,
+    "Alle helden zijn bezweken.": 6
+   }
+  },
+  "expert/azh-ilareth/3": {
+   "winkans": 0.57,
+   "beurten": 68,
+   "redenen": {
+    "Londen is gevallen.": 26,
+    "winst": 34
+   }
+  },
+  "expert/azh-ilareth/4": {
+   "winkans": 0.48,
+   "beurten": 78,
+   "redenen": {
+    "Londen is gevallen.": 31,
+    "winst": 29
+   }
+  },
+  "expert/ommeth/1": {
+   "winkans": 0.77,
+   "beurten": 44,
+   "redenen": {
+    "Alle helden zijn bezweken.": 12,
+    "winst": 46,
+    "Londen is gevallen.": 2
+   }
+  },
+  "expert/ommeth/2": {
+   "winkans": 0.45,
+   "beurten": 62,
+   "redenen": {
+    "winst": 27,
+    "Londen is gevallen.": 28,
+    "Alle helden zijn bezweken.": 5
+   }
+  },
+  "expert/ommeth/3": {
+   "winkans": 0.3,
+   "beurten": 71,
+   "redenen": {
+    "Londen is gevallen.": 42,
+    "winst": 18
+   }
+  },
+  "expert/ommeth/4": {
+   "winkans": 0.28,
+   "beurten": 82,
+   "redenen": {
+    "winst": 17,
+    "Londen is gevallen.": 43
+   }
+  },
+  "expert/karathos/1": {
+   "winkans": 0.52,
+   "beurten": 38,
+   "redenen": {
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 7,
+    "winst": 31,
+    "Alle helden zijn bezweken.": 22
+   }
+  },
+  "expert/karathos/2": {
+   "winkans": 0.42,
+   "beurten": 55,
+   "redenen": {
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 21,
+    "Alle helden zijn bezweken.": 14,
+    "winst": 25
+   }
+  },
+  "expert/karathos/3": {
+   "winkans": 0.32,
+   "beurten": 63,
+   "redenen": {
+    "winst": 19,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 38,
+    "Alle helden zijn bezweken.": 2,
+    "Londen is gevallen.": 1
+   }
+  },
+  "expert/karathos/4": {
+   "winkans": 0.38,
+   "beurten": 73,
+   "redenen": {
+    "winst": 23,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 37
+   }
+  },
+  "expert/ulvereth/1": {
+   "winkans": 0.6,
+   "beurten": 37,
+   "redenen": {
+    "Alle helden zijn bezweken.": 24,
+    "winst": 36
+   }
+  },
+  "expert/ulvereth/2": {
+   "winkans": 0.25,
+   "beurten": 50,
+   "redenen": {
+    "Alle helden zijn bezweken.": 33,
+    "winst": 15,
+    "Londen is gevallen.": 12
+   }
+  },
+  "expert/ulvereth/3": {
+   "winkans": 0.18,
+   "beurten": 54,
+   "redenen": {
+    "Londen is gevallen.": 19,
+    "Alle helden zijn bezweken.": 30,
+    "winst": 11
+   }
+  },
+  "expert/ulvereth/4": {
+   "winkans": 0.13,
+   "beurten": 61,
+   "redenen": {
+    "Alle helden zijn bezweken.": 29,
+    "Londen is gevallen.": 23,
+    "winst": 8
+   }
+  },
+  "expert/sirrhae/1": {
+   "winkans": 0.6,
+   "beurten": 35,
+   "redenen": {
+    "Alle helden zijn bezweken.": 23,
+    "winst": 36,
+    "Londen is gevallen.": 1
+   }
+  },
+  "expert/sirrhae/2": {
+   "winkans": 0.28,
+   "beurten": 50,
+   "redenen": {
+    "winst": 17,
+    "Alle helden zijn bezweken.": 23,
+    "Londen is gevallen.": 20
+   }
+  },
+  "expert/sirrhae/3": {
+   "winkans": 0.32,
+   "beurten": 62,
+   "redenen": {
+    "Londen is gevallen.": 21,
+    "Alle helden zijn bezweken.": 20,
+    "winst": 19
+   }
+  },
+  "expert/sirrhae/4": {
+   "winkans": 0.33,
+   "beurten": 69,
+   "redenen": {
+    "winst": 20,
+    "Alle helden zijn bezweken.": 16,
+    "Londen is gevallen.": 24
+   }
+  },
+  "expert/ouroch/1": {
+   "winkans": 0.55,
+   "beurten": 36,
+   "redenen": {
+    "winst": 33,
+    "Alle helden zijn bezweken.": 25,
+    "Londen is gevallen.": 2
+   }
+  },
+  "expert/ouroch/2": {
+   "winkans": 0.17,
+   "beurten": 48,
+   "redenen": {
+    "Londen is gevallen.": 43,
+    "winst": 10,
+    "Alle helden zijn bezweken.": 7
+   }
+  },
+  "expert/ouroch/3": {
+   "winkans": 0.2,
+   "beurten": 55,
+   "redenen": {
+    "winst": 12,
+    "Londen is gevallen.": 47,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "expert/ouroch/4": {
+   "winkans": 0.3,
+   "beurten": 63,
+   "redenen": {
+    "Londen is gevallen.": 41,
+    "winst": 18,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "expert/yth-nemora/1": {
+   "winkans": 0.8,
+   "beurten": 43,
+   "redenen": {
+    "Londen is gevallen.": 3,
+    "winst": 48,
+    "Alle helden zijn bezweken.": 9
+   }
+  },
+  "expert/yth-nemora/2": {
+   "winkans": 0.32,
+   "beurten": 61,
+   "redenen": {
+    "Londen is gevallen.": 36,
+    "winst": 19,
+    "Alle helden zijn bezweken.": 5
+   }
+  },
+  "expert/yth-nemora/3": {
+   "winkans": 0.3,
+   "beurten": 72,
+   "redenen": {
+    "Londen is gevallen.": 40,
+    "winst": 18,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "expert/yth-nemora/4": {
+   "winkans": 0.27,
+   "beurten": 78,
+   "redenen": {
+    "Londen is gevallen.": 44,
+    "winst": 16
+   }
+  },
+  "expert/gul-marrach/1": {
+   "winkans": 0.28,
+   "beurten": 40,
+   "redenen": {
+    "Alle helden zijn bezweken.": 38,
+    "winst": 17,
+    "Londen is gevallen.": 5
+   }
+  },
+  "expert/gul-marrach/2": {
+   "winkans": 0.12,
+   "beurten": 56,
+   "redenen": {
+    "Londen is gevallen.": 33,
+    "Alle helden zijn bezweken.": 20,
+    "winst": 7
+   }
+  },
+  "expert/gul-marrach/3": {
+   "winkans": 0.13,
+   "beurten": 63,
+   "redenen": {
+    "Londen is gevallen.": 46,
     "Alle helden zijn bezweken.": 6,
     "winst": 8
    }
   },
+  "expert/gul-marrach/4": {
+   "winkans": 0.47,
+   "beurten": 73,
+   "redenen": {
+    "winst": 28,
+    "Londen is gevallen.": 32
+   }
+  },
+  "uitsterven/vathrun/1": {
+   "winkans": 0.23,
+   "beurten": 32,
+   "redenen": {
+    "Alle helden zijn bezweken.": 43,
+    "winst": 14,
+    "Londen is gevallen.": 3
+   }
+  },
+  "uitsterven/vathrun/2": {
+   "winkans": 0.03,
+   "beurten": 46,
+   "redenen": {
+    "Alle helden zijn bezweken.": 34,
+    "Londen is gevallen.": 24,
+    "winst": 2
+   }
+  },
+  "uitsterven/vathrun/3": {
+   "winkans": 0.08,
+   "beurten": 58,
+   "redenen": {
+    "Londen is gevallen.": 35,
+    "winst": 5,
+    "Alle helden zijn bezweken.": 20
+   }
+  },
+  "uitsterven/vathrun/4": {
+   "winkans": 0.03,
+   "beurten": 68,
+   "redenen": {
+    "Londen is gevallen.": 47,
+    "Alle helden zijn bezweken.": 11,
+    "winst": 2
+   }
+  },
+  "uitsterven/morghast/1": {
+   "winkans": 0.52,
+   "beurten": 39,
+   "redenen": {
+    "Londen is gevallen.": 4,
+    "winst": 31,
+    "Alle helden zijn bezweken.": 25
+   }
+  },
+  "uitsterven/morghast/2": {
+   "winkans": 0.17,
+   "beurten": 52,
+   "redenen": {
+    "Alle helden zijn bezweken.": 30,
+    "Londen is gevallen.": 20,
+    "winst": 10
+   }
+  },
+  "uitsterven/morghast/3": {
+   "winkans": 0.02,
+   "beurten": 57,
+   "redenen": {
+    "Londen is gevallen.": 41,
+    "Alle helden zijn bezweken.": 18,
+    "winst": 1
+   }
+  },
+  "uitsterven/morghast/4": {
+   "winkans": 0.1,
+   "beurten": 71,
+   "redenen": {
+    "Londen is gevallen.": 44,
+    "Alle helden zijn bezweken.": 10,
+    "winst": 6
+   }
+  },
+  "uitsterven/ysmara/1": {
+   "winkans": 0.47,
+   "beurten": 41,
+   "redenen": {
+    "Alle helden zijn bezweken.": 27,
+    "winst": 28,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 2,
+    "Londen is gevallen.": 3
+   }
+  },
+  "uitsterven/ysmara/2": {
+   "winkans": 0.12,
+   "beurten": 53,
+   "redenen": {
+    "Alle helden zijn bezweken.": 28,
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 6,
+    "winst": 7,
+    "Londen is gevallen.": 19
+   }
+  },
+  "uitsterven/ysmara/3": {
+   "winkans": 0.02,
+   "beurten": 59,
+   "redenen": {
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 18,
+    "Alle helden zijn bezweken.": 20,
+    "Londen is gevallen.": 21,
+    "winst": 1
+   }
+  },
+  "uitsterven/ysmara/4": {
+   "winkans": 0.03,
+   "beurten": 68,
+   "redenen": {
+    "# doornwichten: Ysmara heeft de kinderen van Londen teruggeroepen.": 33,
+    "Alle helden zijn bezweken.": 6,
+    "Londen is gevallen.": 19,
+    "winst": 2
+   }
+  },
+  "uitsterven/nebet-ankhu/1": {
+   "winkans": 0.28,
+   "beurten": 41,
+   "redenen": {
+    "winst": 17,
+    "Alle helden zijn bezweken.": 40,
+    "Londen is gevallen.": 3
+   }
+  },
+  "uitsterven/nebet-ankhu/2": {
+   "winkans": 0.15,
+   "beurten": 60,
+   "redenen": {
+    "Londen is gevallen.": 26,
+    "winst": 9,
+    "Alle helden zijn bezweken.": 25
+   }
+  },
+  "uitsterven/nebet-ankhu/3": {
+   "winkans": 0.07,
+   "beurten": 67,
+   "redenen": {
+    "Londen is gevallen.": 48,
+    "Alle helden zijn bezweken.": 8,
+    "winst": 4
+   }
+  },
   "uitsterven/nebet-ankhu/4": {
-   "winkans": 0.06,
+   "winkans": 0.15,
    "beurten": 76,
    "redenen": {
-    "Londen is gevallen.": 93,
-    "winst": 6,
+    "Londen is gevallen.": 48,
+    "Alle helden zijn bezweken.": 3,
+    "winst": 9
+   }
+  },
+  "uitsterven/azh-ilareth/1": {
+   "winkans": 0.5,
+   "beurten": 46,
+   "redenen": {
+    "winst": 30,
+    "Alle helden zijn bezweken.": 22,
+    "Londen is gevallen.": 8
+   }
+  },
+  "uitsterven/azh-ilareth/2": {
+   "winkans": 0.07,
+   "beurten": 58,
+   "redenen": {
+    "Londen is gevallen.": 49,
+    "Alle helden zijn bezweken.": 7,
+    "winst": 4
+   }
+  },
+  "uitsterven/azh-ilareth/3": {
+   "winkans": 0.07,
+   "beurten": 66,
+   "redenen": {
+    "winst": 4,
+    "Londen is gevallen.": 53,
+    "Alle helden zijn bezweken.": 3
+   }
+  },
+  "uitsterven/azh-ilareth/4": {
+   "winkans": 0.1,
+   "beurten": 72,
+   "redenen": {
+    "Londen is gevallen.": 54,
+    "winst": 6
+   }
+  },
+  "uitsterven/ommeth/1": {
+   "winkans": 0.48,
+   "beurten": 43,
+   "redenen": {
+    "Alle helden zijn bezweken.": 24,
+    "winst": 29,
+    "Londen is gevallen.": 7
+   }
+  },
+  "uitsterven/ommeth/2": {
+   "winkans": 0.15,
+   "beurten": 56,
+   "redenen": {
+    "Londen is gevallen.": 35,
+    "Alle helden zijn bezweken.": 16,
+    "winst": 9
+   }
+  },
+  "uitsterven/ommeth/3": {
+   "winkans": 0.08,
+   "beurten": 67,
+   "redenen": {
+    "Londen is gevallen.": 52,
+    "Alle helden zijn bezweken.": 3,
+    "winst": 5
+   }
+  },
+  "uitsterven/ommeth/4": {
+   "winkans": 0.08,
+   "beurten": 77,
+   "redenen": {
+    "Londen is gevallen.": 55,
+    "winst": 5
+   }
+  },
+  "uitsterven/karathos/1": {
+   "winkans": 0.43,
+   "beurten": 38,
+   "redenen": {
+    "winst": 26,
+    "Alle helden zijn bezweken.": 29,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 5
+   }
+  },
+  "uitsterven/karathos/2": {
+   "winkans": 0.28,
+   "beurten": 53,
+   "redenen": {
+    "winst": 17,
+    "Alle helden zijn bezweken.": 18,
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 22,
+    "Londen is gevallen.": 3
+   }
+  },
+  "uitsterven/karathos/3": {
+   "winkans": 0.15,
+   "beurten": 60,
+   "redenen": {
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 37,
+    "Alle helden zijn bezweken.": 11,
+    "Londen is gevallen.": 3,
+    "winst": 9
+   }
+  },
+  "uitsterven/karathos/4": {
+   "winkans": 0.15,
+   "beurten": 70,
+   "redenen": {
+    "Zeven Splinters vinden elkaar: Karathos is heel.": 47,
+    "winst": 9,
+    "Londen is gevallen.": 3,
     "Alle helden zijn bezweken.": 1
+   }
+  },
+  "uitsterven/ulvereth/1": {
+   "winkans": 0.35,
+   "beurten": 34,
+   "redenen": {
+    "Alle helden zijn bezweken.": 38,
+    "winst": 21,
+    "Londen is gevallen.": 1
+   }
+  },
+  "uitsterven/ulvereth/2": {
+   "winkans": 0.08,
+   "beurten": 43,
+   "redenen": {
+    "Londen is gevallen.": 18,
+    "Alle helden zijn bezweken.": 37,
+    "winst": 5
+   }
+  },
+  "uitsterven/ulvereth/3": {
+   "winkans": 0.03,
+   "beurten": 48,
+   "redenen": {
+    "Londen is gevallen.": 27,
+    "Alle helden zijn bezweken.": 31,
+    "winst": 2
+   }
+  },
+  "uitsterven/ulvereth/4": {
+   "winkans": 0.02,
+   "beurten": 48,
+   "redenen": {
+    "Alle helden zijn bezweken.": 37,
+    "Londen is gevallen.": 22,
+    "winst": 1
+   }
+  },
+  "uitsterven/sirrhae/1": {
+   "winkans": 0.37,
+   "beurten": 35,
+   "redenen": {
+    "Alle helden zijn bezweken.": 32,
+    "winst": 22,
+    "Londen is gevallen.": 6
+   }
+  },
+  "uitsterven/sirrhae/2": {
+   "winkans": 0.12,
+   "beurten": 46,
+   "redenen": {
+    "Londen is gevallen.": 22,
+    "Alle helden zijn bezweken.": 31,
+    "winst": 7
+   }
+  },
+  "uitsterven/sirrhae/3": {
+   "winkans": 0.02,
+   "beurten": 54,
+   "redenen": {
+    "Londen is gevallen.": 37,
+    "Alle helden zijn bezweken.": 22,
+    "winst": 1
+   }
+  },
+  "uitsterven/sirrhae/4": {
+   "winkans": 0.08,
+   "beurten": 64,
+   "redenen": {
+    "Londen is gevallen.": 33,
+    "Alle helden zijn bezweken.": 22,
+    "winst": 5
+   }
+  },
+  "uitsterven/ouroch/1": {
+   "winkans": 0.35,
+   "beurten": 36,
+   "redenen": {
+    "Alle helden zijn bezweken.": 26,
+    "Londen is gevallen.": 13,
+    "winst": 21
+   }
+  },
+  "uitsterven/ouroch/2": {
+   "winkans": 0.13,
+   "beurten": 45,
+   "redenen": {
+    "Alle helden zijn bezweken.": 10,
+    "Londen is gevallen.": 42,
+    "winst": 8
+   }
+  },
+  "uitsterven/ouroch/3": {
+   "winkans": 0.03,
+   "beurten": 51,
+   "redenen": {
+    "Londen is gevallen.": 56,
+    "winst": 2,
+    "Alle helden zijn bezweken.": 2
+   }
+  },
+  "uitsterven/ouroch/4": {
+   "winkans": 0.02,
+   "beurten": 57,
+   "redenen": {
+    "Londen is gevallen.": 59,
+    "winst": 1
+   }
+  },
+  "uitsterven/yth-nemora/1": {
+   "winkans": 0.47,
+   "beurten": 43,
+   "redenen": {
+    "Londen is gevallen.": 10,
+    "winst": 28,
+    "Alle helden zijn bezweken.": 22
+   }
+  },
+  "uitsterven/yth-nemora/2": {
+   "winkans": 0.15,
+   "beurten": 56,
+   "redenen": {
+    "Londen is gevallen.": 40,
+    "winst": 9,
+    "Alle helden zijn bezweken.": 11
+   }
+  },
+  "uitsterven/yth-nemora/3": {
+   "winkans": 0.08,
+   "beurten": 66,
+   "redenen": {
+    "Londen is gevallen.": 52,
+    "Alle helden zijn bezweken.": 3,
+    "winst": 5
+   }
+  },
+  "uitsterven/yth-nemora/4": {
+   "winkans": 0.12,
+   "beurten": 75,
+   "redenen": {
+    "Londen is gevallen.": 52,
+    "winst": 7,
+    "Alle helden zijn bezweken.": 1
+   }
+  },
+  "uitsterven/gul-marrach/1": {
+   "winkans": 0.08,
+   "beurten": 35,
+   "redenen": {
+    "winst": 5,
+    "Alle helden zijn bezweken.": 47,
+    "Londen is gevallen.": 8
+   }
+  },
+  "uitsterven/gul-marrach/2": {
+   "winkans": 0.02,
+   "beurten": 50,
+   "redenen": {
+    "Londen is gevallen.": 44,
+    "Alle helden zijn bezweken.": 15,
+    "winst": 1
+   }
+  },
+  "uitsterven/gul-marrach/3": {
+   "winkans": 0.02,
+   "beurten": 60,
+   "redenen": {
+    "Londen is gevallen.": 50,
+    "Alle helden zijn bezweken.": 9,
+    "winst": 1
+   }
+  },
+  "uitsterven/gul-marrach/4": {
+   "winkans": 0.15,
+   "beurten": 69,
+   "redenen": {
+    "Londen is gevallen.": 48,
+    "winst": 9,
+    "Alle helden zijn bezweken.": 3
    }
   }
  },
  "helden": {
-  "clementine-ashby": 0.36,
-  "ambrose-pell": 0.31,
-  "bridie-kavanagh": 0.35,
-  "odile-fairweather": 0.38,
-  "silas-rook": 0.38,
-  "hu-yiping": 0.37,
-  "aggie-pruitt": 0.38,
-  "ezra-whitlock": 0.36
+  "pema-lhamo": 0.37,
+  "hester-quayle": 0.38,
+  "aggie-pruitt": 0.41,
+  "odile-fairweather": 0.42,
+  "esme-valentine": 0.38,
+  "cordelia-vane": 0.41,
+  "mahmoud-fathy": 0.48,
+  "tobias-hale": 0.45,
+  "violet-thorne": 0.4,
+  "khalil-nasr": 0.38,
+  "septimus-crane": 0.66,
+  "ezra-whitlock": 0.46,
+  "silas-rook": 0.47,
+  "ambrose-pell": 0.38,
+  "paddy-flynn": 0.41,
+  "ang-nima": 0.39,
+  "cornelius-bray": 0.4,
+  "lottie-finch": 0.5,
+  "winnie-lusk": 0.37,
+  "julian-hartwell": 0.41,
+  "clementine-ashby": 0.41,
+  "hu-yiping": 0.46,
+  "bridie-kavanagh": 0.45,
+  "arjan-singh": 0.39,
+  "albert-gosling": 0.46,
+  "benedict-ashcombe": 0.43,
+  "teresa-canul": 0.41,
+  "owen-marsh": 0.4
  }
 }

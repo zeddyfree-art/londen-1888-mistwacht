@@ -7,12 +7,13 @@
 // held aan de beurt is of de helden iets moeten kiezen (g.keuze).
 
 import { B } from "./bibliotheek.js";
+import { doeSchade } from "./regels.js";
 import { schud } from "./toeval.js";
 import {
   MAX_HAND_TREK, MOED_PRIJS, VERBAN_PRIJS, ev, log, naam, trek, kaartDef, godDef, nieuweKaart,
-  isVerlicht, eindig, controleerLegeStapel, spreukBonus, openKost, monsterDood,
+  isVerlicht, eindig, controleerLegeStapel, openKost, monsterDood, gruwelHeld,
 } from "./regels.js";
-import { spelerEffecten, effectenVan, godEffect } from "./effecten.js";
+import { spelerEffecten, effectenVan, godEffect, spreekSpreukUit } from "./effecten.js";
 import { gebruikVermogen, heldMetVermogen, moedVol } from "./vermogens.js";
 
 // ---------- Opzet ----------
@@ -20,7 +21,7 @@ import { gebruikVermogen, heldMetVermogen, moedVol } from "./vermogens.js";
 // Met meer helden komt elke held minder vaak aan de beurt. Londen houdt het dan wat langer vol.
 // Ook heeft de god dan iets minder Leven.
 export const LONDEN_EXTRA = [0, 0, 0, 5, 10];
-export const GOD_EXTRA = [0, 0, 0, -5, -10];
+export const GOD_EXTRA = [0, 0, 0, -8, -15];
 
 export const MARKTAANTALLEN = { kristal: 3, artefact: 2, spreuk: 4 };
 
@@ -62,11 +63,13 @@ export function maakSpel({ god, helden, markt = null, stand = "normaal", seed = 
     const d = B.helden[id];
     return {
       id, lichaam: st.lichaam, maxLichaam: st.lichaam, geest: st.geest, maxGeest: st.geest,
-      moed: 0, ether: 0, kringEther: 0, kristallenGespeeld: 0, bezweken: false,
+      moed: 0, ether: 0, kringEther: 0, kristallenGespeeld: 0, bezweken: false, korting: 0, vrijVoorbereiden: false, gespeeldIds: [],
+      verlichtDrempel: d.verlichtDrempel || 0.5,
       hand: d.hand.map(k => nieuweKaart(g, k)),
       stapel: d.stapel.map(k => nieuweKaart(g, k)),
       afleg: [], gespeeld: [],
-      kringen: d.kringen.map(k => ({ open: !!k.open, nodig: k.open ? 0 : k.nodig, kost: k.kost || 0, bonus: k.bonus || 0, spreuk: null, kapot: false, afgestemd: false })),
+      kringen: d.kringen.map(k => ({ open: !!k.open, nodig: k.open ? 0 : k.nodig, kost: k.kost || 0, bonus: k.bonus || 0, spreuk: null, kapot: false, afgestemd: false,
+        soort: k.soort || null, oud: k.soort === "oud", tekens: 0, wacht: k.soort === "wacht" ? 1 : 0, bezield: false, dezeBeurt: false })),
     };
   });
 
@@ -76,7 +79,12 @@ export function maakSpel({ god, helden, markt = null, stand = "normaal", seed = 
     getij: ex.getij ?? gd.start.getij ?? 0, vloedBij: ex.vloedBij ?? gd.start.vloedBij ?? 99,
     wichtenVerlies: gd.start.wichtenVerlies ?? 99, wichtExtra: ex.wichtExtra || 0,
     volOpstaan: !!ex.volOpstaan, vloekGruwel: ex.vloekGruwel || 0,
-    knekelput: [], vloeken: schud(g, gd.start.vloeken || []),
+    knekelput: [], vloeken: schud(g, [...(gd.start.vloeken || []), ...(st.expert ? ex.extraVloeken || [] : [])]),
+    kudde: ex.kudde ?? gd.start.kudde ?? 0, splinters: 0, roofPrijs: ex.roofPrijs ?? gd.start.roofPrijs ?? 0,
+    weer: null, weerStapel: [], alleenHardWeer: !!ex.alleenHardWeer, betoverAlles: !!ex.betoverAlles,
+    extraSlagen: 0, maxSlagen: ex.maxSlagen ?? gd.start.maxSlagen ?? 0, koers: ex.koers ?? gd.start.koers ?? 0,
+    leugenGruwel: ex.leugenGruwel || 0, beurtStart: (st.expert && ex.beurtStart) || gd.beurtStart || [],
+    roertExtra: (st.expert && ex.roertExtra) || [],
   };
 
   // De godstapel: laag 3 onderop, dan laag 2, laag 1 bovenop. Binnen een laag geschud.
@@ -119,8 +127,10 @@ const STAPPEN = {
       g.ronde++;
       log(g, "Big Ben begint opnieuw te slaan.");
     }
-    const slag = g.klok.stapel.shift();
-    g.klok.afleg.push(slag);
+    let slag = g.klok.stapel.shift();
+    // Een extra god-slag (Ouroch, "god+") slaat één keer en verdwijnt dan uit de klok.
+    if (slag === "god+") { g.god.extraSlagen--; slag = "god"; }
+    else g.klok.afleg.push(slag);
     if (g.zicht.klok) g.zicht.klok--;
     ev(g, { t: "klokslag", slag });
     if (slag === "god") g.rij.splice(1, 0, { soort: "muur" }, { soort: "godBeurt" });
@@ -138,7 +148,7 @@ const STAPPEN = {
     const i = stap.held;
     const h = g.helden[i];
     g.beurt = { held: i, fase: "uitspreken", nr: (g.beurt?.nr || 0) + 1 };
-    h.ether = 0; h.kringEther = 0; h.kristallenGespeeld = 0;
+    h.ether = 0; h.kringEther = 0; h.kristallenGespeeld = 0; h.gespeeldIds = [];
     if (!h.kringen.some(k => k.spreuk)) g.beurt.fase = "hoofd";
     ev(g, { t: "beurt", held: i });
     log(g, `— ${naam(g, i)} is aan de beurt.`);
@@ -162,7 +172,9 @@ const STAPPEN = {
     for (const m of g.inSpel) m.nieuw = false;
     ev(g, { t: "beurt", god: true });
     log(g, `— ${B.goden[g.god.id].naam} is aan de beurt.`);
-    g.rij.splice(1, 0, ...g.inSpel.map(m => ({ soort: "kaartBeurt", uid: m.uid })), { soort: "godTrek" }, { soort: "eindeBeurt" });
+    const regel = B.goden[g.god.id];
+    g.rij.splice(1, 0, ...g.god.beurtStart.map(e => ({ soort: "effect", e, bron: regel.regelNaam || regel.naam, uitleg: regel.regel })),
+      ...g.inSpel.map(m => ({ soort: "kaartBeurt", uid: m.uid })), { soort: "godTrek" }, { soort: "eindeBeurt" });
   },
 
   kaartBeurt(g, stap) {
@@ -235,7 +247,7 @@ const STAPPEN = {
     if (j == null || !heel.includes(j)) { g.keuze = { soort: "kring", held: stap.held, opties: heel, tekst: `${naam(g, stap.held)} is bezweken en verliest een poort. Welke?` }; return "wacht"; }
     const k = h.kringen[j];
     if (k.spreuk) { h.afleg.push(k.spreuk); k.spreuk = null; }
-    k.kapot = true; k.open = false;
+    k.kapot = true; k.open = false; k.bezield = false;
     ev(g, { t: "kringen", held: stap.held });
     log(g, `Poort ${j + 1} van ${naam(g, stap.held)} is gebroken.`);
   },
@@ -247,8 +259,8 @@ const STAPPEN = {
       h.afleg.push(...h.gespeeld);
       h.gespeeld = [];
       trek(g, b.held, Math.max(0, MAX_HAND_TREK - h.hand.length));
-      h.ether = 0; h.kringEther = 0;
-      for (const k of h.kringen) k.afgestemd = false;
+      h.ether = 0; h.kringEther = 0; h.korting = 0; h.vrijVoorbereiden = false; h.gespeeldIds = [];
+      for (const k of h.kringen) { k.afgestemd = false; k.dezeBeurt = false; }
     }
     if (b?.god) g.beschermd = false;
     controleerLegeStapel(g);
@@ -309,25 +321,15 @@ function naarHoofdfase(g, i) {
   const h = g.helden[i];
   if (moetNog(h).length) fout("Spreuken in een poort die nog niet open is, moet je eerst uitspreken.");
   g.beurt.fase = "hoofd";
+  for (const k of h.kringen) {
+    const n = k.spreuk && kaartDef(k.spreuk).zolangVoorbereid?.schadePerBeurt;
+    if (n) { log(g, `${kaartDef(k.spreuk).naam} brandt na.`); doeSchade(g, "god", n); }
+  }
 }
 
 export function spreekUit(g, i, kr, a = {}) {
-  const h = g.helden[i];
-  const k = h.kringen[kr];
-  if (!k?.spreuk) fout("Daar ligt geen spreuk.");
-  const spreuk = k.spreuk;
-  const def = kaartDef(spreuk);
-  k.spreuk = null;
-  h.afleg.push(spreuk);
-  ev(g, { t: "uitspreken", held: i, kring: kr, id: spreuk.id });
-  log(g, `${naam(g, i)} spreekt ${def.naam} uit.`);
-  const ctx = { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, vernietig: a.vernietig, kaart: spreuk, bonus: spreukBonus(g, i) + (k.open ? k.bonus : 0) };
-  if (a.extra && def.extra) {
-    if ((def.extra.kost?.moed || 0) > h.moed) fout("Je hebt niet genoeg Moed.");
-    h.moed -= def.extra.kost?.moed || 0;
-    spelerEffecten(g, def.extra.effecten, ctx);
-  }
-  spelerEffecten(g, effectenVan(g, i, def), ctx);
+  if (!g.helden[i].kringen[kr]?.spreuk) fout("Daar ligt geen spreuk.");
+  spreekSpreukUit(g, i, kr, a);
 }
 
 function betaal(h, n, kring = false) {
@@ -348,16 +350,28 @@ function hoofdActie(g, i, h, a) {
       if (def.soort === "waanzin") fout("Waanzin doet niets. Je kunt hem verbannen voor 2 Ether.");
       h.hand.splice(j, 1);
       if (def.soort === "vloek") { ev(g, { t: "verbannen", held: i }); log(g, `${naam(g, i)} speelt de Vloek ${def.naam} en is er vanaf.`); }
-      else { h.gespeeld.push(k); if (def.soort === "kristal") h.kristallenGespeeld++; log(g, `${naam(g, i)} speelt ${def.naam}.`); }
+      else { h.gespeeld.push(k); h.gespeeldIds.push(k.id); if (def.soort === "kristal") h.kristallenGespeeld++; log(g, `${naam(g, i)} speelt ${def.naam}.`); }
       ev(g, { t: "speel", held: i, id: k.id });
-      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, kring: a.kring, vernietig: a.vernietig, kaart: k, bonus: 0 });
+      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, herstel: a.herstel, kring: a.kring, vernietig: a.vernietig, vernietigLijst: a.vernietigLijst,
+        stapel: a.stapel, afleg: a.afleg, bovensteAfleggen: a.bovensteAfleggen, klokOnderop: a.klokOnderop, kaart: k, bonus: 0 });
+      if (def.vernietigNaSpelen) { h.gespeeld = h.gespeeld.filter(x => x !== k); log(g, `${def.naam} is opgebruikt.`); }
       break;
     }
     case "koop": {
       const s = g.markt[a.stapel];
       if (!s || s.over <= 0) fout("Die stapel is leeg.");
       const def = B.kaarten[s.id];
-      betaal(h, def.kost);
+      const prijs = marktPrijs(g, h, s.id);
+      betaal(h, prijs);
+      h.korting = 0;
+      if (s.leugen) {
+        s.leugen = false;
+        h.afleg.push(nieuweKaart(g, "leugen"));
+        ev(g, { t: "leugenGekocht", held: i, stapel: a.stapel });
+        log(g, `${naam(g, i)} wil ${def.naam} kopen, maar het blijkt een Leugen.`);
+        if (g.god.leugenGruwel) gruwelHeld(g, i, g.god.leugenGruwel, "Leugen");
+        break;
+      }
       s.over--;
       const k = nieuweKaart(g, s.id);
       h.afleg.push(k);
@@ -397,8 +411,9 @@ function hoofdActie(g, i, h, a) {
       const k = h.kringen[a.kring];
       if (!k || k.kapot) fout("Deze poort is gebroken.");
       if (k.spreuk) fout("In deze poort ligt al een spreuk.");
-      if (!k.open && !k.afgestemd) fout("Een spreuk kan alleen in een open poort, of in een poort die je deze beurt hebt afgestemd.");
+      if (!kanVoorbereiden(k, h, kaartDef(h.hand[j]))) fout("Een spreuk kan alleen in een open poort, of in een poort die je deze beurt hebt afgestemd.");
       k.spreuk = h.hand.splice(j, 1)[0];
+      k.dezeBeurt = true;
       ev(g, { t: "voorbereiden", held: i, kring: a.kring, id: k.spreuk.id });
       log(g, `${naam(g, i)} bereidt ${kaartDef(k.spreuk).naam} voor in poort ${a.kring + 1}.`);
       break;
@@ -407,7 +422,7 @@ function hoofdActie(g, i, h, a) {
       const m = g.inSpel.find(x => x.uid === a.uid);
       const d = m && godDef(m);
       if (!d?.verstoren) fout("Dit ritueel kun je niet verstoren.");
-      betaal(h, d.verstoren.ether);
+      betaalVerstoren(g, i, h, d.verstoren, a);
       g.inSpel = g.inSpel.filter(x => x !== m);
       g.godAfleg.push({ uid: m.uid, id: m.id });
       ev(g, { t: "verstoord", uid: m.uid });
@@ -424,13 +439,37 @@ function hoofdActie(g, i, h, a) {
       break;
     }
     case "vermogen": gebruikVermogen(g, i, a); break;
+    case "roof": {
+      if (!g.god.roofPrijs || g.god.splinters <= 0) fout("Er is geen Splinter om terug te roven.");
+      betaal(h, g.god.roofPrijs);
+      g.god.splinters--;
+      ev(g, { t: "splinter", n: -1 });
+      log(g, `${naam(g, i)} roofde een Splinter terug (${g.god.splinters} van 7).`);
+      break;
+    }
     default: fout(`Onbekende actie: ${a.type}`);
   }
+}
+
+function betaalVerstoren(g, i, h, kost, a) {
+  if (kost.kaarten) {
+    const weg = (a.kaarten || []).map(uid => h.hand.find(k => k.uid === uid)).filter(Boolean);
+    if (weg.length !== kost.kaarten) fout(`Kies ${kost.kaarten} kaarten uit je hand om af te leggen.`);
+    h.hand = h.hand.filter(k => !weg.includes(k));
+    h.afleg.push(...weg);
+  }
+  if (kost.moed) { if (h.moed < kost.moed) fout(`Je hebt ${kost.moed} Moed nodig.`); h.moed -= kost.moed; }
+  if (kost.ether) betaal(h, kost.ether);
+  if (kost.lichaam) { if (h.lichaam <= kost.lichaam) fout("Daar heb je niet genoeg Lichaam voor."); h.lichaam -= kost.lichaam; ev(g, { t: "held", held: i, lichaam: -kost.lichaam }); }
+}
+
+export function marktPrijs(g, h, id) {
+  return Math.max(0, B.kaarten[id].kost + (g.god.koers || 0) - (h?.korting || 0));
 }
 
 // ---------- Hulp voor scherm en bot ----------
 
 export function aanDeBeurt(g) { return g.keuze || g.rij.length || g.uitslag ? null : g.beurt?.held ?? null; }
 export function moetUitspreken(g, i) { return moetNog(g.helden[i]).length > 0; }
-export function kanVoorbereiden(k) { return !k.kapot && !k.spreuk && (k.open || k.afgestemd); }
+export function kanVoorbereiden(k, h, def) { return !k.kapot && !k.spreuk && (k.open || k.afgestemd || !!h?.vrijVoorbereiden || !!def?.dichtePoort); }
 export { isVerlicht, openKost, moedVol, monsterDood };

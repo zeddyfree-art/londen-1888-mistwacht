@@ -119,6 +119,8 @@ Per stand: Beginner 73%, Normaal 46%, Expert 38%, Uitsterven 14%. De curve klopt
 
 ## Voorstellen in één lijst
 
+**Stand (29 nov 2026):** alle tien voorstellen zijn doorgevoerd, samen met fase 3. Exorcisme, Hemelkaart, verstoorprijzen met kaarten, Moed of Lichaam en monsters met een effect bij sterven zitten nu in het spel. Bloedsteen is weer occult (+3 Ether als je Verlicht bent). Kosten later bijgesteld: Gewijde dolk 4, Necrologium 3.
+
 **Nu (kleine aanpassingen):**
 1. "Poort van zout en ijzer" → **Kring van zout en ijzer**.
 2. **Maansteen**: weer een occult kristal maken: "+2 Ether. **Verlicht:** +3 Ether en je herstelt 1 Geest."

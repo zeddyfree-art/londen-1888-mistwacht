@@ -3,9 +3,10 @@
 // opgehaald (async), daarna gaat één actie naar de motor.
 
 import { B } from "../motor/bibliotheek.js";
-import { doe, aanDeBeurt, moetUitspreken, kanVoorbereiden, isVerlicht, openKost, moedVol } from "../motor/spel.js";
-import { VRAAGT } from "../motor/vermogens.js";
-import { esc, art, heldKaart, godKaart, heldPortret, kaartTegel, pips, ROMEINS } from "./kaart.js";
+import { doe, aanDeBeurt, moetUitspreken, kanVoorbereiden, isVerlicht, openKost, moedVol, marktPrijs } from "../motor/spel.js";
+import { VRAAGT, vraagtVanEffecten } from "../motor/vermogens.js";
+import { verlichtGrens } from "../motor/regels.js";
+import { esc, art, heldKaart, godKaart, heldPortret, kaartTegel, pips, ROMEINS, verstoorPrijs } from "./kaart.js";
 import { geluidBij, muziekVoor, speel, instellingen, zet } from "./geluid.js";
 import { vervangScherm, vensterToets } from "./bediening.js";
 import { kaartPositie, beweegKaart, toonVerschil, beweegLeven } from "./beweging.js";
@@ -284,13 +285,112 @@ function kiesVernietigen(h, uitgesloten, def, effect) {
 }
 
 async function kiesKaartGevolgen(def, h, effecten, a, uitgesloten) {
-  if (effecten.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
+  if (effecten.some(e => e.wie === "bondgenoot" && !NIEUWE_KEUZES.has(e.soort))) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
   if (effecten.some(e => e.soort === "herstel" && e.keuze)) {
     const herstel = await kiesOptie(`${def.naam}: wat herstelt de held?`, ["1 Lichaam", "1 Geest"]);
     a.herstel = herstel === 1 ? "geest" : "lichaam";
   }
   const vernietig = effecten.find(e => e.soort === "vernietigKaart");
   if (vernietig) a.vernietig = await kiesVernietigen(h, uitgesloten, def, vernietig);
+}
+
+const NIEUWE_KEUZES = new Set(["stil", "versla", "monsterOnderop", "aflegVoorTrek", "vernietigVoorSchade", "bekijkBovenste", "klokKijk",
+  "afstemAnder", "bezieling", "spreekUit", "gratisKoop", "aflegNaarHand", "herstelPerOpenPoort"]);
+const geannuleerd = () => { throw new Error("geannuleerd"); };
+const monstersInSpel = () => S.g.inSpel.filter(m => B.godkaarten[m.id].soort === "monster");
+
+async function kiesMonster(tekst) {
+  if (!monstersInSpel().length) { toast("Er is geen monster."); geannuleerd(); }
+  while (true) {
+    const d = await vraag({ soort: "doel", tekst });
+    if (d !== "god") return d;
+    toast("Kies een monster.");
+  }
+}
+
+// Keuzes voor de effecten uit fase 3. Vult a aan; vraagt alleen wat nog niet bekend is.
+async function kiesNieuweGevolgen(naam, i, effecten, a, uitgesloten = []) {
+  const g = S.g, h = g.helden[i];
+  for (const e of effecten || []) {
+    if (!NIEUWE_KEUZES.has(e.soort)) continue;
+    switch (e.soort) {
+      case "stil": if (monstersInSpel().length && a.doel == null) a.doel = await kiesMonster(`${naam}: welk monster slaat over?`); break;
+      case "versla": a.doel = await kiesMonster(`${naam}: welk monster (${e.max} of minder Leven)?`); break;
+      case "monsterOnderop": a.doel = await kiesMonster(`${naam}: welk monster verdwijnt?`); break;
+      case "aflegVoorTrek": {
+        const hand = h.hand.filter(k => !uitgesloten.includes(k.uid));
+        if (!hand.length) break;
+        a.afleg = await vraag({ soort: "vernietig", tekst: `${naam}: welke kaart leg je af? (dan trekt een held 1 kaart)`, hand, afleg: [], overslaan: "Niets afleggen" });
+        if (a.afleg != null && a.bondgenoot == null) a.bondgenoot = await kiesHeld(`${naam}: welke held trekt?`);
+        break;
+      }
+      case "vernietigVoorSchade": {
+        a.vernietigLijst = [];
+        for (let n = 0; n < e.max; n++) {
+          const hand = h.hand.filter(k => !uitgesloten.includes(k.uid) && !a.vernietigLijst.includes(k.uid));
+          if (!hand.length) break;
+          const uid = await vraag({ soort: "vernietig", tekst: `${naam}: vernietig een kaart (${e.per} schade per kaart, ${n + 1} van ${e.max})`, hand, afleg: [], overslaan: n ? "Klaar" : "Geen kaart" });
+          if (uid == null) break;
+          a.vernietigLijst.push(uid);
+        }
+        break;
+      }
+      case "bekijkBovenste": {
+        const top = h.stapel[0] || h.afleg[0];
+        if (!top) break;
+        a.bovensteAfleggen = (await kiesOptie(`${naam}: bovenop je stapel ligt ${B.kaarten[top.id].naam}.`, ["Laten liggen", "Afleggen"])) === 1;
+        break;
+      }
+      case "klokKijk": {
+        if (!g.klok.stapel.length) break;
+        a.klokOnderop = (await kiesOptie(`${naam}: de volgende klokslag is ${slagNaam(g, g.klok.stapel[0])}.`, ["Laten staan", "Achteraan in de klok"])) === 1;
+        break;
+      }
+      case "afstemAnder": {
+        if (a.bondgenoot == null) a.bondgenoot = await kiesHeld(`${naam}: van welke held stem je een poort af?`);
+        const x = g.helden[a.bondgenoot];
+        const dicht = x.kringen.map((k, j) => j).filter(j => !x.kringen[j].open && !x.kringen[j].kapot);
+        if (dicht.length > 1) a.kring = dicht[await kiesOptie(`${naam}: welke poort?`, dicht.map(j => `Poort ${ROMEINS[j]} (nog ${x.kringen[j].nodig}×)`))];
+        else a.kring = dicht[0];
+        break;
+      }
+      case "bezieling": {
+        if (a.bondgenoot == null) a.bondgenoot = await kiesHeld(e.weg ? `${naam}: van welke held haal je de Bezieling weg?` : `${naam}: welke held krijgt een Bezieling?`);
+        const x = g.helden[a.bondgenoot];
+        const poorten = x.kringen.map((k, j) => j).filter(j => !x.kringen[j].kapot && (e.weg ? x.kringen[j].bezield : !x.kringen[j].bezield));
+        if (!poorten.length) { toast(e.weg ? "Die held heeft geen Bezieling." : "Alle poorten van die held zijn al bezield."); geannuleerd(); }
+        a.kring = poorten.length > 1 ? poorten[await kiesOptie(`${naam}: welke poort?`, poorten.map(j => `Poort ${ROMEINS[j]}${x.kringen[j].open ? " (open)" : ""}`))] : poorten[0];
+        break;
+      }
+      case "spreekUit": {
+        let j = i;
+        if (e.vanAnder) j = a.bondgenoot = a.bondgenoot ?? await kiesHeld(`${naam}: van welke held spreek je een spreuk uit?`);
+        const x = g.helden[j];
+        let kr = e.oudePoort ? x.kringen.findIndex(k => k.oud) : null;
+        if (kr == null) {
+          const kand = x.kringen.map((k, p) => p).filter(p => x.kringen[p].spreuk && (!e.dezeBeurt || x.kringen[p].dezeBeurt));
+          if (!kand.length) { toast(e.dezeBeurt ? "Je hebt deze beurt nog geen spreuk voorbereid." : "Die held heeft geen voorbereide spreuk."); geannuleerd(); }
+          kr = kand.length > 1 ? kand[await kiesOptie(`${naam}: welke spreuk?`, kand.map(p => `${B.kaarten[x.kringen[p].spreuk.id].naam} (poort ${ROMEINS[p]})`))] : kand[0];
+          a.kring = kr;
+        }
+        const spreuk = x.kringen[kr]?.spreuk;
+        if (!spreuk) { toast("Daar ligt geen spreuk."); geannuleerd(); }
+        const sdef = B.kaarten[spreuk.id];
+        if (heeftSchade(spreukEffecten(sdef, x))) a.doel = await kiesDoel(`${sdef.naam}: tik op de god of een monster.`);
+        break;
+      }
+      case "gratisKoop": {
+        const kand = g.markt.map((m, j) => j).filter(j => g.markt[j].over > 0 && B.kaarten[g.markt[j].id].kost <= e.max && (!e.alleen || B.kaarten[g.markt[j].id].soort === e.alleen));
+        if (!kand.length) { toast("Er is niets geschikts in de markt."); geannuleerd(); }
+        a.stapel = kand[await kiesOptie(`${naam}: welke kaart neem je?`, kand.map(j => `${B.kaarten[g.markt[j].id].naam} (${B.kaarten[g.markt[j].id].kost})${g.markt[j].leugen ? " · Leugen!" : ""}`))];
+        break;
+      }
+      case "aflegNaarHand":
+      case "herstelPerOpenPoort":
+        if (a.bondgenoot == null) a.bondgenoot = await kiesHeld(`${naam}: welke held?`);
+        break;
+    }
+  }
 }
 
 function kaartUitleg(def, h, optie) {
@@ -310,6 +410,7 @@ async function speelKaart(uid) {
   const effecten = def.opties ? def.opties[a.optie].effecten : def.occult && isVerlicht(h) && def.verlicht ? def.verlicht : def.effecten;
   await kiesKaartGevolgen(def, h, effecten || [], a, [uid]);
   if (heeftSchade(effecten)) a.doel = await kiesDoel(`${def.naam}: tik op de god of een monster.`);
+  await kiesNieuweGevolgen(def.naam, i, effecten, a, [uid]);
   if ((effecten || []).some(e => e.soort === "afstemGratis")) {
     const dicht = h.kringen.map((x, j) => j).filter(j => !h.kringen[j].open && !h.kringen[j].kapot);
     if (dicht.length > 1) a.kring = await kiesOptie(`${def.naam}: welke poort stem je af?`, dicht.map(j => `Poort ${ROMEINS[j]} (nog ${h.kringen[j].nodig}×)`)).then(x => dicht[x]);
@@ -328,7 +429,8 @@ async function spreekUit(kr, doel) {
   const a = { type: "uitspreken", kring: kr };
   if (def.extra && h.moed >= (def.extra.kost?.moed || 0)) a.extra = (await kiesOptie(`${def.naam}`, ["Gewoon uitspreken", def.extra.tekst])) === 1;
   await kiesKaartGevolgen(def, h, effecten || [], a, []);
-  if (heeftSchade(effecten)) a.doel = doel ?? await kiesDoel(`${def.naam}: tik op de god of een monster.`);
+  if (heeftSchade(effecten) || (effecten || []).some(e => e.soort === "vernietigVoorSchade")) a.doel = doel ?? await kiesDoel(`${def.naam}: tik op de god of een monster.`);
+  await kiesNieuweGevolgen(def.naam, i, effecten, a, [h.kringen[kr].spreuk.uid]);
   voer(a, { zonderVlucht: doel != null });
 }
 
@@ -336,6 +438,15 @@ async function vermogen() {
   const g = S.g, i = aanDeBeurt(g), h = g.helden[i];
   const v = B.helden[h.id].vermogen;
   const a = { type: "vermogen" };
+  if (!VRAAGT[h.id]) {
+    if (v.opties) a.optie = await kiesOptie(v.naam, v.opties.map(o => o.tekst));
+    const effecten = v.opties ? v.opties[a.optie].effecten : v.effecten;
+    if (effecten.some(e => e.wie === "bondgenoot" && !NIEUWE_KEUZES.has(e.soort))) a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`, v.tekst);
+    if (heeftSchade(effecten)) a.doel = await kiesDoel(`${v.naam}: tik op de god of een monster.`);
+    await kiesNieuweGevolgen(v.naam, i, effecten, a, []);
+    voer(a);
+    return;
+  }
   for (const w of VRAAGT[h.id] || []) {
     if (w === "doel") a.doel = await kiesDoel(`${v.naam}: tik op de god of een monster.`);
     if (w === "bondgenoot") a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`, v.tekst);
@@ -372,7 +483,7 @@ function sleepRoute(bron) {
   if (bron.dataset.a === "hand") {
     const kaart = Number(bron.dataset.uid);
     const d = B.kaarten[h.hand.find(k => k.uid === kaart).id];
-    const doelen = [...S.app.querySelectorAll(".sp-kringen [data-a=kring]")].filter(el => kanVoorbereiden(h.kringen[el.dataset.k]));
+    const doelen = [...S.app.querySelectorAll(".sp-kringen [data-a=kring]")].filter(el => kanVoorbereiden(h.kringen[el.dataset.k], h, d));
     return {
       doelen,
       tekst: doelen.length ? `Sleep ${d.naam} naar een vrije Poort.` : "Er is geen vrije, open of afgestemde Poort.",
@@ -472,7 +583,7 @@ function klik(e) {
       const kr = +el.dataset.k;
       const k = h.kringen[kr];
       if (k.kapot) return;
-      if (S.sel != null && kanVoorbereiden(k)) { voer({ type: "voorbereiden", kaart: S.sel, kring: kr }); return; }
+      if (S.sel != null && kanVoorbereiden(k, h, B.kaarten[h.hand.find(x => x.uid === S.sel)?.id])) { voer({ type: "voorbereiden", kaart: S.sel, kring: kr }); return; }
       if (k.spreuk) { toonVoorbereideSpreuk(i, kr); return; }
       if (!k.open) {
         S.detail = {
@@ -489,27 +600,31 @@ function klik(e) {
     case "openen": S.detail = null; voer({ type: "openen", kring: +el.dataset.k }); return;
     case "verban": S.detail = null; voer({ type: "verban", kaart: +el.dataset.uid }); return;
     case "koop": S.detail = null; voer({ type: "koop", stapel: +el.dataset.j }); return;
-    case "verstoor": S.detail = null; voer({ type: "verstoren", uid: +el.dataset.uid }); return;
+    case "verstoor": S.detail = null; stil(verstoor(+el.dataset.uid)); return;
     case "markt": {
       const j = +el.dataset.j, s = g.markt[j], d = B.kaarten[s.id];
-      const nodig = Math.max(0, d.kost - h.ether);
+      const prijs = marktPrijs(g, h, s.id);
+      const nodig = Math.max(0, prijs - h.ether);
       const eerstUitspreken = moetUitspreken(g, i);
       S.detail = {
         titel: d.naam,
         html: heldKaart(s.id, { over: s.over }),
-        knoppen: s.over ? [{ tekst: `Koop (${d.kost} Ether)`, a: "koop", j, disabled: nodig > 0 || eerstUitspreken }] : [],
-        tekst: !s.over ? "Deze stapel is op." : eerstUitspreken ? "Spreek eerst je verplichte spreuk uit." : nodig ? `Nog ${nodig} Ether nodig.` : "",
+        knoppen: s.over ? [{ tekst: `Koop (${prijs} Ether)`, a: "koop", j, disabled: nodig > 0 || eerstUitspreken }] : [],
+        tekst: [!s.over ? "Deze stapel is op." : eerstUitspreken ? "Spreek eerst je verplichte spreuk uit." : nodig ? `Nog ${nodig} Ether nodig.` : "",
+          s.leugen ? "<b>Op deze stapel ligt een Leugen.</b> Koop je hier, dan betaal je en krijg je een Leugen in plaats van de kaart. Daarna is de Leugen weg." : "",
+          g.god.koers ? `De koers is +${g.god.koers}.` : "", h.korting ? `Je krijgt ${h.korting} korting op je volgende aankoop.` : ""].filter(Boolean).join(" "),
       };
       teken(); return;
     }
     case "inspel": {
       const m = g.inSpel.find(x => x.uid === +el.dataset.uid);
       const d = B.godkaarten[m.id];
-      S.detail = { titel: d.naam, html: godKaart(m), knoppen: d.verstoren ? [{ tekst: `Verstoren (${d.verstoren.ether} Ether)`, a: "verstoor", uid: m.uid }] : [] };
+      S.detail = { titel: d.naam, html: godKaart(m), knoppen: d.verstoren ? [{ tekst: `Verstoren (${verstoorPrijs(d.verstoren)})`, a: "verstoor", uid: m.uid }] : [] };
       teken(); return;
     }
     case "god": toonGod(); return;
     case "moed": voer({ type: "moed" }); return;
+    case "roof": voer({ type: "roof" }); return;
     case "vermogen": stil(vermogen()); return;
     case "alles": {
       const lijst = kristallenZonderKeuze(h);
@@ -545,10 +660,27 @@ function klik(e) {
   }
 }
 
+async function verstoor(uid) {
+  const g = S.g, i = aanDeBeurt(g), h = g.helden[i];
+  const m = g.inSpel.find(x => x.uid === uid), v = B.godkaarten[m.id].verstoren;
+  const a = { type: "verstoren", uid };
+  if (v.kaarten) {
+    if (h.hand.length < v.kaarten) { toast(`Je hebt ${v.kaarten} kaarten in je hand nodig.`); return; }
+    a.kaarten = [];
+    while (a.kaarten.length < v.kaarten) {
+      const k = await vraag({ soort: "vernietig", tekst: `Verstoren: leg een kaart af (${a.kaarten.length + 1} van ${v.kaarten})`, hand: h.hand.filter(x => !a.kaarten.includes(x.uid)), afleg: [], overslaan: "Stop" });
+      if (k == null) geannuleerd();
+      a.kaarten.push(k);
+    }
+  }
+  voer(a);
+}
+
 function kristallenZonderKeuze(h) {
   return h.hand.filter(k => {
     const d = B.kaarten[k.id];
-    return d.soort === "kristal" && !d.opties && !heeftBondgenoot(d) && !d.effecten?.some(e => e.soort === "vernietigKaart");
+    return d.soort === "kristal" && !d.opties && !heeftBondgenoot(d) && !d.effecten?.some(e => e.soort === "vernietigKaart" || NIEUWE_KEUZES.has(e.soort))
+      && !vraagtVanEffecten(d.effecten).length;
   });
 }
 
@@ -559,7 +691,7 @@ function toonDetail(el) {
     const d = B.helden[h.id];
     S.detail = { titel: d.naam, tekst: `<div class="held-detail">${heldPortret(h.id, "groot")}<div><h3>${esc(d.naam)}</h3><p>${esc(d.kort)}</p>
       <p><b>${esc(d.vermogen.naam)}</b> (${d.vermogen.moed} Moed): ${esc(d.vermogen.tekst)}</p>
-      <p>Lichaam ${h.lichaam}/${h.maxLichaam} · Geest ${h.geest}/${h.maxGeest}${isVerlicht(h) ? " · <b>Verlicht</b>" : ""} · Moed ${h.moed}/${d.vermogen.moed}${h.bezweken ? " · <b>Bezweken</b>" : ""}</p>
+      <p>Lichaam ${h.lichaam}/${h.maxLichaam} · Geest ${h.geest}/${h.maxGeest}${isVerlicht(h) ? " · <b>Verlicht</b>" : ` · Verlicht bij ${verlichtGrens(h)} Geest`} · Moed ${h.moed}/${d.vermogen.moed}${h.bezweken ? " · <b>Bezweken</b>" : ""}</p>
       <p>${h.hand.length} kaarten in de hand</p></div></div>
       <div class="detail-kringen">${h.kringen.map((k, j) => kringHTML(k, j, +el.dataset.held, false)).join("")}</div>` };
   } else if (el.dataset.kaart) {
@@ -595,12 +727,12 @@ function toonGod() {
 }
 
 let toastTimer;
-function toast(t) {
+function toast(t, ms = 2600) {
   let el = document.querySelector(".toast");
   if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.append(el); }
   el.textContent = t; el.classList.add("zicht");
   S.status.textContent = t;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("zicht"), 2600);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("zicht"), ms);
 }
 
 // ---------- Tekenen ----------
@@ -608,7 +740,8 @@ function toast(t) {
 function kringHTML(k, j, held, actief) {
   const g = S.g;
   const h = g.helden[held];
-  const doelbaar = actief && S.sel != null && kanVoorbereiden(k);
+  const selDef = S.sel != null ? B.kaarten[h.hand.find(x => x.uid === S.sel)?.id] : null;
+  const doelbaar = actief && S.sel != null && kanVoorbereiden(k, h, selDef);
   const uitspreekbaar = actief && k.spreuk && g.beurt?.fase === "uitspreken";
   const sleepbaar = uitspreekbaar && heeftSchade(spreukEffecten(B.kaarten[k.spreuk.id], h));
   const moet = k.spreuk && !k.open;
@@ -620,8 +753,19 @@ function kringHTML(k, j, held, actief) {
     <span class="k-schijf" style="--draai:${draai}deg"></span><span class="k-krijt"></span>
     <span class="k-nr">${ROMEINS[j]}</span>
     ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open${k.bonus ? ` · +${k.bonus}` : ""}</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
+    ${poortKenmerk(k)}
     ${k.spreuk ? `<span class="kr-spreuk">${heldKaart(k.spreuk.id, { klein: true, verlicht: isVerlicht(h) })}<span class="poort-info" aria-hidden="true">i</span></span>` : ""}
   </${tag}>`;
+}
+
+// Bijzondere poorten (fase 3): een klein label boven de poort.
+function poortKenmerk(k) {
+  const l = [];
+  if (k.oud) l.push(`Oude poort${k.tekens ? ` · ${k.tekens} Teken${k.tekens > 1 ? "s" : ""}` : ""}`);
+  if (k.soort === "wacht") l.push("Wachtpoort · Londen +1");
+  if (k.soort === "hemel") l.push("Hemelpoort");
+  if (k.bezield) l.push("Bezield · +1 Moed");
+  return l.length ? `<span class="k-kenmerk${k.bezield ? " bezield" : ""}">${l.map(esc).join("<br>")}</span>` : "";
 }
 
 function heldPictogram(h, j) {
@@ -629,6 +773,7 @@ function heldPictogram(h, j) {
 }
 
 function slagNaam(g, slag) {
+  if (slag === "god+") return `${B.goden[g.god.id].naam} (extra slag)`;
   if (slag === "god") return B.goden[g.god.id].naam;
   if (slag === "joker") return "Vrije slag";
   return naamHeld(g, slag);
@@ -638,8 +783,9 @@ function slagHTML(g, slag, vers = false) {
   const titel = esc(slagNaam(g, slag));
   const extra = vers ? " vers" : "";
   if (slag === "joker") return `<i class="slag joker${extra}" role="img" aria-label="${titel}" title="${titel}">?</i>`;
-  const beeld = slag === "god" ? B.goden[g.god.id].art : B.helden[g.helden[slag].id].art;
-  return `<i class="slag${slag === "god" ? " god" : ""}${extra}" role="img" aria-label="${titel}" title="${titel}" style="background-image:url('${art(beeld)}')"></i>`;
+  const isGod = slag === "god" || slag === "god+";
+  const beeld = isGod ? B.goden[g.god.id].art : B.helden[g.helden[slag].id].art;
+  return `<i class="slag${isGod ? " god" : ""}${slag === "god+" ? " extra" : ""}${extra}" role="img" aria-label="${titel}" title="${titel}" style="background-image:url('${art(beeld)}')"></i>`;
 }
 
 function klokHTML(g, onthuld) {
@@ -657,6 +803,17 @@ function godExtra(g) {
   if (g.god.id === "ysmara") x.push(`<span class="teken" title="Doornwichten">Wichten ${g.inSpel.filter(m => m.id === "doornwicht").length}/${g.god.wichtenVerlies}</span>`);
   if (g.god.id === "morghast") x.push(`<span class="teken" title="Knekelput">Knekelput ${g.god.knekelput.length}</span>`);
   if (g.god.id === "nebet-ankhu") x.push(`<span class="teken" title="Vloeken over">Vloeken ${g.god.vloeken.length}</span>`);
+  if (g.god.id === "ommeth") x.push(`<span class="teken" title="Kudde: schade aan Ommeth haalt eerst Kudde weg">Kudde ${g.god.kudde}</span>`);
+  if (g.god.id === "karathos") {
+    const i = aanDeBeurt(g), h = i != null ? g.helden[i] : null;
+    x.push(`<span class="teken${g.god.splinters >= 5 ? " gevaar" : ""}" title="Bij 7 Splinters verliezen jullie">Splinters ${g.god.splinters}/7</span>`);
+    if (h && g.god.splinters > 0) x.push(`<button class="knop klein" data-a="roof" ${h.ether >= g.god.roofPrijs ? "" : "disabled"}>Splinter roven (${g.god.roofPrijs})</button>`);
+  }
+  if (g.god.id === "ulvereth" && g.god.weer) x.push(`<span class="teken${B.weer[g.god.weer].hard ? " gevaar" : ""}" title="${esc(B.weer[g.god.weer].tekst)}">Weer: ${esc(B.weer[g.god.weer].naam)}</span>`);
+  if (g.god.id === "sirrhae") x.push(`<span class="teken" title="Charisma-helden zijn immuun">Betovering: niet voor Charisma</span>`);
+  if (g.god.id === "ouroch") x.push(`<span class="teken" title="Extra slagen voor de god in de klok">Dertiende slag ${g.god.extraSlagen}/${g.god.maxSlagen}</span>`);
+  if (g.god.id === "yth-nemora") x.push(`<span class="teken" title="Stapels met een Leugen bovenop">Leugens ${g.markt.filter(m => m.leugen).length}</span>`);
+  if (g.god.id === "gul-marrach") x.push(`<span class="teken${g.god.koers >= 2 ? " gevaar" : ""}" title="Alles in de markt kost dit extra">Koers +${g.god.koers}</span>`);
   return x.join("");
 }
 
@@ -677,6 +834,14 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
   const i = aanDeBeurt(g);
   if (i != null) S.laatsteHeld = i;
   const toon = i ?? S.laatsteHeld ?? g.beurt?.held ?? 0;
+  // Uitleg zodra een held Verlicht raakt (één keer per held per potje-sessie).
+  S.verlichtGezien ??= new Set();
+  for (const h of g.helden) {
+    if (isVerlicht(h) && !S.verlichtGezien.has(h.id)) {
+      S.verlichtGezien.add(h.id);
+      setTimeout(() => toast(`☾ ${B.helden[h.id].naam} is Verlicht (Geest ${verlichtGrens(h)} of minder). Occulte kaarten gebruiken nu hun onderste ☾-regel.`, 6000), 400);
+    } else if (!isVerlicht(h)) S.verlichtGezien.delete(h.id);
+  }
   const h = g.helden[toon];
   const hd = B.helden[h.id];
   const actief = i != null && !S.verslag;
@@ -740,9 +905,10 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
     <aside class="markt" aria-label="Markt" ${buitenDoel}>
       <div class="markt-items" data-scroll="markt">${g.markt.map((s, j) => {
         const d = B.kaarten[s.id];
-        return `<button class="mstapel${s.over ? "" : " leeg"}${magHoofd && s.over && d.kost <= h.ether ? " betaalbaar" : ""}" data-a="markt" data-j="${j}"
-          aria-label="${esc(d.naam)}, ${d.kost} Ether, ${s.over} over">
-          ${kaartTegel(d, { over: s.over, compact: true })}
+        const prijs = marktPrijs(g, h, s.id);
+        return `<button class="mstapel${s.over ? "" : " leeg"}${s.leugen ? " leugen" : ""}${magHoofd && s.over && prijs <= h.ether ? " betaalbaar" : ""}" data-a="markt" data-j="${j}"
+          aria-label="${esc(d.naam)}, ${prijs} Ether, ${s.over} over${s.leugen ? ", met een Leugen bovenop" : ""}">
+          ${kaartTegel(d, { over: s.over, compact: true, prijs })}${s.leugen ? `<span class="leugen-label">Leugen</span>` : ""}
         </button>`;
       }).join("")}</div>
     </aside>
@@ -826,7 +992,7 @@ function vraagHTML(v) {
   if (v.soort === "vernietig") inhoud = `<div class="vernietig-lijst">${[["Hand", v.hand], ["Aflegstapel", v.afleg]].filter(([, kaarten]) => kaarten.length)
     .map(([titel, kaarten]) => `<section><h4>${titel}</h4><div class="keuzeknoppen">${kaarten.map(k =>
       `<button class="knop stil" data-a="vernietig-keuze" data-uid="${k.uid}" aria-label="Vernietig ${esc(B.kaarten[k.id].naam)} uit ${titel.toLowerCase()}">${esc(B.kaarten[k.id].naam)}</button>`).join("")}</div></section>`).join("")}</div>
-    <button class="knop" data-a="vernietig-overslaan">Sla over</button>`;
+    <button class="knop" data-a="vernietig-overslaan">${esc(v.overslaan || "Sla over")}</button>`;
   if (v.soort === "optie") inhoud = `<div class="keuzeknoppen">${v.opties.map((t, j) => `<button class="knop" data-a="vraagoptie" data-j="${j}">${esc(t)}</button>`).join("")}</div>`;
   return `<div class="laag"><div class="modaal paneel" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="vraag-${v.soort}">
     <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(v.tekst)}</h3>${v.uitleg ? `<p class="keuze-uitleg">${esc(v.uitleg)}</p>` : ""}${inhoud}<button class="knop stil" data-a="annuleer">Annuleer</button></div></div>`;

@@ -23,6 +23,8 @@
 | B3. Markt: nieuwe kristallen en spreuken (fase 3) | 16 | Verwacht | Markt naar ±60 kaarten |
 | B4. Veldtocht (fase 4) | 7 | Verwacht | Kaart en hoofdstukken van de veldtocht |
 | **Totaal deel B** | **74** | | |
+| C1. Weerkaarten van Ulvereth (fase 3) | 6 | **Nu** | Het weer dat elke godenbeurt valt |
+| C2. De Leugen van Yth-Nemora (fase 3) | 1 | **Nu** | De dode kaart in de markt |
 
 Volgorde als het abonnement bijna afloopt: **A6 → A7 → A3 → A5 → A1 → A2 → A4 → A8 → B2 → B3 → A9 → B1 → B4.**
 
@@ -367,3 +369,30 @@ Op een **zuiver zwarte achtergrond** (het spel zet ze er met een lichtfilter op,
    - A2 → `scheur/ysmara.jpg` als achtergrond van het speelveld bij Ysmara.
    - A9 → in `app/stijl.css` met `mix-blend-mode: screen`.
 4. Is er van een beeld een `-b`-variant, vraag dan welke Frédéric wil, of kies zelf en zeg welke.
+
+# Deel C — fase 3, nog nodig (7)
+
+Fase 3 speelt al zonder deze beelden: het weer staat nu als tekstlabel bovenaan het bord en de Leugen leent het beeld van een onheil. Met eigen beelden wordt het duidelijker. Maak in de Drive-map `mistwacht/` eerst de submap **`weer`** aan.
+
+## C1. Weerkaarten van Ulvereth (6)
+
+Formaat **3:2, 1536 × 1024**. Zachte weerkaarten: zet `calm, soft cool silver and pale gold light, sense of brief relief,` vóór de stijlregel. Harde weerkaarten: zet `dominant storm grey and bruised violet, sense of the sky turning against the city,` vóór de stijlregel.
+
+| Bestand | Soort | Prompt |
+|---|---|---|
+| `weer/heldere-nacht.png` | zacht | a rare clear night above the rooftops of Southwark, stars visible through a thin last veil of fog, chimney pots in silhouette, a single window lit warmly below |
+| `weer/zachte-avond.png` | zacht | a mild evening on the Thames embankment, gas lamps being lit one by one, a lamplighter on his ladder, the fog low and gentle over the water |
+| `weer/zonnige-middag.png` | zacht | a pale watery sun breaking through the smog over Trafalgar Square, pigeons rising, long soft shadows on wet cobblestones, almost no people |
+| `weer/ijzel.png` | hard | freezing rain glazing a narrow Whitechapel street, icicles hanging from a shop sign, the cobbles turned to black glass, a fallen hat lying in the gutter |
+| `weer/onweer.png` | hard | a violent thunderstorm over the dome of Saint Paul's, a fork of lightning striking near the cross, rain sheeting across the rooftops, the clouds forming a vague vast face |
+| `weer/dichte-mist.png` | hard | a wall of thick yellow-green fog swallowing a street so completely that only the nearest gas lamp is visible, a hand reaching out of the fog towards the light |
+
+## C2. De Leugen van Yth-Nemora (1)
+
+Formaat **3:2, 1536 × 1024**. Zet de kleurtoets voor **Onheil** vóór de stijlregel.
+
+| Bestand | Prompt |
+|---|---|
+| `kaarten/leugen.png` | a beautiful wrapped parcel on a shop counter, tied with a violet ribbon, but the brown paper is torn at one corner and inside there is only darkness and a crawling shadow, the shopkeeper's smiling face out of focus behind it |
+
+Daarna: zeg in een sessie met Claude Code "de beelden voor fase 3 staan in de Drive". Claude haalt ze op en zet de weerkaart als kaartje naast het weerlabel.
