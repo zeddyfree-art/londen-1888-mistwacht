@@ -28,6 +28,8 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 
 ## Gedaan
 
+- 2026-11-29: kaartanalyse en balanstest (`ontwerp/kaartanalyse.md`, nieuwe `tools/kaarttest.js`). Voorstellen staan daar; nog niet doorgevoerd.
+
 - 2026-11-29: eigen Scheurbeeld voor Morghast in Mistwacht. Drie marktkaarten voor het opschonen van je hand en aflegstapel. Fluistering van de doden krijgt herstelkeuze buiten Verlichting.
 
 - 2026-11-29: Fase 2 gecontroleerd. De kaartvlucht, spreukinslag, klokslag, godkaartanimatie en sfeermuziek per god zitten in het spel. Kaartdetails gaan met een tik open. De handleiding heeft het logboek vervangen, met kaarten, helden, goden, pictogrammen en regels gekoppeld aan de motor. De stapels zijn in te kijken, gespeelde kaarten krijgen een gekozen aflegvolgorde en acties zijn één voor één te herstellen.
