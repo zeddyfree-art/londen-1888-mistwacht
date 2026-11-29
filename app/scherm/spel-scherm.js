@@ -12,9 +12,39 @@ import { kaartPositie, beweegKaart, toonVerschil, beweegLeven } from "./beweging
 import { koppelSlepen } from "./slepen.js";
 
 const OPSLAG = "mistwacht-potje";
-export function bewaard() { try { const s = localStorage.getItem(OPSLAG); return s ? JSON.parse(s) : null; } catch { return null; } }
+function leesOpslag() {
+  try { return JSON.parse(localStorage.getItem(OPSLAG)); } catch { return null; }
+}
+export function bewaard() {
+  const opslag = leesOpslag();
+  if (!opslag) return null;
+  const { herstelBeurt, ...spel } = opslag;
+  return spel;
+}
 function wisBewaard() { try { localStorage.removeItem(OPSLAG); } catch { /* niets */ } }
-function bewaar(g) { try { if (g.uitslag) wisBewaard(); else localStorage.setItem(OPSLAG, JSON.stringify(g)); } catch { /* vol of verboden */ } }
+function bewaar(g) {
+  try {
+    if (g.uitslag) wisBewaard();
+    else localStorage.setItem(OPSLAG, JSON.stringify({ ...g, herstelBeurt: S.herstel }));
+  } catch { /* vol of verboden */ }
+}
+
+function beginHerstel(g) {
+  return aanDeBeurt(g) == null ? null : { spel: structuredClone(g), gewijzigd: false };
+}
+
+function herstelBeurt() {
+  const g = structuredClone(S.herstel.spel);
+  g.doorgeven = S.g.doorgeven;
+  S.g = g;
+  S.herstel = beginHerstel(g);
+  S.beurtVragen = false;
+  S.sel = S.detail = S.verslag = S.afleg = null;
+  S.logOpen = false;
+  bewaar(g);
+  teken({ focus: ".sp-naam", nieuweFocus: true });
+  S.status.textContent = "De beurt is hersteld.";
+}
 
 const sleepBediening = new WeakMap();
 let S = null; // { app, g, terug, sel, vraag, verslag, logOpen }
@@ -27,6 +57,9 @@ export function toonSpel(app, g, terug, opts = {}) {
   if (!status.isConnected) app.after(status);
   if (!sleepBediening.has(app)) sleepBediening.set(app, koppelSlepen(app, sleepRoute));
   S = { app, g, terug, status, stopSlepen: sleepBediening.get(app), sel: null, vraag: null, verslag: null, logOpen: false, laatsteHeld: null };
+  const herstel = opts.nieuw ? null : leesOpslag()?.herstelBeurt;
+  S.herstel = herstel?.spel && herstel.spel.seed === g.seed && herstel.spel.beurt?.nr === g.beurt?.nr
+    ? herstel : beginHerstel(g);
   muziekVoor(B.goden[g.god.id].sfeer || "muziek");
   app.onclick = klik;
   app.onchange = null;
@@ -60,6 +93,10 @@ function voer(a, { bundel, zonderVlucht = false } = {}) {
   catch (err) { if (!bundel) teken({ focus: ".sp-naam" }); toast(err.message); speel("slecht", 0.4); return false; }
   S.g = r.g;
   S.sel = null;
+  if (voor.beurt?.nr !== r.g.beurt?.nr || r.ev.some(e => e.t === "klokslag")) {
+    S.herstel = beginHerstel(r.g);
+  } else if (S.herstel) S.herstel.gewijzigd = true;
+  else S.herstel = beginHerstel(r.g);
   bewaar(S.g);
   if (bundel) bundel.push(...r.ev);
   else toonActie(voor, r.ev, a, bron);
@@ -149,7 +186,8 @@ function naarStart() {
 }
 
 function sluitLaag() {
-  if (S.verslag) {
+  if (S.beurtVragen) S.beurtVragen = false;
+  else if (S.verslag) {
     if (S.verslag.einde) { naarStart(); return; }
     S.verslag = null;
   } else if (S.vraag) {
@@ -169,7 +207,7 @@ function toetsen(e) {
   if (S.vraag?.soort === "doel" && e.key === "Escape") {
     e.preventDefault();
     sluitLaag();
-  } else if (!S.g.keuze || S.verslag || S.detail || S.menu || S.vraag) {
+  } else if (!S.g.keuze || S.beurtVragen || S.verslag || S.detail || S.menu || S.vraag) {
     vensterToets(e, S.app, sluitLaag);
   } else {
     vensterToets(e, S.app, () => { if (S.logOpen) { S.logOpen = false; teken(); } });
@@ -213,9 +251,19 @@ async function kiesDoel(tekst = "Tik op de god of een monster.") {
   if (!ms.length) return "god";
   return vraag({ soort: "doel", tekst });
 }
-async function kiesHeld(tekst) {
+async function kiesHeld(tekst, uitleg) {
   if (S.g.helden.length === 1) return 0;
-  return vraag({ soort: "held", tekst });
+  return vraag({ soort: "held", tekst, uitleg });
+}
+
+function kiesVernietigen(h, uid, def) {
+  const hand = h.hand.filter(k => k.uid !== uid);
+  if (!hand.length && !h.afleg.length) return null;
+  return vraag({ soort: "vernietig", tekst: `${def.naam}: kies een kaart`, uitleg: def.tekst, hand, afleg: h.afleg });
+}
+
+function kaartUitleg(def, h, optie) {
+  return def.opties?.[optie]?.tekst || (def.occult && isVerlicht(h) && def.verlichtTekst) || def.tekst;
 }
 async function kiesOptie(tekst, opties) { return vraag({ soort: "optie", tekst, opties }); }
 
@@ -229,11 +277,12 @@ async function speelKaart(uid) {
   const a = { type: "speel", kaart: uid };
   if (def.opties) a.optie = await kiesOptie(`${def.naam}: kies`, def.opties.map(o => o.tekst));
   const effecten = def.opties ? def.opties[a.optie].effecten : def.occult && isVerlicht(h) && def.verlicht ? def.verlicht : def.effecten;
-  if (heeftBondgenoot(def)) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`);
+  if (effecten?.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
   if (heeftSchade(effecten)) a.doel = await kiesDoel(`${def.naam}: tik op de god of een monster.`);
+  if (effecten?.some(e => e.soort === "vernietigKaart")) a.vernietig = await kiesVernietigen(h, uid, def);
   if ((effecten || []).some(e => e.soort === "afstemGratis")) {
     const dicht = h.kringen.map((x, j) => j).filter(j => !h.kringen[j].open && !h.kringen[j].kapot);
-    if (dicht.length > 1) a.kring = await kiesOptie(`${def.naam}: welke kring stem je af?`, dicht.map(j => `Kring ${ROMEINS[j]} (nog ${h.kringen[j].nodig}×)`)).then(x => dicht[x]);
+    if (dicht.length > 1) a.kring = await kiesOptie(`${def.naam}: welke poort stem je af?`, dicht.map(j => `Poort ${ROMEINS[j]} (nog ${h.kringen[j].nodig}×)`)).then(x => dicht[x]);
   }
   voer(a);
 }
@@ -248,7 +297,7 @@ async function spreekUit(kr, doel) {
   const effecten = spreukEffecten(def, h);
   const a = { type: "uitspreken", kring: kr };
   if (def.extra && h.moed >= (def.extra.kost?.moed || 0)) a.extra = (await kiesOptie(`${def.naam}`, ["Gewoon uitspreken", def.extra.tekst])) === 1;
-  if (heeftBondgenoot(def)) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`);
+  if (effecten?.some(e => e.wie === "bondgenoot")) a.bondgenoot = await kiesHeld(`${def.naam}: welke held?`, kaartUitleg(def, h, a.optie));
   if (heeftSchade(effecten)) a.doel = doel ?? await kiesDoel(`${def.naam}: tik op de god of een monster.`);
   voer(a, { zonderVlucht: doel != null });
 }
@@ -259,14 +308,14 @@ async function vermogen() {
   const a = { type: "vermogen" };
   for (const w of VRAAGT[h.id] || []) {
     if (w === "doel") a.doel = await kiesDoel(`${v.naam}: tik op de god of een monster.`);
-    if (w === "bondgenoot") a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`);
+    if (w === "bondgenoot") a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`, v.tekst);
     if (w === "ezra") {
       a.optie = await kiesOptie(v.naam, ["Een held herstelt 4 Lichaam en 2 Geest", "Londen herstelt 4"]);
-      if (a.optie === 0) a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`);
+      if (a.optie === 0) a.bondgenoot = await kiesHeld(`${v.naam}: welke held?`, v.tekst);
     }
     if (w === "spreuk") {
       const lijst = [];
-      g.helden.forEach((x, hj) => x.kringen.forEach((k, kr) => { if (k.spreuk) lijst.push({ hj, kr, naam: `${B.kaarten[k.spreuk.id].naam} (${B.helden[x.id].naam.split(" ").slice(-1)[0]}, kring ${ROMEINS[kr]})` }); }));
+      g.helden.forEach((x, hj) => x.kringen.forEach((k, kr) => { if (k.spreuk) lijst.push({ hj, kr, naam: `${B.kaarten[k.spreuk.id].naam} (${B.helden[x.id].naam.split(" ").slice(-1)[0]}, poort ${ROMEINS[kr]})` }); }));
       if (!lijst.length) { toast("Er is geen voorbereide spreuk."); return; }
       const j = await kiesOptie(`${v.naam}: welke spreuk?`, lijst.map(x => x.naam));
       a.held = lijst[j].hj; a.kring = lijst[j].kr;
@@ -290,7 +339,7 @@ function sleepRoute(bron) {
     const doelen = [...S.app.querySelectorAll(".sp-kringen [data-a=kring]")].filter(el => kanVoorbereiden(h.kringen[el.dataset.k]));
     return {
       doelen,
-      tekst: doelen.length ? `Sleep ${d.naam} naar een vrije Kring.` : "Er is geen vrije, open of afgestemde Kring.",
+      tekst: doelen.length ? `Sleep ${d.naam} naar een vrije Poort.` : "Er is geen vrije, open of afgestemde Poort.",
       laatLos: el => voer({ type: "voorbereiden", kaart, kring: Number(el.dataset.k) }, { zonderVlucht: true }),
     };
   }
@@ -323,10 +372,15 @@ function klik(e) {
     }
     if (v.soort === "held" && a === "vraagheld") return sluitVraag(+el.dataset.i);
     if (v.soort === "optie" && a === "vraagoptie") return sluitVraag(+el.dataset.j);
+    if (v.soort === "vernietig" && a === "vernietig-keuze") return sluitVraag(+el.dataset.uid);
+    if (v.soort === "vernietig" && a === "vernietig-overslaan") return sluitVraag(null);
     return;
   }
 
-  if (a === "niets") return;
+  if (a === "beurt-vraag" && S.herstel?.gewijzigd) { S.beurtVragen = true; teken(); return; }
+  if (a === "beurt-herstel" && S.beurtVragen) { herstelBeurt(); return; }
+  if (a === "beurt-annuleer" && S.beurtVragen) { sluitLaag(); return; }
+  if (S.beurtVragen || a === "niets") return;
   if (a === "verslag-dicht" || a === "detail-dicht" || a === "log-sluit") { sluitLaag(); return; }
   if (S.verslag) return;
   if (a === "menu") { S.menu = !S.menu; teken(); return; }
@@ -346,6 +400,18 @@ function klik(e) {
     case "geluid": zet("geluid", !instellingen.geluid); teken(); return;
     case "muziek": zet("muziek", !instellingen.muziek); if (instellingen.muziek) muziekVoor(B.goden[g.god.id].sfeer); teken(); return;
     case "detail": toonDetail(el); return;
+    case "bovenste-godkaart": {
+      if (!g.zicht.god || !g.godStapel.length) return;
+      const kaart = g.godStapel[0];
+      S.detail = { titel: B.godkaarten[kaart.id].naam, html: godKaart(kaart), tekst: "Bovenste kaart van de godstapel." };
+      teken(); return;
+    }
+    case "laatste-onheil": {
+      const kaart = g.godAfleg.findLast(k => B.godkaarten[k.id].soort === "onheil");
+      if (!kaart) return;
+      S.detail = { titel: B.godkaarten[kaart.id].naam, html: godKaart(kaart), tekst: "Laatste Onheil." };
+      teken(); return;
+    }
   }
   if (h == null) return;
 
@@ -367,12 +433,12 @@ function klik(e) {
       if (k.spreuk) { S.detail = { html: heldKaart(k.spreuk.id, { verlicht: isVerlicht(h) }), tekst: k.open ? "Deze spreuk mag je aan het begin van een volgende beurt uitspreken." : "Deze spreuk moet je aan het begin van je volgende beurt uitspreken." }; teken(); return; }
       if (!k.open) {
         S.detail = {
-          tekst: `<b>Kring ${ROMEINS[kr]}</b> is dicht. Nog ${k.nodig}× afstemmen (${k.kost} Ether per keer), of in één keer openen. Na het afstemmen mag er deze beurt een spreuk in.${k.bonus ? ` Open geeft hij +${k.bonus} schade.` : ""}`,
+          tekst: `<b>Poort ${ROMEINS[kr]}</b> is dicht. Nog ${k.nodig}× afstemmen (${k.kost} Ether per keer), of in één keer openen. Na het afstemmen mag er deze beurt een spreuk in.${k.bonus ? ` Open geeft hij +${k.bonus} schade.` : ""}`,
           knoppen: [{ tekst: `Afstemmen (${k.kost})`, a: "afstemmen", k: kr }, { tekst: `Openen (${openKost(k)})`, a: "openen", k: kr }],
         };
         teken(); return;
       }
-      if (S.sel != null) toast("Deze kring is niet vrij.");
+      if (S.sel != null) toast("Deze poort is niet vrij.");
       return;
     }
     case "afstemmen": S.detail = null; voer({ type: "afstemmen", kring: +el.dataset.k }); return;
@@ -420,7 +486,7 @@ function klik(e) {
 function kristallenZonderKeuze(h) {
   return h.hand.filter(k => {
     const d = B.kaarten[k.id];
-    return d.soort === "kristal" && !d.opties && !heeftBondgenoot(d);
+    return d.soort === "kristal" && !d.opties && !heeftBondgenoot(d) && !d.effecten?.some(e => e.soort === "vernietigKaart");
   });
 }
 
@@ -468,7 +534,7 @@ function kringHTML(k, j, h, actief) {
   const sleepbaar = uitspreekbaar && heeftSchade(spreukEffecten(B.kaarten[k.spreuk.id], h));
   const moet = k.spreuk && !k.open;
   const draai = k.open ? 0 : Math.max(0, 4 - k.nodig) * 90;
-  return `<button class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" data-a="${actief ? "kring" : "detail"}" data-k="${j}" ${sleepbaar ? "data-sleep-bron" : ""}>
+  return `<button aria-label="Poort ${ROMEINS[j]}: ${k.kapot ? "gebroken" : k.open ? "open" : "dicht"}${k.spreuk ? ` · ${esc(B.kaarten[k.spreuk.id].naam)}` : ""}" class="kring${k.open ? " open" : ""}${k.kapot ? " kapot" : ""}${k.afgestemd && !k.open ? " afgestemd" : ""}${doelbaar ? " doelbaar" : ""}${uitspreekbaar ? " uitspreekbaar" : ""}${moet ? " moet" : ""}" data-a="${actief ? "kring" : "detail"}" data-k="${j}" ${sleepbaar ? "data-sleep-bron" : ""}>
     <span class="k-schijf" style="--draai:${draai}deg"></span><span class="k-krijt"></span>
     <span class="k-nr">${ROMEINS[j]}</span>
     ${k.kapot ? `<span class="k-info">gebroken</span>` : k.open ? `<span class="k-info">open${k.bonus ? ` · +${k.bonus}` : ""}</span>` : `<span class="k-info">${k.nodig}× ${k.kost} · open ${openKost(k)}</span>`}
@@ -549,11 +615,15 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
   const selectie = h.hand.find(k => k.uid === S.sel);
   const laag = spelLaag(g, v);
   const buitenDoel = doelModus ? "inert" : "";
+  const bovenste = g.godStapel[0] && B.godkaarten[g.godStapel[0].id];
+  const gezien = g.zicht.god && bovenste;
+  const onheil = g.godAfleg.findLast(k => B.godkaarten[k.id].soort === "onheil");
 
   vervangScherm(S.app, `<div class="spel${doelModus ? " doelmodus" : ""}${isVerlicht(h) ? " held-verlicht" : ""}">
-    <div class="achtergrond zacht" style="background-image:url('${art(gd.veld || gd.art)}')"></div>
+    <div class="achtergrond spel-mist" style="background-image:url('${art("scherm/groene-mist.jpg")}')"></div>
     <header class="balk" ${buitenDoel}>
       <button class="knop klein stil" data-a="menu">Menu</button>
+      ${herstelKnop()}
       ${klokHTML(g, onthuld)}
       <span class="teken londen"><i class="fiche" style="background-image:url('${art("fiches/londen.jpg")}')"></i>Londen <b>${g.londen.leven}</b>/${g.londen.max}</span>
       ${godExtra(g)}
@@ -564,35 +634,39 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
     <aside class="helden" aria-label="Ploeg" data-scroll="helden" ${buitenDoel}>${g.helden.map((x, j) => heldPaneel(x, j, j === i)).join("")}</aside>
 
     <main class="veld">
-      <div class="godgroep">
-        <button class="godvak${doelModus ? " doel" : ""}" data-a="god" aria-label="${doelModus ? "Richt op " : "Bekijk "}${esc(gd.naam)}, ${g.god.leven} van ${g.god.max} Leven">
-          <span class="god-art" style="background-image:url('${art(gd.art)}')"></span>
-          <span class="god-naam">${esc(gd.naam)}<small>${esc(gd.titel)}</small></span>
-          <span class="god-leven">${g.god.leven}<small>/${g.god.max}</small></span>
-          <span class="god-balk"><i style="--leven:${g.god.leven / g.god.max}"></i></span>
-        </button>
-        <div class="godstapel" title="Godstapel">
-          <div class="stapelkaart">${g.zicht.god && g.godStapel.length ? `<span class="zicht">${esc(B.godkaarten[g.godStapel[0].id].naam)}</span>` : ""}<b>${g.godStapel.length}</b><small>Laag ${g.godStapel.length ? B.godkaarten[g.godStapel[0].id].laag : "–"}</small></div>
-          <span>Godstapel</span>
-        </div>
+      <button class="godvak${doelModus ? " doel" : ""}" data-a="god" aria-label="${doelModus ? "Richt op " : "Bekijk "}${esc(gd.naam)}, ${g.god.leven} van ${g.god.max} Leven">
+        <span class="god-art" style="background-image:url('${art(gd.art)}')"></span>
+        <span class="god-naam">${esc(gd.naam)}</span>
+        <span class="god-leven">${g.god.leven}<small>/${g.god.max}</small></span>
+        <span class="god-balk"><i style="--leven:${g.god.leven / g.god.max}"></i></span>
+      </button>
+      <div class="godstapel" aria-label="Godstapel">
+        ${gezien ? `<button class="stapelkaart onthulde-kaart" data-a="bovenste-godkaart" ${doelModus ? "disabled" : ""}
+          aria-label="Lees de bovenste kaart van de godstapel: ${esc(bovenste.naam)}"><span class="onthulde-kunst" style="background-image:url('${art(bovenste.art)}')"></span><b>${esc(bovenste.naam)}</b><small>Lees kaart</small></button>`
+          : `<div class="stapelkaart"><b>${g.godStapel.length}</b><small>Laag ${bovenste?.laag ?? "–"}</small></div>`}
+        <span>Godstapel${gezien ? ` · ${g.godStapel.length}` : ""}</span>
       </div>
-      <section class="dreigingen" aria-labelledby="dreiging-kop">
-        <h2 id="dreiging-kop">Monsters en rituelen</h2>
-        <div class="inspel" data-scroll="dreigingen">${g.inSpel.length ? g.inSpel.map(m => {
+      ${g.inSpel.length || onheil ? `<section class="dreigingen" aria-label="Godkaarten in het veld">
+        <div class="inspel" data-scroll="dreigingen">${g.inSpel.map(m => {
           const isDoel = B.godkaarten[m.id].soort === "monster";
           return godKaart(m, {
             data: `data-a="inspel" data-uid="${m.uid}" ${doelModus && !isDoel ? "disabled" : ""}`,
             extraKlasse: doelModus && isDoel ? "doel" : "",
+            compact: true,
           });
-        }).join("") : `<p class="leeg muted">Er ligt nog niets op tafel.</p>`}</div>
-      </section>
+        }).join("")}${onheil ? godKaart(onheil, {
+          data: `data-a="laatste-onheil" aria-label="Laatste Onheil: ${esc(B.godkaarten[onheil.id].naam)}" ${doelModus ? "disabled" : ""}`,
+          compact: true,
+        }) : ""}</div>
+      </section>` : ""}
     </main>
 
-    <aside class="markt" aria-labelledby="markt-kop" ${buitenDoel}><h2 id="markt-kop">Markt</h2>
+    <aside class="markt" aria-label="Markt" ${buitenDoel}>
       <div class="markt-items" data-scroll="markt">${g.markt.map((s, j) => {
         const d = B.kaarten[s.id];
-        return `<button class="mstapel${s.over ? "" : " leeg"}${magHoofd && s.over && d.kost <= h.ether ? " betaalbaar" : ""}" data-a="markt" data-j="${j}">
-          ${marktTegel(d, { over: s.over, effect: true })}
+        return `<button class="mstapel${s.over ? "" : " leeg"}${magHoofd && s.over && d.kost <= h.ether ? " betaalbaar" : ""}" data-a="markt" data-j="${j}"
+          aria-label="${esc(d.naam)}, ${d.kost} Ether, ${s.over} over">
+          ${marktTegel(d, { over: s.over, compact: true })}
         </button>`;
       }).join("")}</div>
     </aside>
@@ -612,9 +686,10 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
             ${moedVol(g, toon) && hd.vermogen.wanneer !== "hoofd" ? `<span class="label goud">${esc(hd.vermogen.naam)} klaar</span>` : ""}
           </div>
         </div>
-      </div>
+      </div></div>
+      <div class="poorten-vak">
       ${actief && (selectie || fase === "uitspreken") ? `<p class="kring-instructie" role="status">${selectie
-        ? `Kies een kring voor ${esc(B.kaarten[selectie.id].naam)}.`
+        ? `Kies een poort voor ${esc(B.kaarten[selectie.id].naam)}.`
         : moet ? "Spreek je verplichte spreuk uit." : "Tik om uit te spreken of sleep een spreuk met een doel."}</p>` : ""}
       <div class="sp-kringen">${h.kringen.map((k, j) => kringHTML(k, j, h, actief)).join("")}</div></div>
 
@@ -626,7 +701,7 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
           </button>`).join("")}</div>` : ""}
       </div>
       <div class="sp-acties">
-        <div class="ether" title="Ether"><i class="fiche groot" style="background-image:url('${art("fiches/ether.jpg")}')"></i><b>${ether}</b><small>Ether${h.kringEther ? `<span>${h.kringEther} voor kringen</span>` : ""}</small></div>
+        <div class="ether" title="Ether"><i class="fiche groot" style="background-image:url('${art("fiches/ether.jpg")}')"></i><b>${ether}</b><small>Ether${h.kringEther ? `<span>${h.kringEther} voor poorten</span>` : ""}</small></div>
         <div class="stapels muted">Stapel ${h.stapel.length} · Afleg ${h.afleg.length}</div>
         ${actief ? `<button class="knop klein stil" data-a="alles" ${magHoofd && kristallenZonderKeuze(h).length ? "" : "disabled"}>Speel kristallen</button>
           <button class="knop" data-a="verder" ${moet ? "disabled" : ""}>${fase === "uitspreken" ? "Naar hoofdfase" : "Einde beurt"}</button>` : ""}
@@ -636,7 +711,16 @@ function teken({ onthuld = 0, wisselt = false, focus, nieuweFocus = false } = {}
   </div>`, { focus, herstelScroll: !wisselt, nieuweFocus });
 }
 
+function herstelKnop() {
+  return `<button class="knop klein stil herstel-knop" data-a="beurt-vraag" ${S.herstel?.gewijzigd ? "" : "disabled"}><span aria-hidden="true">↶</span> Herstel beurt</button>`;
+}
+
 function spelLaag(g, v) {
+  if (S.beurtVragen) return `<div class="laag"><div class="modaal paneel" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="beurt-herstel">
+    <h2 id="venstertitel">Beurt herstellen?</h2>
+    <p>Je gaat terug naar het begin van deze heldenbeurt. Alle zetten van deze beurt worden hersteld.</p>
+    <div class="keuzeknoppen"><button class="knop stil" data-a="beurt-annuleer" data-startfocus>Annuleren</button><button class="knop" data-a="beurt-herstel">Herstel beurt</button></div>
+  </div></div>`;
   if (S.verslag) return verslagHTML(S.verslag);
   if (v) return vraagHTML(v);
   if (S.detail) return detailHTML();
@@ -668,9 +752,13 @@ function vraagHTML(v) {
   const g = S.g;
   let inhoud = "";
   if (v.soort === "held") inhoud = `<div class="keuzeknoppen helden-keuze">${g.helden.map((x, j) => heldKnop(x, j, "vraagheld")).join("")}</div>`;
+  if (v.soort === "vernietig") inhoud = `<div class="vernietig-lijst">${[["Hand", v.hand], ["Aflegstapel", v.afleg]].filter(([, kaarten]) => kaarten.length)
+    .map(([titel, kaarten]) => `<section><h4>${titel}</h4><div class="keuzeknoppen">${kaarten.map(k =>
+      `<button class="knop stil" data-a="vernietig-keuze" data-uid="${k.uid}" aria-label="Vernietig ${esc(B.kaarten[k.id].naam)} uit ${titel.toLowerCase()}">${esc(B.kaarten[k.id].naam)}</button>`).join("")}</div></section>`).join("")}</div>
+    <button class="knop" data-a="vernietig-overslaan">Sla over</button>`;
   if (v.soort === "optie") inhoud = `<div class="keuzeknoppen">${v.opties.map((t, j) => `<button class="knop" data-a="vraagoptie" data-j="${j}">${esc(t)}</button>`).join("")}</div>`;
   return `<div class="laag"><div class="modaal paneel" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="vraag-${v.soort}">
-    <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(v.tekst)}</h3>${inhoud}<button class="knop stil" data-a="annuleer">Annuleer</button></div></div>`;
+    <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(v.tekst)}</h3>${v.uitleg ? `<p class="keuze-uitleg">${esc(v.uitleg)}</p>` : ""}${inhoud}<button class="knop stil" data-a="annuleer">Annuleer</button></div></div>`;
 }
 
 function heldKnop(x, j, a, w = j) {
@@ -684,7 +772,7 @@ function keuzeHTML(g) {
   if (k.soort === "ja-nee") inhoud = `<div class="keuzeknoppen">${k.kaart ? godKaart({ id: k.kaart }) : ""}<button class="knop goud" data-a="keuze" data-w="true">Ja</button><button class="knop stil" data-a="keuze" data-w="false">Nee</button></div>`;
   if (k.soort === "kring") {
     const h = g.helden[k.held];
-    inhoud = `<div class="keuzeknoppen">${k.opties.map(j => `<button class="knop" data-a="keuze" data-w="${j}">Kring ${ROMEINS[j]}${h.kringen[j].open ? " (open)" : ""}${h.kringen[j].spreuk ? ` met ${esc(B.kaarten[h.kringen[j].spreuk.id].naam)}` : ""}</button>`).join("")}</div>`;
+    inhoud = `<div class="keuzeknoppen">${k.opties.map(j => `<button class="knop" data-a="keuze" data-w="${j}">Poort ${ROMEINS[j]}${h.kringen[j].open ? " (open)" : ""}${h.kringen[j].spreuk ? ` met ${esc(B.kaarten[h.kringen[j].spreuk.id].naam)}` : ""}</button>`).join("")}</div>`;
   }
   if (k.soort === "afleggen") {
     const h = g.helden[k.held];
@@ -694,7 +782,7 @@ function keuzeHTML(g) {
   }
   return `<div class="laag"><div class="modaal paneel keuze" role="dialog" aria-modal="true" aria-labelledby="venstertitel" data-venster="keuze">
     <h3 id="venstertitel" tabindex="-1" data-startfocus>${esc(k.tekst)}</h3>${inhoud}<button class="knop stil" data-a="log" aria-expanded="${S.logOpen}">${S.logOpen ? "Sluit logboek" : "Logboek"}</button>
-    ${S.logOpen ? logLijst(g) : ""}</div></div>`;
+    ${S.logOpen ? logLijst(g) : ""}${S.herstel?.gewijzigd ? herstelKnop() : ""}</div></div>`;
 }
 
 function detailHTML() {
@@ -720,5 +808,6 @@ function verslagHTML(v) {
       ${v.tekst}
       ${naam ? `<div class="volgende">${heldPortret(g.helden[v.held].id)}<p>${v.geefDoor ? `Geef de iPad door aan <b>${naam}</b>.` : `<b>${naam}</b> is aan de beurt.`}</p></div>` : ""}
       <button class="knop goud" data-a="verslag-dicht" data-startfocus>${verder}</button>
+      ${v.einde && S.herstel?.gewijzigd ? herstelKnop() : ""}
     </div></div>`;
 }

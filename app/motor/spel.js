@@ -22,15 +22,26 @@ import { gebruikVermogen, heldMetVermogen, moedVol } from "./vermogens.js";
 export const LONDEN_EXTRA = [0, 0, 0, 5, 10];
 export const GOD_EXTRA = [0, 0, 0, -5, -10];
 
-export function willekeurigeMarkt(g) {
+export const MARKTAANTALLEN = { kristal: 3, artefact: 2, spreuk: 4 };
+
+export function willekeurigeMarkt(g, aantallen = MARKTAANTALLEN) {
   const per = s => B.lijstMarkt.filter(k => k.soort === s);
   const kristallen = per("kristal");
   const drie = schud(g, kristallen.filter(k => k.kost === 3))[0];
-  const k = [drie, ...schud(g, kristallen.filter(x => x !== drie)).slice(0, 2)];
-  const a = schud(g, per("artefact")).slice(0, 2);
-  const s = schud(g, per("spreuk")).slice(0, 4);
+  const k = [drie, ...schud(g, kristallen.filter(x => x !== drie)).slice(0, aantallen.kristal - 1)];
+  const a = schud(g, per("artefact")).slice(0, aantallen.artefact);
+  const s = schud(g, per("spreuk")).slice(0, aantallen.spreuk);
   return [...k, ...a, ...s].sort((x, y) => volgorde(x) - volgorde(y)).map(x => x.id);
 }
+
+export function pasMarktAan(g, markt, aantallen) {
+  return Object.entries(aantallen).flatMap(([soort, n]) => {
+    const gekozen = markt.filter(id => B.kaarten[id].soort === soort).slice(0, n);
+    const vrij = B.lijstMarkt.filter(k => k.soort === soort && !gekozen.includes(k.id));
+    return [...gekozen, ...schud(g, vrij).slice(0, n - gekozen.length).map(k => k.id)];
+  });
+}
+
 const volgorde = k => ({ kristal: 0, artefact: 100, spreuk: 200 }[k.soort] + k.kost);
 
 export function maakSpel({ god, helden, markt = null, stand = "normaal", seed = Date.now() }) {
@@ -221,12 +232,12 @@ const STAPPEN = {
     const heel = h.kringen.map((k, j) => j).filter(j => !h.kringen[j].kapot);
     if (!heel.length) return;
     let j = heel.length === 1 ? heel[0] : stap.antwoord;
-    if (j == null || !heel.includes(j)) { g.keuze = { soort: "kring", held: stap.held, opties: heel, tekst: `${naam(g, stap.held)} is bezweken en verliest een kring. Welke?` }; return "wacht"; }
+    if (j == null || !heel.includes(j)) { g.keuze = { soort: "kring", held: stap.held, opties: heel, tekst: `${naam(g, stap.held)} is bezweken en verliest een poort. Welke?` }; return "wacht"; }
     const k = h.kringen[j];
     if (k.spreuk) { h.afleg.push(k.spreuk); k.spreuk = null; }
     k.kapot = true; k.open = false;
     ev(g, { t: "kringen", held: stap.held });
-    log(g, `Kring ${j + 1} van ${naam(g, stap.held)} is gebroken.`);
+    log(g, `Poort ${j + 1} van ${naam(g, stap.held)} is gebroken.`);
   },
 
   eindeBeurt(g) {
@@ -284,7 +295,7 @@ function moetNog(h) { return h.kringen.filter(k => k.spreuk && !k.open); }
 
 function naarHoofdfase(g, i) {
   const h = g.helden[i];
-  if (moetNog(h).length) fout("Spreuken in een kring die nog niet open is, moet je eerst uitspreken.");
+  if (moetNog(h).length) fout("Spreuken in een poort die nog niet open is, moet je eerst uitspreken.");
   g.beurt.fase = "hoofd";
 }
 
@@ -321,13 +332,13 @@ function hoofdActie(g, i, h, a) {
       if (j < 0) fout("Die kaart heb je niet in je hand.");
       const k = h.hand[j];
       const def = kaartDef(k);
-      if (def.soort === "spreuk") fout("Een spreuk bereid je voor in een kring.");
+      if (def.soort === "spreuk") fout("Een spreuk bereid je voor in een poort.");
       if (def.soort === "waanzin") fout("Waanzin doet niets. Je kunt hem verbannen voor 2 Ether.");
       h.hand.splice(j, 1);
       if (def.soort === "vloek") { ev(g, { t: "verbannen", held: i }); log(g, `${naam(g, i)} speelt de Vloek ${def.naam} en is er vanaf.`); }
       else { h.gespeeld.push(k); if (def.soort === "kristal") h.kristallenGespeeld++; log(g, `${naam(g, i)} speelt ${def.naam}.`); }
       ev(g, { t: "speel", held: i, id: k.id });
-      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, kring: a.kring, kaart: k, bonus: 0 });
+      spelerEffecten(g, effectenVan(g, i, def, a.optie), { held: i, doel: a.doel ?? "god", bondgenoot: a.bondgenoot, kring: a.kring, vernietig: a.vernietig, kaart: k, bonus: 0 });
       break;
     }
     case "koop": {
@@ -351,33 +362,33 @@ function hoofdActie(g, i, h, a) {
     }
     case "afstemmen": {
       const k = h.kringen[a.kring];
-      if (!k || k.kapot || k.open) fout("Deze kring kun je niet afstemmen.");
+      if (!k || k.kapot || k.open) fout("Deze poort kun je niet afstemmen.");
       betaal(h, k.kost, true);
       k.nodig--; k.afgestemd = true;
       if (k.nodig <= 0) { k.open = true; k.nodig = 0; }
       ev(g, { t: "kring", held: i, kring: a.kring });
-      log(g, `${naam(g, i)} stemt kring ${a.kring + 1} af${k.open ? ": hij is nu open" : ""}.`);
+      log(g, `${naam(g, i)} stemt poort ${a.kring + 1} af${k.open ? ": hij is nu open" : ""}.`);
       break;
     }
     case "openen": {
       const k = h.kringen[a.kring];
-      if (!k || k.kapot || k.open) fout("Deze kring kun je niet openen.");
+      if (!k || k.kapot || k.open) fout("Deze poort kun je niet openen.");
       betaal(h, openKost(k), true);
       k.open = true; k.nodig = 0; k.afgestemd = true;
       ev(g, { t: "kring", held: i, kring: a.kring });
-      log(g, `${naam(g, i)} opent kring ${a.kring + 1}.`);
+      log(g, `${naam(g, i)} opent poort ${a.kring + 1}.`);
       break;
     }
     case "voorbereiden": {
       const j = h.hand.findIndex(k => k.uid === a.kaart);
       if (j < 0 || kaartDef(h.hand[j]).soort !== "spreuk") fout("Kies een spreuk uit je hand.");
       const k = h.kringen[a.kring];
-      if (!k || k.kapot) fout("Deze kring is gebroken.");
-      if (k.spreuk) fout("In deze kring ligt al een spreuk.");
-      if (!k.open && !k.afgestemd) fout("Een spreuk kan alleen in een open kring, of in een kring die je deze beurt hebt afgestemd.");
+      if (!k || k.kapot) fout("Deze poort is gebroken.");
+      if (k.spreuk) fout("In deze poort ligt al een spreuk.");
+      if (!k.open && !k.afgestemd) fout("Een spreuk kan alleen in een open poort, of in een poort die je deze beurt hebt afgestemd.");
       k.spreuk = h.hand.splice(j, 1)[0];
       ev(g, { t: "voorbereiden", held: i, kring: a.kring, id: k.spreuk.id });
-      log(g, `${naam(g, i)} bereidt ${kaartDef(k.spreuk).naam} voor in kring ${a.kring + 1}.`);
+      log(g, `${naam(g, i)} bereidt ${kaartDef(k.spreuk).naam} voor in poort ${a.kring + 1}.`);
       break;
     }
     case "verstoren": {

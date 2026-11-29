@@ -24,12 +24,13 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] **Nebet-Ankhu** is voor de bot de makkelijkste (moeilijkheid 3), Morghast de zwaarste (5). Na echte potjes opnieuw wegen.
 - [ ] Afleggen na je beurt: nu in de volgorde van spelen. In Aeon's End kies je zelf de volgorde (belangrijk omdat er nooit geschud wordt). Scherm om de volgorde te kiezen.
 - [ ] Uitleg-modus voor het eerste potje.
-- [ ] Laatste speelde actie ongedaan maken (de motor is puur, dus een vorige `g` bewaren is genoeg).
 - [ ] Scheurbeeld voor Morghast ontbreekt ook in Londen 1888: het speelveld gebruikt nu `akte3/pestputten.jpg`. Beeld `scheur/morghast.png` staat in de beeldopdracht (A10).
 - [ ] Fase 3 en 4: de beelden staan al in `art/` (onheil, rituelen, kaarten, veldtocht); alleen nog koppelen als die kaarten in de data komen.
 - [ ] Fase 3: de andere 8 goden en 20 helden uit Londen 1888.
 
 ## Gedaan
+
+- 2026-11-29: instelbare markt, grotere Poorten, groene mist, pictogrammen, beurt herstellen en leesbare godkaart. Bloedsteen en vier dubbele Onheil-effecten aangepast. Zie [kaartcontrole en balans](kaartbalans.md).
 
 - 2026-11-29: spreuken slepen van hand naar Kring en van Kring naar de god of een monster.
 

@@ -1,7 +1,7 @@
 // Startscherm, opzet en het laden van een bewaard potje.
 
 import { B, laadInBrowser } from "../motor/bibliotheek.js";
-import { maakSpel, willekeurigeMarkt, LONDEN_EXTRA, GOD_EXTRA } from "../motor/spel.js";
+import { maakSpel, willekeurigeMarkt, pasMarktAan, MARKTAANTALLEN, LONDEN_EXTRA, GOD_EXTRA } from "../motor/spel.js";
 import { esc, art, heldKaart, heldPortret, marktTegel, ROMEINS } from "./kaart.js";
 import { speel, muziekVoor, instellingen, zet } from "./geluid.js";
 import { toonSpel, bewaard } from "./spel-scherm.js";
@@ -11,7 +11,8 @@ import { REGELS } from "./regels-tekst.js";
 const app = document.getElementById("app");
 const KLASSE = { kennis: "Kennis", waarneming: "Waarneming", kracht: "Kracht", charisma: "Charisma" };
 const SOORT = { kristal: "kristal", artefact: "artefact", spreuk: "spreuk" };
-const opzet = { god: null, helden: [], markt: null, stand: "normaal", doorgeven: false };
+const MARKTLABEL = { kristal: "Kristallen", artefact: "Artefacten", spreuk: "Spreuken" };
+const opzet = { god: null, helden: [], markt: null, aantallen: { ...MARKTAANTALLEN }, stand: "normaal", doorgeven: false };
 let nieuws = [];
 let nieuwsOpen = false;
 let eersteKeer = true;
@@ -75,7 +76,7 @@ function zaadje() { return (Math.random() * 2 ** 31) | 0; }
 
 function opzetScherm(focus, herstelScroll = true) {
   const goden = [...B.lijstGoden].sort((a, b) => a.moeilijkheid - b.moeilijkheid);
-  if (!opzet.markt) opzet.markt = willekeurigeMarkt({ rng: zaadje() });
+  if (!opzet.markt) opzet.markt = willekeurigeMarkt({ rng: zaadje() }, opzet.aantallen);
   const stand = B.standen[opzet.stand];
   const aantal = opzet.helden.length;
   const ontbreekt = [!opzet.god && "een god", !aantal && "minstens één held"].filter(Boolean);
@@ -119,9 +120,16 @@ function opzetScherm(focus, herstelScroll = true) {
           <header><h2 id="kies-markt">De markt</h2><button class="knop klein" data-a="markt">Loot een nieuwe markt</button></header>
           <div class="marktkeuze">${opzet.markt.map((id, j) => `
             <button class="mk" data-a="marktslot" data-j="${j}" aria-label="Vervang ${esc(B.kaarten[id].naam)}">
-              ${marktTegel(B.kaarten[id])}
+              ${marktTegel(B.kaarten[id], { compact: true })}
             </button>`).join("")}</div>
-          <div class="o-uitleg"><p>Deze markt is klaar. Tik op een kaart om die te vervangen.</p></div>
+          <div class="marktaantallen">${Object.entries(opzet.aantallen).map(([soort, n]) => {
+            const max = B.lijstMarkt.filter(k => k.soort === soort).length;
+            return `<label class="opzet-veld">${MARKTLABEL[soort]}
+              <select id="aantal-${soort}" data-marktaantal="${soort}">
+                ${Array.from({ length: max }, (_, j) => `<option value="${j + 1}" ${n === j + 1 ? "selected" : ""}>${j + 1}</option>`).join("")}
+              </select></label>`;
+          }).join("")}</div>
+          <div class="o-uitleg"><p>Tik op een kaart om die te vervangen.</p></div>
         </section>
       </div>
       <footer class="o-voet">
@@ -142,6 +150,11 @@ function opzetScherm(focus, herstelScroll = true) {
   app.onchange = e => {
     if (e.target.id === "moeilijkheid") opzet.stand = e.target.value;
     if (e.target.id === "bediening") opzet.doorgeven = e.target.value === "doorgeven";
+    const soort = e.target.dataset.marktaantal;
+    if (soort) {
+      opzet.aantallen[soort] = Number(e.target.value);
+      opzet.markt = pasMarktAan({ rng: zaadje() }, opzet.markt, opzet.aantallen);
+    }
     opzetScherm();
   };
   app.onkeydown = e => vensterToets(e, app, sluitOpzetVenster);
@@ -168,7 +181,7 @@ function opzetVenster() {
     return `<div class="laag"><div class="modaal paneel" role="dialog" aria-modal="true" aria-labelledby="opzet-venstertitel" data-venster="held">
       <div class="held-detail">${heldPortret(h.id, "groot")}<div><h2 id="opzet-venstertitel">${esc(h.naam)}</h2><p>${KLASSE[h.klasse]} · ${esc(h.kort)}</p>
         <p><b>${esc(h.vermogen.naam)}</b> (${h.vermogen.moed} Moed): ${esc(h.vermogen.tekst)}</p>
-        <p>Kringen: ${h.kringen.map((k, j) => `${ROMEINS[j]} ${k.open ? "open" : `${k.nodig}× ${k.kost}`}`).join(" · ")}</p>
+        <p>Poorten: ${h.kringen.map((k, j) => `${ROMEINS[j]} ${k.open ? "open" : `${k.nodig}× ${k.kost}`}`).join(" · ")}</p>
       </div></div>
       ${eigen ? `<div class="held-startkaart">${heldKaart(eigen.id)}</div>` : ""}
       <div class="keuzeknoppen"><button class="knop" data-a="held" data-id="${h.id}" ${!gekozen && opzet.helden.length === 4 ? "disabled" : ""}>${gekozen ? "Haal uit de ploeg" : "Voeg toe aan de ploeg"}</button><button class="knop stil" data-a="sluit" data-startfocus>Sluiten</button></div>
@@ -218,7 +231,7 @@ function klikOpzet(e) {
     const ids = B.lijstHelden.map(h => h.id);
     opzet.helden = Array.from({ length: n }, () => ids.splice(Math.floor(Math.random() * ids.length), 1)[0]);
   }
-  if (a === "markt") opzet.markt = willekeurigeMarkt({ rng: zaadje() });
+  if (a === "markt") opzet.markt = willekeurigeMarkt({ rng: zaadje() }, opzet.aantallen);
   if (a === "marktslot") venster = { soort: "markt", j: Number(el.dataset.j) };
   if (a === "marktkaart") {
     opzet.markt[venster.j] = el.dataset.id;

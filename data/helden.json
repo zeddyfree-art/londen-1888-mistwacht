@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Kringen: open = meteen open; anders 'nodig' keer afstemmen; bonus = extra schade voor spreuken uit deze kring als hij open is tegen 'kost' Ether per keer (openen in één keer kost nodig × kost). Hand en stapel: in deze volgorde (stapel: eerste kaart wordt eerst getrokken). vermogen.moed = hoeveel Moed het vermogen nodig heeft; wanneer = hoofd (in je eigen hoofdfase) of een moment in de beurt van de god.",
+  "_uitleg": "Poorten: open = meteen open; anders 'nodig' keer afstemmen; bonus = extra schade voor spreuken uit deze poort als hij open is tegen 'kost' Ether per keer (openen in één keer kost nodig × kost). Hand en stapel: in deze volgorde (stapel: eerste kaart wordt eerst getrokken). vermogen.moed = hoeveel Moed het vermogen nodig heeft; wanneer = hoofd (in je eigen hoofdfase) of een moment in de beurt van de god.",
   "helden": [
     {
       "id": "ambrose-pell", "naam": "Professor Ambrose Pell", "klasse": "kennis", "art": "helden/ambrose-pell.jpg",

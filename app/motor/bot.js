@@ -86,6 +86,10 @@ export function botActie(g) {
     const k = speelbaar.sort((a, b) => kaartDef(a).kost - kaartDef(b).kost)[0];
     const def = kaartDef(k);
     const p = parametersVoor(g, i, def);
+    if (def.effecten?.some(e => e.soort === "vernietigKaart")) {
+      const kandidaten = [...h.afleg, ...h.hand].filter(x => x.uid !== k.uid);
+      p.vernietig = (kandidaten.find(x => kaartDef(x).soort === "waanzin") || kandidaten.find(x => x.id === "kwarts" && h.ether >= 3))?.uid;
+    }
     if (def.id === "gitten-rozenkrans" && !moedVol(g, i) && h.moed >= B.helden[h.id].vermogen.moed - 1) p.optie = 1;
     return { type: "speel", kaart: k.uid, ...p };
   }

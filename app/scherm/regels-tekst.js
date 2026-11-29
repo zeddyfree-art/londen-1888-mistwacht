@@ -16,18 +16,20 @@ export const REGELS = `
 <h2>Je stapel wordt nooit geschud</h2>
 <p>Is je trekstapel op, dan draai je je aflegstapel om. De kaart die je het eerst aflegde, komt dan het eerst terug. Denk dus na over de volgorde waarin je kaarten speelt.</p>
 
+<p>Bij de opzet kies je per soort hoeveel stapels er in de markt liggen. Minstens één per soort. De standaard is drie kristallen, twee artefacten en vier spreuken.</p>
+
 <h2>De beurt van een held</h2>
 <ol>
-  <li><b>Uitspreken.</b> Spreuken in je kringen mag je nu uitspreken. Een spreuk in een kring die nog <i>niet open</i> is, <b>moet</b> je uitspreken. Kies een doel: de god of een monster.</li>
+  <li><b>Uitspreken.</b> Spreuken in je poorten mag je nu uitspreken. Een spreuk in een poort die nog <i>niet open</i> is, <b>moet</b> je uitspreken. Kies een doel: de god of een monster.</li>
   <li><b>Hoofdfase.</b> In elke volgorde, zo vaak als je wilt:
     <ul>
       <li><b>Kristal spelen:</b> je krijgt Ether.</li>
       <li><b>Artefact spelen:</b> het effect werkt meteen.</li>
       <li><b>Kopen:</b> betaal de prijs in Ether. De kaart gaat op je aflegstapel.</li>
       <li><b>Moed:</b> betaal 2 Ether voor 1 Moed. Is je Moed vol, dan kun je je <b>vermogen</b> gebruiken.</li>
-      <li><b>Kring afstemmen:</b> betaal de afstemprijs. De kring komt een stap dichter bij open, en deze beurt mag er een spreuk in.</li>
-      <li><b>Kring openen:</b> betaal in één keer. Een open kring blijft open.</li>
-      <li><b>Spreuk voorbereiden:</b> leg een spreuk uit je hand in een open kring of in een kring die je deze beurt hebt afgestemd. In elke kring past één spreuk. Je spreekt hem uit in een volgende beurt.</li>
+      <li><b>Poort afstemmen:</b> betaal de afstemprijs. De poort komt een stap dichter bij open, en deze beurt mag er een spreuk in.</li>
+      <li><b>Poort openen:</b> betaal in één keer. Een open poort blijft open.</li>
+      <li><b>Spreuk voorbereiden:</b> leg een spreuk uit je hand in een open poort of in een poort die je deze beurt hebt afgestemd. In elke poort past één spreuk. Je spreekt hem uit in een volgende beurt.</li>
       <li><b>Ritueel verstoren:</b> betaal de Ether die op het ritueel staat. Het ritueel is weg.</li>
       <li><b>Waanzin verbannen:</b> betaal 2 Ether. De kaart is weg.</li>
     </ul>
@@ -35,7 +37,7 @@ export const REGELS = `
   <li><b>Trekken.</b> Gespeelde kaarten gaan naar je aflegstapel. Trek tot je 5 kaarten in je hand hebt. Ether die je niet gebruikte, is weg.</li>
 </ol>
 
-<p>Sleep de afbeelding van een spreuk uit je hand naar een vrije Kring die open of afgestemd is. Als je aan het begin van je beurt een spreuk met een doel mag uitspreken, kun je die uit de Kring naar een monster of de god slepen. Tikken werkt ook.</p>
+<p>Sleep de afbeelding van een spreuk uit je hand naar een vrije Poort die open of afgestemd is. Als je aan het begin van je beurt een spreuk met een doel mag uitspreken, kun je die uit de Poort naar een monster of de god slepen. Tikken werkt ook. <b>Herstel beurt</b> zet alle zetten van de huidige held terug naar het begin van diens beurt.</p>
 
 <h2>De beurt van de god</h2>
 <ol>
@@ -53,7 +55,7 @@ export const REGELS = `
 </ul>
 
 <h2>Bezwijken</h2>
-<p>Valt het Lichaam van een held op 0, dan is hij <b>bezweken</b>: de god roert zich twee keer, de held verliest een kring (met de spreuk erin) en al zijn Moed. Hij speelt gewoon door, maar kan geen Lichaam of Geest meer herstellen. Schade en Gruwel voor een bezweken held gaan dubbel naar Londen.</p>
+<p>Valt het Lichaam van een held op 0, dan is hij <b>bezweken</b>: de god roert zich twee keer, de held verliest een poort (met de spreuk erin) en al zijn Moed. Hij speelt gewoon door, maar kan geen Lichaam of Geest meer herstellen. Schade en Gruwel voor een bezweken held gaan dubbel naar Londen.</p>
 
 <h2>Monsters</h2>
 <p>Een monster heeft Leven. Op 0 is het verslagen. Een <b>Schild</b> vangt een hele aanval op, hoe groot ook; daarna is er één schild minder.</p>

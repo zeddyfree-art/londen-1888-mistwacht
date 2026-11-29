@@ -21,18 +21,18 @@ Zusje van [Londen 1888: Het Kaartspel](https://github.com/zeddyfree-art/londen-1
 | Nemesis | **Oude god** | 4 goden in fase 1, later alle 12 |
 | Life (mage) | **Lichaam** (10) | Op 0 is de held **Bezweken** |
 | — | **Geest** (8) | Nieuw. Gruwel gaat van de Geest af |
-| Breach | **Kring** | Krijtcirkel. Dicht → **Afstemmen** → **Open** |
+| Breach | **Poort** | Krijtcirkel. Dicht → **Afstemmen** → **Open** |
 | Aether | **Ether** | Victoriaanse 'lichtether'. Verdwijnt aan het eind van de beurt |
 | Gem | **Kristal** | Geeft Ether |
 | Relic | **Artefact** | Direct effect |
-| Spell | **Spreuk** | **Voorbereiden** in een kring, volgende beurt **Uitspreken** |
+| Spell | **Spreuk** | **Voorbereiden** in een poort, volgende beurt **Uitspreken** |
 | Charge | **Moed** | Vult het vermogen van de held |
 | Unleash | **De god roert zich** | Per god anders |
 | Nemesis attack | **Onheil** | Werkt één keer |
 | Minion | **Monster** | Blijft met Leven (en soms **Schild**) |
 | Power | **Ritueel** | Telt af; op 0 werkt het. Sommige kun je **Verstoren** |
 | Turn order deck | **Klokslagen** | Big Ben slaat. Nooit geschud tot hij op is |
-| Supply | **Markt** | 9 stapels: 3 kristallen, 2 artefacten, 4 spreuken |
+| Supply | **Markt** | Minstens één stapel per soort. Standaard 9 stapels: 3 kristallen, 2 artefacten, 4 spreuken |
 | Corruption / exhausted | **Waanzin** / **Bezweken** | |
 
 ## Regels (fase 1)
@@ -42,7 +42,7 @@ Zie `ontwerp/regels.md` voor de volledige spelregels zoals de motor ze uitvoert,
 ## Fasen
 
 ### Fase 1 — Speelbare kern ✅ (deze eerste versie)
-- Motor: klokslagen, beurtfasen (uitspreken, hoofdfase, trekken), kringen, ether, moed en vermogens, markt, god-beurt (monsters, rituelen, onheil), god roert zich, bezwijken, winnen/verliezen.
+- Motor: klokslagen, beurtfasen (uitspreken, hoofdfase, trekken), poorten, ether, moed en vermogens, markt, god-beurt (monsters, rituelen, onheil), god roert zich, bezwijken, winnen/verliezen.
 - Geest, Gruwel, Verlichting, Waanzin.
 - 8 helden, 4 goden (Vathrûn, Morghast, Ysmara, Nebet-Ankhu), 22 gewone godkaarten, 27 marktkaarten.
 - Moeilijkheid: Beginner, Normaal, Expert, Uitsterven.
@@ -50,8 +50,8 @@ Zie `ontwerp/regels.md` voor de volledige spelregels zoals de motor ze uitvoert,
 - Testbot met balansmeting per god, per aantal helden en per stand.
 
 ### Fase 2 — Gevoel en uitleg
-- Animaties: kaart vliegt naar kring, spreuk slaat in, god-kaart draait om.
-- Uitleg-modus voor het eerste potje (stap voor stap, zoals in de app: "Tik of sleep een spreuk naar een kring").
+- Animaties: kaart vliegt naar poort, spreuk slaat in, god-kaart draait om.
+- Uitleg-modus voor het eerste potje (stap voor stap, zoals in de app: "Tik of sleep een spreuk naar een poort").
 - Kaartdetail bij lang drukken. Logboek terug te lezen.
 - Sfeermuziek per god (staat al in `art/geluid/sfeer-*.mp3`).
 

@@ -24,7 +24,7 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Schade** | Gaat van Lichaam of Leven af. |
 | **Gruwel** | Gaat van de Geest af. |
 | **Ether** (aether) | Betaalmiddel tijdens je beurt. Vervalt aan het eind. |
-| **Kringether** | Ether die je alleen aan kringen mag besteden. |
+| **Poortether** | Ether die je alleen aan poorten mag besteden. |
 | **Moed** (charge) | Vult het vermogen van een held. 1 Moed kost 2 Ether. |
 | **Schild** | Vangt één hele aanval op een monster op. |
 | **Teller** | Hoeveel godbeurten een ritueel nog nodig heeft. |
@@ -35,13 +35,13 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | Woord | Betekenis |
 |---|---|
 | **Spelen** | Een kristal, artefact of vloek uit je hand gebruiken. |
-| **Voorbereiden** (prep) | Een spreuk in een kring leggen. |
+| **Voorbereiden** (prep) | Een spreuk in een poort leggen. |
 | **Uitspreken** (cast) | Een voorbereide spreuk laten werken, aan het begin van je beurt. |
-| **Afstemmen** (focus) | Een dichte kring een stap dichter bij open brengen. Deze beurt mag er een spreuk in. |
-| **Openen** (open) | Een kring in één keer open maken. |
+| **Afstemmen** (focus) | Een dichte poort een stap dichter bij open brengen. Deze beurt mag er een spreuk in. |
+| **Openen** (open) | Een poort in één keer open maken. |
 | **Kopen** (gain) | Een kaart uit de markt nemen; hij gaat op je aflegstapel. |
 | **Afleggen** | Een kaart gaat naar de aflegstapel. |
-| **Verbannen** | Een kaart is weg voor de rest van het potje. |
+| **Verbannen**, **vernietigen** | Een kaart is weg voor de rest van het potje. |
 | **Trekken** | Kaarten van je trekstapel in je hand nemen (aanvullen tot 5). |
 | **Omdraaien** | Je trekstapel is op: de aflegstapel wordt de nieuwe trekstapel, **zonder schudden**. |
 | **Verstoren** | Een ritueel weghalen door te betalen. |
@@ -53,7 +53,7 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 
 | Woord | Betekenis |
 |---|---|
-| **Kring** (breach) | Krijtcirkel waarin een spreuk wordt voorbereid. Vier per held: I is open, II–IV moeten worden afgestemd. Open kringen III en IV geven +1 schade. |
+| **Poort** (breach) | Krijtcirkel waarin een spreuk wordt voorbereid. Vier per held: I is open, II–IV moeten worden afgestemd. Open poorten III en IV geven +1 schade. |
 | **Kristal** (gem) | Kaart die Ether geeft. |
 | **Artefact** (relic) | Kaart met een direct effect. |
 | **Spreuk** (spell) | Kaart die je voorbereidt en uitspreekt. |
@@ -61,7 +61,7 @@ Consistentie is een harde eis. Gebruik deze woorden overal hetzelfde: in kaartte
 | **Verlicht** | Je Geest staat op de helft of lager. |
 | **Waanzin** | Dode kaart die je krijgt als je Geest op 0 valt. Verbannen kost 2 Ether. |
 | **Vloek** | Kaart van Nebet-Ankhu. Speel hem: hij werkt (slecht) en wordt verbannen. |
-| **Markt** (supply) | De 9 stapels waaruit je koopt. |
+| **Markt** (supply) | De stapels waaruit je koopt. Standaard negen, met minstens één stapel per soort. |
 | **Klok**, **klokslag** (turn order) | Bepaalt wie er aan de beurt is. 6 slagen; **vrije slag** = de helden kiezen. |
 | **Godstapel** | De stapel van de god, in 3 **lagen**. |
 | **Knekelput** | Verslagen monsters van Morghast. |
