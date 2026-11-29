@@ -30,6 +30,8 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 
 ## Gedaan
 
+- 2026-11-29: Poorten en handkaarten op één middenlijn. Andere helden tonen alleen hun grotere portret. Handkaarten en grotere monsterkaarten gebruiken pictogrammen. Voorbereide spreuken zijn leesbaar vóór het uitspreken. De stapel- en aflegaantallen van helden zijn weg. Big Ben klinkt en toont de gevolgen per held.
+
 - 2026-11-29: instelbare markt, grotere Poorten, groene mist, pictogrammen, beurt herstellen en leesbare godkaart. Bloedsteen en vier dubbele Onheil-effecten aangepast. Zie [kaartcontrole en balans](kaartbalans.md).
 
 - 2026-11-29: spreuken slepen van hand naar Kring en van Kring naar de god of een monster.

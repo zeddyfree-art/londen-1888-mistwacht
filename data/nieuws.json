@@ -1,6 +1,12 @@
 {
   "berichten": [
     {
+      "id": 6,
+      "datum": "2026-11-29",
+      "titel": "Meer beeld op het speelveld",
+      "tekst": "Poorten en handkaarten staan in het midden. Handkaarten en grotere monsterkaarten tonen pictogrammen. Tik op een kaart op tafel of op de i in je hand om de kaart te lezen. Links open je de gegevens van andere helden via hun portret. Big Ben klinkt en toont de gevolgen van de godenbeurt per held."
+    },
+    {
       "id": 5,
       "datum": "2026-11-29",
       "titel": "Poorten in de mist",

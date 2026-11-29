@@ -41,10 +41,11 @@ export function stopMuziek() { if (muziek) { muziek.pause(); muziek = null; } }
 // Geluid bij de gebeurtenissen van de motor.
 export function geluidBij(ev) {
   const t = new Set(ev.map(e => e.t));
+  if (t.has("klokslag")) speel("big-ben", 0.72);
   if (t.has("einde")) { speel(ev.find(e => e.t === "einde").uitslag === "winst" ? "winst" : "verlies", 0.8); return; }
   if (t.has("vloed") || t.has("bezweken")) speel("ramp");
   else if (t.has("roert")) speel("onheil");
-  else if (t.has("godkaart")) speel("slag");
+  else if (t.has("godkaart") && !t.has("klokslag")) speel("slag");
   if (t.has("dood")) speel("dood");
   else if (t.has("monster") || t.has("god")) speel("treffer");
   else if (t.has("schild")) speel("blok");

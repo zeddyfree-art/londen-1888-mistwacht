@@ -2,7 +2,7 @@
 
 import { B, laadInBrowser } from "../motor/bibliotheek.js";
 import { maakSpel, willekeurigeMarkt, pasMarktAan, MARKTAANTALLEN, LONDEN_EXTRA, GOD_EXTRA } from "../motor/spel.js";
-import { esc, art, heldKaart, heldPortret, marktTegel, ROMEINS } from "./kaart.js";
+import { esc, art, heldKaart, heldPortret, kaartTegel, ROMEINS } from "./kaart.js";
 import { speel, muziekVoor, instellingen, zet } from "./geluid.js";
 import { toonSpel, bewaard } from "./spel-scherm.js";
 import { vervangScherm, vensterToets } from "./bediening.js";
@@ -120,7 +120,7 @@ function opzetScherm(focus, herstelScroll = true) {
           <header><h2 id="kies-markt">De markt</h2><button class="knop klein" data-a="markt">Loot een nieuwe markt</button></header>
           <div class="marktkeuze">${opzet.markt.map((id, j) => `
             <button class="mk" data-a="marktslot" data-j="${j}" aria-label="Vervang ${esc(B.kaarten[id].naam)}">
-              ${marktTegel(B.kaarten[id], { compact: true })}
+              ${kaartTegel(B.kaarten[id], { compact: true })}
             </button>`).join("")}</div>
           <div class="marktaantallen">${Object.entries(opzet.aantallen).map(([soort, n]) => {
             const max = B.lijstMarkt.filter(k => k.soort === soort).length;
@@ -170,7 +170,7 @@ function opzetVenster() {
     return `<div class="laag"><div class="modaal paneel markt-venster" role="dialog" aria-modal="true" aria-labelledby="opzet-venstertitel" data-venster="markt">
       <header><h2 id="opzet-venstertitel">Kies een ${SOORT[nu.soort]}</h2><button class="knop stil" data-a="sluit" data-startfocus>Sluiten</button></header>
       <div class="markt-opties">${kaarten.map(d => `<button class="markt-optie${d.id === nu.id ? " aan" : ""}" data-a="marktkaart" data-id="${d.id}" aria-pressed="${d.id === nu.id}">
-        ${marktTegel(d, { effect: true })}
+        ${kaartTegel(d, { effect: true })}
       </button>`).join("")}</div>
     </div></div>`;
   }
