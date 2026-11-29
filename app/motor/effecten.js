@@ -60,7 +60,7 @@ export function spelerEffect(g, e, ctx) {
         k.nodig--; k.afgestemd = true;
         if (k.nodig <= 0) { k.open = true; k.nodig = 0; }
         ev(g, { t: "kring", held: ctx.held, kring: h.kringen.indexOf(k) });
-        log(g, `${naam(g, ctx.held)} stemt kring ${h.kringen.indexOf(k) + 1} af${k.open ? ": hij is open" : ""}.`);
+        log(g, `${naam(g, ctx.held)} stemt poort ${h.kringen.indexOf(k) + 1} af${k.open ? ": hij is open" : ""}.`);
       }
       break;
     }
@@ -68,6 +68,15 @@ export function spelerEffect(g, e, ctx) {
       for (let j = h.afleg.length - 1; j >= 0; j--) {
         if (kaartDef(h.afleg[j]).soort === "spreuk") { const [k] = h.afleg.splice(j, 1); h.hand.push(k); log(g, `${kaartDef(k).naam} gaat terug naar de hand.`); break; }
       }
+      break;
+    }
+    case "vernietigKaart": {
+      if (ctx.vernietig == null) break;
+      const stapel = [h.hand, h.afleg].find(kaarten => kaarten.some(k => k.uid === ctx.vernietig));
+      if (!stapel) throw new Error("Kies een kaart uit je hand of aflegstapel.");
+      const [kaart] = stapel.splice(stapel.findIndex(k => k.uid === ctx.vernietig), 1);
+      log(g, `${naam(g, ctx.held)} vernietigt ${kaartDef(kaart).naam}.`);
+      ev(g, { t: "vernietigd", held: ctx.held, uid: kaart.uid });
       break;
     }
     case "verbanWaanzin": {

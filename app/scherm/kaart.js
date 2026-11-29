@@ -1,6 +1,7 @@
 // Kaarten tekenen als HTML. Alleen opmaak; geen spelregels.
 
 import { B } from "../motor/bibliotheek.js";
+import { kaartSymbolen } from "./symbolen.js";
 
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const art = p => `art/${p}`;
@@ -24,14 +25,14 @@ export function heldKaart(id, opts = {}) {
 }
 
 // Een marktstapel herken je aan het schilderij, de naam en de prijs.
-export function marktTegel(d, { over, effect = false } = {}) {
-  return `<span class="markt-tegel k-${d.soort}">
+export function marktTegel(d, { over, effect = false, compact = false } = {}) {
+  return `<span class="markt-tegel k-${d.soort}${compact ? " met-symbolen" : ""}">
     <span class="mt-beeld"><img src="${art(d.art)}" alt="" decoding="async">
       <span class="mt-kost" aria-label="${d.kost} Ether">${d.kost}</span>${over != null ? `<span class="mt-over" aria-label="${over} kaarten over">${over}×</span>` : ""}
     </span>
-    <span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
+    ${compact ? kaartSymbolen(d) : `<span class="mt-tekst"><span class="mt-soort">${SOORT[d.soort]}</span><strong>${esc(d.naam)}</strong>
       ${effect ? `<span class="mt-effect">${esc(d.tekst)}</span>` : ""}
-    </span>
+    </span>`}
   </span>`;
 }
 
@@ -44,7 +45,7 @@ export function godKaart(m, opts = {}) {
     <span class="k-art" style="background-image:url('${art(d.art)}')"></span>
     <span class="k-naam">${esc(d.naam)}</span>
     <span class="k-soort">${GODSOORT[d.soort]}${d.laag ? ` · laag ${d.laag}` : ""}</span>
-    <span class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${d.verstoren.ether} Ether</span>` : ""}</span>
+    ${opts.compact ? "" : `<span class="k-tekst">${esc(d.tekst)}${d.verstoren ? `<span class="k-verstoren">Verstoren: ${d.verstoren.ether} Ether</span>` : ""}</span>`}
     ${d.soort === "monster" ? `<span class="k-leven">${zelf ? m.leven : d.leven}</span>` : ""}
     ${d.soort === "monster" && (zelf ? m.schild : d.schild) ? `<span class="k-schild">${zelf ? m.schild : d.schild}</span>` : ""}
     ${d.soort === "ritueel" ? `<span class="k-teller">${zelf ? m.teller : d.teller}</span>` : ""}
