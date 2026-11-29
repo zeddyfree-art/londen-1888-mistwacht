@@ -4,7 +4,7 @@
 
 - **Fase 1 — speelbare kern:** klaar (29 nov 2026). Motor, 8 helden, 4 goden, 22 gewone godkaarten, 27 marktkaarten, Geest/Verlichting/Waanzin, vier moeilijkheden, opzetscherm, speelveld voor iPad, testbot, offline (PWA).
 - **Fase 2 — gevoel en uitleg:** grotendeels klaar. De interactieve uitlegmodus voor een eerste potje staat nog open.
-- **Fase 3 — meer inhoud:** klaar (29 nov 2026). Alle 12 goden met eigen regel, 28 helden met eigen beginkaart en vermogen, markt van 62 kaarten, bijzondere poorten. Beelden voor het weer en de Leugen staan nog in de beeldopdracht (deel C).
+- **Fase 3 — meer inhoud:** klaar (29 nov 2026). Alle 12 goden met eigen regel, 28 helden met eigen beginkaart en vermogen, markt van 62 kaarten, bijzondere poorten.
 - **Fase 4 — veldtocht:** open.
 
 ## Laatste balansmeting (testbot, 60 potjes per god × aantal helden, 29 nov 2026)
@@ -25,7 +25,6 @@ De bot speelt simpel; mensen winnen waarschijnlijk vaker. Volledige cijfers: `on
 - [ ] **Septimus Crane** wint met de bot 66%, de andere helden 37–50%. Na echte potjes kijken of zijn Oude poort nog zwakker moet.
 - [ ] **Azh-Ilareth** is de makkelijkste god (69%); dat past bij zwaarte 3, maar kan iets zwaarder.
 - [ ] **4 helden** tegen Ysmara, Vathrûn en Ommeth ligt rond 30–40%; bij Gul-Marrach is 4 helden juist makkelijker dan 2. Na echte potjes opnieuw wegen.
-- [ ] Beelden voor de zes weerkaarten en de Leugen (beeldopdracht deel C) ophalen en koppelen.
 - [ ] Uitleg-modus voor het eerste potje.
 - [ ] Fase 4: de beelden voor de veldtocht staan al in `art/veldtocht/`.
 
